@@ -147,6 +147,7 @@
     overflow-x: auto;
     list-style: none;
     scrollbar-width: none;
+    padding-top: 7px;
   }
 
   .page-home .home-cats__list::-webkit-scrollbar {
@@ -159,10 +160,15 @@
     align-items: center;
     gap: var(--space-3);
     width: 56px;
+    padding: 0;
     font-size: var(--fs-xs);
+    font-family: inherit;
     line-height: var(--lh-base);
     color: var(--color-body);
     white-space: nowrap;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
   }
 
   .page-home .home-cats__btn,
@@ -199,6 +205,119 @@
   .page-home .home-cats__item.is-active .home-cats__btn {
     background-color: var(--color-primary-tint);
     border-color: var(--color-primary-500);
+  }
+
+  .page-home .home-cats__item[aria-expanded="true"] {
+    color: var(--color-primary-500);
+  }
+
+  .page-home .home-cats__item[aria-expanded="true"] .home-cats__btn {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary-500);
+  }
+
+  .page-home .home-cats__item[aria-expanded="true"] .home-cats__btn img {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(4217%) hue-rotate(348deg) brightness(99%) contrast(87%);
+  }
+
+  /* Source mobile Holidays panel: it opens below the horizontal icon rail,
+     while the rail remains visible and the selected umbrella is red. */
+  .page-home .mobile-header-mega {
+    position: relative;
+    z-index: 20;
+    padding: 10px 0 24px;
+    overflow: hidden;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-secondary-50);
+    animation: mobile-holiday-open 280ms var(--ease-out);
+  }
+
+  .page-home .mobile-header-mega__tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 4px 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .page-home .mobile-header-mega__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-home .mobile-header-mega__tabs button {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: var(--fw-medium);
+    color: var(--color-body);
+    background: var(--color-white);
+    border: 1px solid var(--color-secondary-100);
+    border-radius: 4px;
+  }
+
+  .page-home .mobile-header-mega__tabs button.is-active {
+    color: var(--color-white);
+    background: var(--color-primary-500);
+    border-color: var(--color-primary-500);
+  }
+
+  .page-home .mobile-header-mega__content,
+  .page-home .mobile-header-mega__drill {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 20px;
+  }
+
+  .page-home .mobile-header-mega__content button,
+  .page-home .mobile-header-mega__drill a {
+    min-height: 52px;
+    padding: 0;
+    font: inherit;
+    font-size: 17px;
+    font-weight: var(--fw-semibold);
+    color: var(--color-body);
+    text-align: left;
+    background: transparent;
+    border: 0;
+  }
+
+  .page-home .mobile-header-mega__content button::after {
+    margin-left: 7px;
+    content: "\203A";
+    color: var(--color-neutral-300);
+  }
+
+  .page-home .mobile-header-mega__drill p {
+    margin: 0;
+    padding: 8px 0 10px;
+    font-size: 18px;
+    font-weight: var(--fw-semibold);
+  }
+
+  .page-home .mobile-header-mega__back {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--color-primary-500);
+    background: transparent;
+    border: 0;
+  }
+
+  @keyframes mobile-holiday-open {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
@@ -373,11 +492,11 @@
 }
 
 .page-home .home-breadcrumb .breadcrumb-sotc__item a,
-.page-home .home-breadcrumb .breadcrumb-sotc__item + .breadcrumb-sotc__item::before {
+.page-home .home-breadcrumb .breadcrumb-sotc__item+.breadcrumb-sotc__item::before {
   color: var(--home-crumb-link);
 }
 
-.page-home .home-breadcrumb .breadcrumb-sotc__item + .breadcrumb-sotc__item::before {
+.page-home .home-breadcrumb .breadcrumb-sotc__item+.breadcrumb-sotc__item::before {
   padding: 0 0.3em;
 }
 
@@ -1306,6 +1425,7 @@
 }
 
 @media (min-width: 992px) {
+
   .page-home .home-trending__skeleton,
   .page-home .home-flights__skeleton {
     gap: var(--space-8);
@@ -2083,6 +2203,7 @@
     flex: 0 0 500px;
   }
 }
+
 /* App-link success replaces the form in the existing right-hand panel */
 .page-home .home-app__form-wrap[hidden],
 .page-home .home-app__success[hidden] {
@@ -2133,6 +2254,7 @@
    cards use the mobile "Hover" variant with the CTA always shown (211:2352)
    ========================================================================== */
 @media (max-width: 767.98px) {
+
   .page-home .home-trending__shell,
   .page-home .home-flights__shell,
   .page-home .home-trending__skeleton,

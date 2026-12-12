@@ -289,6 +289,64 @@
   background-color: var(--color-white);
 }
 
+/* The live SOTC desktop header becomes a compact navigation strip after the
+   utility row has scrolled away. Keep this scoped to the hotel shell. */
+@media (min-width: 1200px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    transition: box-shadow var(--duration-fast) ease;
+  }
+
+  .site-header.is-condensed {
+    box-shadow: 0 2px 8px rgba(3, 25, 49, 0.12);
+  }
+
+  .site-header.is-condensed .site-header__desktop {
+    gap: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .site-header.is-condensed .site-header__top {
+    display: none;
+  }
+
+  .site-header.is-condensed .site-header__nav-row {
+    min-height: 56px;
+  }
+
+  .site-header.is-condensed .site-header__logo,
+  .site-header.is-condensed .site-header__logo img {
+    width: 100px;
+    height: auto;
+  }
+
+  .site-header.is-condensed .nav-pill {
+    width: auto;
+    padding: var(--space-2) var(--space-4);
+    border-color: transparent;
+    border-radius: var(--radius-md);
+  }
+
+  .site-header.is-condensed .nav-pill--auto {
+    padding-left: var(--space-4);
+  }
+
+  .site-header.is-condensed .nav-pill:hover,
+  .site-header.is-condensed .nav-pill.is-active {
+    background: var(--color-primary-tint);
+    border-color: transparent;
+  }
+
+  /* The Holidays panel is fixed. When the utility row collapses on scroll,
+     keep it attached to the 56px compact navigation rather than leaving a
+     48px blank strip beneath the header. */
+  .site-header.is-condensed .sotc-mega-menu {
+    top: 56px;
+  }
+}
+
 /* --- Desktop header (>= 1200px) --- */
 .site-header__desktop {
   display: flex;
@@ -296,6 +354,42 @@
   gap: var(--space-5);
   align-items: center;
   padding: var(--space-2) var(--header-gutter) var(--space-5);
+}
+
+/* Ported from the supplied SOTC `page_header .container` rules. */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  .site-header__desktop {
+    padding-inline: 15px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .site-header__desktop {
+    padding-inline: 40px;
+  }
+}
+
+/* Exact desktop rhythm from the supplied SOTC header stylesheet:
+   48px utility strip followed by a 74px primary-navigation strip. */
+@media (min-width: 1200px) {
+  .site-header__desktop {
+    gap: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .site-header__top {
+    gap: 0;
+  }
+
+  .site-header__topbar {
+    min-height: 48px;
+  }
+
+  .site-header__nav-row {
+    min-height: 74px;
+    gap: 12px;
+  }
 }
 
 .site-header__top {
@@ -377,7 +471,7 @@
   white-space: nowrap;
 }
 
-.site-header__link--care { width: 63px; }
+.site-header__link--support { width: 126px; }
 .site-header__link--wishlist { width: 94px; }
 
 .site-header__link:hover {
@@ -421,6 +515,22 @@
   width: 100%;
 }
 
+/* Kept after the base declarations so these supplied SOTC dimensions win. */
+@media (min-width: 1200px) {
+  .site-header__top {
+    gap: 0;
+  }
+
+  .site-header__topbar {
+    min-height: 48px;
+  }
+
+  .site-header__nav-row {
+    min-height: 74px;
+    gap: 12px;
+  }
+}
+
 .site-header__logo {
   display: block;
   flex-shrink: 0;
@@ -432,6 +542,22 @@
   display: block;
   width: 142px;
   height: 50px;
+}
+
+.site-header__tour-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: var(--space-6);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary-500);
+  white-space: nowrap;
+}
+
+.site-header__tour-link img {
+  width: 20px;
+  height: 20px;
 }
 
 .main-nav {
@@ -524,6 +650,226 @@
   background-color: var(--color-primary-50);
 }
 
+/* Desktop menus copied from the observed SOTC navigation states. */
+@media (min-width: 1400px) {
+  .sotc-mega-menu {
+    position: fixed;
+    top: 122.8px;
+    left: 0;
+    z-index: calc(var(--z-header) + 1);
+    display: grid;
+    grid-template-columns: 302px minmax(0, 1fr);
+    width: 100vw;
+    min-height: 440px;
+    padding: 25px 15px;
+    color: #262626;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  }
+
+  .sotc-mega-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 72px;
+  }
+
+  .sotc-mega-tab {
+    width: 100%;
+    min-height: 45px;
+    padding: 8px 7px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    color: #171717;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+  }
+
+  .sotc-mega-tab.is-active,
+  .sotc-mega-tab:hover {
+    color: #171717;
+    background: #fff0f1;
+    border-color: var(--color-primary-500);
+  }
+
+  .sotc-mega-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, 456px) minmax(340px, 1fr);
+    max-width: 1080px;
+    padding-left: 75px;
+  }
+
+  .sotc-mega-grid section {
+    padding: 0 60px 24px 0;
+  }
+
+  .sotc-mega-grid section + section {
+    padding-left: 60px;
+    border-left: 1px solid #d9d9d9;
+  }
+
+  .sotc-mega-grid h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #111;
+  }
+
+  .sotc-mega-grid a {
+    display: block;
+    margin: 0 0 15px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #3c3c3c;
+  }
+
+  .sotc-mega-grid a:hover {
+    color: var(--color-primary-500);
+  }
+
+  .sotc-more-menu {
+    top: calc(100% + 0px);
+    width: 245px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #d5d5d5;
+    border-radius: 5px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, .12);
+  }
+
+  .sotc-more-menu .nav-menu__link {
+    padding: 10px 13px;
+    font-size: 15px;
+    line-height: 22px;
+    color: #242424;
+    border-bottom: 1px solid #e2e2e2;
+    border-radius: 0;
+  }
+
+  .sotc-more-menu li:last-child .nav-menu__link {
+    border-bottom: 0;
+  }
+}
+
+/* Source SOTC desktop menu states: Holidays is a full-width mega panel;
+   More is the compact, bordered ten-item list shown in the reference. */
+@media (min-width: 1400px) {
+  .nav-menu--mega {
+    position: fixed;
+    top: 122.8px;
+    right: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    width: 100vw;
+    min-height: 440px;
+    padding: 26px 16px 24px;
+    overflow: visible;
+    background: #fff;
+    border: 0;
+    border-top: 1px solid #ececec;
+    border-radius: 0;
+    box-shadow: 0 7px 12px rgba(0, 0, 0, .08);
+    animation: none;
+  }
+
+  .nav-menu--mega[hidden] {
+    display: none;
+  }
+
+  .sotc-mega__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 56px;
+  }
+
+  .sotc-mega__categories button {
+    width: 100%;
+    min-height: 45px;
+    padding: 8px 7px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    color: #151515;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+  }
+
+  .sotc-mega__categories button.is-active {
+    color: #151515;
+    background: #fff1f2;
+    border-color: var(--color-primary-500);
+  }
+
+  .sotc-mega__content {
+    display: grid;
+    grid-template-columns: minmax(300px, 460px) minmax(300px, 1fr);
+    gap: 56px;
+    margin: 0;
+    padding: 0 0 0 18px;
+    border-left: 1px solid #dedede;
+  }
+
+  .sotc-mega__content section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .sotc-mega__content h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
+  }
+
+  .sotc-mega__content a {
+    display: block;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #3f3f3f;
+  }
+
+  .sotc-mega__content a:hover {
+    color: var(--color-primary-500);
+    background: transparent;
+  }
+
+  .nav-menu--sotc-more {
+    width: 245px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #d7d7d7;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .12);
+  }
+
+  .nav-menu--sotc-more li + li {
+    border-top: 1px solid #e2e2e2;
+  }
+
+  .nav-menu--sotc-more .nav-menu__link {
+    padding: 11px 13px;
+    font-size: 16px;
+    line-height: 20px;
+    border-radius: 0;
+  }
+}
+
 /* --- Mobile / tablet header (< 1200px) --- */
 .site-header__mobile {
   display: none;
@@ -563,6 +909,24 @@
   height: 36px;
 }
 
+.site-header__mobile-wishlist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.site-header__mobile-wishlist img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) saturate(100%);
+}
+
 .btn-login--mobile {
   width: 56px;
   padding: 7px var(--space-5);
@@ -590,6 +954,18 @@
   .site-header {
     position: sticky;
     top: 0;
+  }
+}
+
+/* The complete SOTC desktop pill row needs more than a 1200px canvas. Keep
+   the verified mobile/tablet sheet through 1279px instead of clipping it. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-header__desktop {
+    display: none;
+  }
+
+  .site-header__mobile {
+    display: flex;
   }
 }
 
@@ -674,7 +1050,7 @@
 }
 
 .drawer__close:hover {
-  background-color: var(--color-primary-50);
+    background-color: transparent;
 }
 
 .drawer__body {
@@ -714,6 +1090,159 @@
   flex-direction: column;
   gap: var(--space-3);
   margin-top: var(--space-8);
+}
+
+/* SOTC source mobile navigation: this is intentionally a plain, full-width
+   navigation sheet—not the desktop pill menu placed in a narrow drawer. */
+@media (max-width: 1199.98px) {
+  .drawer__panel {
+    width: min(450px, 100vw);
+    box-shadow: none;
+  }
+
+  .drawer__head {
+    justify-content: flex-start;
+    gap: 22px;
+    min-height: 92px;
+    padding: 20px 28px 14px;
+    border-bottom: 0;
+  }
+
+  .drawer__head img {
+    width: 100px;
+    height: 36px;
+  }
+
+  .drawer__close {
+    order: -1;
+    width: 28px;
+    height: 28px;
+    font-size: 42px;
+    font-weight: 300;
+    color: #4a4a4a;
+    border-radius: 0;
+  }
+
+  .drawer__body {
+    padding: 0 28px 32px;
+  }
+
+  .mobile-nav {
+    gap: 12px;
+  }
+
+  .mobile-nav .main-nav__item {
+    width: 100%;
+  }
+
+  .mobile-nav .nav-pill,
+  .mobile-nav .nav-pill.is-active {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 42px;
+    padding: 4px 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #4a4a4a;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .mobile-nav .nav-pill.is-active {
+    color: #4a4a4a;
+  }
+
+  .mobile-nav > .main-nav__item:first-child .nav-pill,
+  .mobile-nav > .main-nav__item:first-child .nav-pill[aria-expanded="true"] {
+    color: var(--color-primary-500);
+  }
+
+  .mobile-nav .nav-pill > img:not(.nav-pill__chevron) {
+    display: none;
+  }
+
+  .mobile-nav .nav-pill__chevron {
+    width: 18px;
+    height: 18px;
+    margin-left: 4px;
+    opacity: .72;
+    transform: rotate(-90deg);
+  }
+
+  .mobile-nav .nav-pill[aria-expanded="true"] .nav-pill__chevron {
+    transform: none;
+  }
+
+  .mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 4px 0;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 500;
+    color: #4a4a4a;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+
+  .mobile-drawer-link::after {
+    width: 9px;
+    height: 9px;
+    margin-left: 9px;
+    content: "";
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    opacity: .65;
+    transform: rotate(45deg);
+  }
+
+  .mobile-nav .nav-menu {
+    position: static;
+    width: 100%;
+    margin: 2px 0 4px;
+    padding: 0 0 0 20px;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid #8e8e8e;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .mobile-nav .nav-menu__link {
+    padding: 10px 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #151515;
+    background: transparent;
+  }
+
+  .mobile-nav__links {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 26px 0 0;
+    border-top: 1px solid #d4d4d4;
+  }
+
+  .mobile-nav__links .site-header__link {
+    justify-content: flex-start;
+    min-height: 40px;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 400;
+    color: #4a4a4a;
+  }
+
+  .mobile-nav__contacts {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -797,7 +1326,8 @@
 }
 
 .site-footer__inner {
-  max-width: 1238px;
+  /* Supplied SOTC `.page_footer .container` maximum width. */
+  max-width: 1325px;
   margin-inline: auto;
 }
 
@@ -1905,7 +2435,7 @@ select.input-sotc {
 
 .calendar__nav {
   position: absolute;
-  top: 66px;
+  top: 52.5px;
   z-index: 1;
 }
 
@@ -1919,6 +2449,7 @@ select.input-sotc {
 
 .calendar__nav .icon-btn {
   position: relative;
+  isolation: isolate;
 }
 
 .calendar__nav-bg {
@@ -1930,6 +2461,7 @@ select.input-sotc {
 
 .calendar__nav-arrow {
   position: relative;
+  z-index: 1;
   width: 9.0634px;
   height: 14.06px;
 }
@@ -2211,7 +2743,7 @@ select.input-sotc {
 
   .search-widget__content--city,
   .search-widget__content--date {
-    width: auto;
+    width: 100%;
   }
 
   .search-widget__date-half {
@@ -2306,6 +2838,357 @@ select.input-sotc {
 
   .calendar__nav {
     display: none;
+  }
+
+  /* The design uses two different mobile disclosure patterns: city search is
+     a full screen finder, while dates and guests rise from the bottom and
+     deliberately leave the dimmed page visible above the sheet. */
+  .search-dd--calendar,
+  .search-dd--guests {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(100svh - 48px);
+    min-height: 600px;
+    padding: 14px 14px 166px;
+    overflow-y: auto;
+    background: var(--color-white);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 0 0 100vmax #a4a4a4;
+    animation: sotc-sheet-rise 340ms cubic-bezier(.22, .8, .28, 1);
+  }
+
+  /* Reference guest drawer: the context label and grab handle sit above the
+     sheet in the dimmed backdrop, so the white content starts at 40px. */
+  .search-dd--guests {
+    right: 14px;
+    left: 9px;
+    height: calc(100svh - 40px);
+    min-height: 0;
+  }
+
+  .search-dd--guests::before {
+    position: fixed;
+    top: 26px;
+    left: 50%;
+    z-index: calc(var(--z-modal) + 1);
+    display: block;
+    width: 46px;
+    height: 5px;
+    content: "";
+    background: #f7f7f7;
+    border-radius: 999px;
+    transform: translateX(-50%);
+  }
+
+  .search-dd--guests::after {
+    position: fixed;
+    top: 3px;
+    left: 12px;
+    z-index: calc(var(--z-modal) + 1);
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    color: #f8f8f8;
+    content: "Add Travellers";
+  }
+
+  .search-dd--calendar .search-dd__sheet-head,
+  .search-dd--guests .search-dd__sheet-head {
+    position: sticky;
+    top: -14px;
+    z-index: 3;
+    display: block;
+    min-height: 52px;
+    margin: 0 0 8px;
+    padding: 18px 0 10px;
+    font-size: 16px;
+    font-weight: var(--fw-bold);
+    background: var(--color-white);
+    border: 0;
+  }
+
+  .search-dd--calendar .search-dd__sheet-head::before,
+  .search-dd--guests .search-dd__sheet-head::before {
+    display: block;
+    width: 46px;
+    height: 5px;
+    margin: -8px auto 18px;
+    content: "";
+    background: #8e8e8e;
+    border-radius: 999px;
+  }
+
+  .search-dd--calendar::before {
+    position: fixed;
+    top: 35px;
+    left: 50%;
+    z-index: calc(var(--z-modal) + 1);
+    display: block;
+    width: 46px;
+    height: 5px;
+    content: "";
+    background: #f7f7f7;
+    border-radius: 999px;
+    transform: translateX(-50%);
+  }
+
+  .search-dd--calendar .search-dd__sheet-head::before {
+    display: none;
+  }
+
+  .search-dd--guests .search-dd__sheet-head {
+    top: -14px;
+    min-height: 34px;
+    margin-bottom: 0;
+    padding: 1px 0 6px;
+  }
+
+  .search-dd--guests .search-dd__sheet-head::before {
+    display: none;
+  }
+
+  .search-dd--calendar::after {
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    z-index: calc(var(--z-modal) + 1);
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    color: #f8f8f8;
+    content: "Calendar";
+  }
+
+  .search-dd--calendar .search-dd__sheet-close,
+  .search-dd--guests .search-dd__sheet-close {
+    display: none;
+  }
+
+  .search-dd--calendar .calendar__title {
+    display: none;
+  }
+
+  .search-dd--calendar .calendar__months {
+    gap: 10px;
+  }
+
+  .search-dd--calendar .calendar__month:not([data-month="0"]) .calendar__weekdays {
+    display: none;
+  }
+
+  .search-dd--calendar .calendar__month {
+    border-color: var(--color-primary-50);
+    border-radius: 8px;
+  }
+
+  .search-dd--calendar .calendar__weekday {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .search-dd--calendar .calendar__month-name {
+    padding: 11px 4px;
+    font-size: 15px;
+  }
+
+  .search-dd--calendar .calendar__grid {
+    padding-bottom: 10px;
+  }
+
+  .search-dd--calendar .calendar__day {
+    height: 41px;
+    font-size: 14px;
+  }
+
+  .search-dd--guests {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .search-dd--guests .guests__limit {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .search-dd--guests .guests__card {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .search-dd--guests .room-block {
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .search-dd--guests .pax-row {
+    padding: 8px;
+  }
+
+  .search-dd--calendar .search-dd__apply,
+  .search-dd--guests .search-dd__apply {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 10px 16px 14px;
+    background: var(--color-white);
+    box-shadow: 0 -5px 12px rgba(16, 24, 40, .1);
+  }
+
+  .search-dd--guests .search-dd__apply {
+    right: 14px;
+    left: 9px;
+  }
+
+  .search-dd--calendar .search-dd__apply .btn-sotc,
+  .search-dd--guests .search-dd__apply .btn-sotc {
+    height: 44px;
+    font-size: 15px;
+    border-radius: 7px;
+  }
+
+  .calendar-mobile-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .calendar-mobile-summary__field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .calendar-mobile-summary__field > span {
+    font-size: 11px;
+    font-weight: var(--fw-medium);
+    color: #252525;
+  }
+
+  .calendar-mobile-summary__field strong {
+    display: flex;
+    align-items: center;
+    min-height: 39px;
+    padding: 0 31px 0 10px;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: var(--fw-medium);
+    color: #252525;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 1px solid #8a8f99;
+    border-radius: 7px;
+  }
+
+  .calendar-mobile-summary__field:first-child strong {
+    border-color: #311719;
+  }
+
+  .calendar-mobile-summary__field img {
+    position: absolute;
+    right: 9px;
+    bottom: 10px;
+    width: 17px;
+    height: 17px;
+    opacity: .7;
+  }
+
+  .search-dd--city {
+    padding-top: 0;
+  }
+
+  .search-dd--city .search-dd__sheet-head {
+    min-height: 96px;
+    padding: 14px 18px;
+    font-size: 0;
+  }
+
+  .search-dd--city .search-dd__sheet-head::after {
+    display: block;
+    width: 104px;
+    height: 36px;
+    position: absolute;
+    top: 15px;
+    left: 57px;
+    margin: 0;
+    content: "";
+    background: url("../images/sotc-logo-mobile.svg") center / contain no-repeat;
+  }
+
+  .search-dd--city .search-dd__sheet-close {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    font-size: 0;
+    background: transparent;
+  }
+
+  .search-dd--city .search-dd__sheet-close::before {
+    font-size: 30px;
+    content: "\2190";
+  }
+
+  .search-dd--city::before {
+    content: none;
+  }
+
+  .city-sheet-login {
+    position: fixed;
+    top: 17px;
+    right: 18px;
+    z-index: calc(var(--z-modal) + 3);
+    display: block;
+    min-width: 54px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: var(--fw-semibold);
+    color: var(--color-white);
+    text-align: center;
+    background: var(--color-primary-500);
+    border-radius: 4px;
+  }
+
+  .search-widget__field--city.is-open {
+    position: fixed;
+    top: 108px;
+    right: 20px;
+    left: 20px;
+    z-index: calc(var(--z-modal) + 1);
+    width:90%;
+    height: 48px;
+    padding: 0 14px;
+    background: var(--color-white);
+    border: 1px solid var(--color-primary-500);
+    border-radius: 0;
+    box-shadow: 0 0 0 2px #1893ff;
+  }
+
+  .search-dd--city .city-list__head {
+    margin: 74px 0 10px;
+    font-size: 12px;
+  }
+
+  .search-dd--city .city-option {
+    min-height: 52px;
+    padding: 6px 8px;
+    border-radius: 15px;
+  }
+
+  .search-dd--city .city-option__icon {
+    width: 44px;
+    height: 38px;
+  }
+
+  @keyframes sotc-sheet-rise {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
   }
 }
 

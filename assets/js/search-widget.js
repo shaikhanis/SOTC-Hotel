@@ -167,6 +167,10 @@
     var $dialog = this.$f.find('.search-dd[data-dd="calendar"]');
     var $month = this.$f.find('.calendar__month[data-month="' + index + '"]');
     if (!$dialog.length || !$month.length) return;
+    if (index === 0) {
+      $dialog[0].scrollTop = 0;
+      return;
+    }
     window.requestAnimationFrame(function () {
       var header = $dialog.find(".search-dd__sheet-head").outerHeight() || 0;
       var offset = $month[0].getBoundingClientRect().top - $dialog[0].getBoundingClientRect().top + $dialog[0].scrollTop;
@@ -181,6 +185,8 @@
     this.$f.find("[name=checkOut]").val(checkOut ? iso(checkOut) : "");
     this.$f.find(".js-sw-in").text(fmt(checkIn));
     this.$f.find(".js-sw-out").text(checkOut ? fmt(checkOut) : "Select");
+    this.$f.find(".js-cal-in").text(fmt(checkIn));
+    this.$f.find(".js-cal-out").text(checkOut ? fmt(checkOut) : "Select");
     var a = iso(checkIn);
     var b = checkOut ? iso(checkOut) : "";
     var max = iso(this.maxDate);

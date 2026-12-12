@@ -1,18 +1,15 @@
 /* ==========================================================================
-   SOTC Hotels - Payment result guard and reference binding
+   SOTC Hotels - Payment result reference binding
    ========================================================================== */
 (function (window, document) {
   "use strict";
 
   var status = document.body.classList.contains("page-result--success") ? "success" : "failed";
-  var payment = window.SOTC.store.get("payment", null);
-
-  if (!payment || payment.status !== status) {
-    window.location.replace("payment.html");
-    return;
-  }
-
-  var reference = payment.reference || (status === "success" ? "HO00158913" : "HP00019087");
+  /* Result pages stay directly viewable static screens. A matching simulated
+     payment may personalise the reference, but never gates page access. */
+  var payment = window.SOTC && window.SOTC.store ? window.SOTC.store.get("payment", null) : null;
+  var defaultReference = status === "success" ? "HO00158913" : "HP00019087";
+  var reference = payment && payment.status === status && payment.reference ? payment.reference : defaultReference;
   document.querySelectorAll(".js-payment-reference").forEach(function (node) {
     node.textContent = reference;
   });

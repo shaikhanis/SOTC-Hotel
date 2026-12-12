@@ -1,7 +1,7 @@
 /* ==========================================================================
    SOTC Hotels - Payment processing (payment-processing.html)
-   Walks the progress steps (~3 s) then redirects based on a validated
-   payment result. Direct access without a result returns to payment.
+   Walks the progress steps (~3 s) then redirects when a simulated payment
+   result is available. Direct access stays on this static progress screen.
    ========================================================================== */
 (function (window, document) {
   "use strict";
@@ -14,12 +14,9 @@
   var fill = document.querySelector(".js-progress-fill");
   var live = document.getElementById("processingStatus");
 
-  var result = SOTC.store.get("payment", null);
-  if (!result || (result.status !== "success" && result.status !== "failed")) {
-    window.location.replace("payment.html");
-    return;
-  }
-  var target = result.status === "failed" ? "payment-failed.html" : "booking-confirmation.html";
+  var result = SOTC && SOTC.store ? SOTC.store.get("payment", null) : null;
+  var hasPaymentResult = result && (result.status === "success" || result.status === "failed");
+  var target = hasPaymentResult && result.status === "failed" ? "payment-failed.html" : hasPaymentResult ? "booking-confirmation.html" : null;
 
   function setStep(index) {
     steps.forEach(function (li, i) {
@@ -38,8 +35,12 @@
     setStep(current);
     if (current >= steps.length) {
       window.clearInterval(timer);
-      if (live) live.textContent = "Done. Redirecting...";
-      window.setTimeout(function () { window.location.replace(target); }, reduced ? 100 : 350);
+      if (target) {
+        if (live) live.textContent = "Done. Redirecting...";
+        window.setTimeout(function () { window.location.replace(target); }, reduced ? 100 : 350);
+      } else if (live) {
+        live.textContent = "Done.";
+      }
     }
   }, reduced ? 300 : STEP_MS);
 })(window, document);

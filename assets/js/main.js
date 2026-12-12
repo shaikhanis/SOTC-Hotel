@@ -300,6 +300,21 @@
       }
     });
 
+    /* Interactions inside a desktop mega menu must not reach the document
+       click handler below. Otherwise changing Holiday Packages to another
+       tab immediately closes the panel. */
+    $(document).on("click", ".sotc-mega-menu", function (e) {
+      e.stopPropagation();
+    });
+
+    $(document).on("click", ".sotc-mega-tab", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var $tab = $(this);
+      $tab.addClass("is-active").attr("aria-selected", "true")
+        .siblings(".sotc-mega-tab").removeClass("is-active").attr("aria-selected", "false");
+    });
+
     $(document).on("click", function () {
       closeNavMenus();
     });
@@ -345,6 +360,80 @@
       $input.removeAttr("aria-invalid").val("");
       SOTC.toast("Thanks! You are subscribed to SOTC offers.", "success");
     });
+  }
+
+  /* Mobile Holidays is a real expandable panel beneath the icon rail. It is
+     intentionally static: it mirrors the supplied SOTC hierarchy without
+     loading remote navigation or tracking code. */
+  function initMobileHolidayPanel() {
+    $(document).on("click", ".js-mobile-holiday-open", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var $button = $(this);
+      var $panel = $("#" + $button.attr("aria-controls"));
+      var open = $button.attr("aria-expanded") === "true";
+      $button.attr("aria-expanded", String(!open));
+      $panel.prop("hidden", open);
+      if (!open) {
+        $panel.find("[data-mobile-holiday-content]").prop("hidden", true);
+        $panel.find('[data-mobile-holiday-content="packages"]').prop("hidden", false);
+        $panel.find(".mobile-header-mega__drill").prop("hidden", true);
+        $panel.find(".js-mobile-holiday-tab").removeClass("is-active").attr("aria-selected", "false").first().addClass("is-active").attr("aria-selected", "true");
+      }
+    });
+
+    $(document).on("click", ".js-mobile-holiday-tab", function () {
+      var $tab = $(this);
+      var name = $tab.data("mobile-holiday-tab");
+      var $panel = $tab.closest(".mobile-header-mega");
+      $tab.addClass("is-active").attr("aria-selected", "true").siblings().removeClass("is-active").attr("aria-selected", "false");
+      $panel.find("[data-mobile-holiday-content]").prop("hidden", true);
+      $panel.find('[data-mobile-holiday-content="' + name + '"]').prop("hidden", false);
+      $panel.find(".mobile-header-mega__drill").prop("hidden", true);
+    });
+
+    $(document).on("click", ".js-mobile-holiday-drill", function () {
+      var $panel = $(this).closest(".mobile-header-mega");
+      if ($(this).attr("aria-controls")) {
+        $panel.find("[data-mobile-holiday-content]").prop("hidden", true);
+        $("#" + $(this).attr("aria-controls")).prop("hidden", false);
+      }
+    });
+
+    $(document).on("click", ".js-mobile-holiday-back", function () {
+      var $panel = $(this).closest(".mobile-header-mega");
+      $panel.find(".mobile-header-mega__drill").prop("hidden", true);
+      $panel.find('[data-mobile-holiday-content="packages"]').prop("hidden", false);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Desktop header: mirrors the live SOTC two-stage header. The utility row
+     is visible at the top of the page and the main navigation condenses once
+     the visitor starts scrolling. No external header scripts are required.
+     ------------------------------------------------------------------------ */
+  function initDesktopHeader() {
+    var header = document.querySelector(".site-header");
+    if (!header || !window.matchMedia) return;
+
+    var desktop = window.matchMedia("(min-width: 1200px)");
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      header.classList.toggle("is-condensed", desktop.matches && window.scrollY > 48);
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    desktop.addEventListener("change", update);
+    update();
   }
 
   function closeNavMenus() {
@@ -467,6 +556,8 @@
   $(function () {
 
     initNavigation();
+    initMobileHolidayPanel();
+    initDesktopHeader();
     initLoginModal();
     initRipple();
     SOTC.reveal();
