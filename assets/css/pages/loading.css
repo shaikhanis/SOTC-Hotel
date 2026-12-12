@@ -1,0 +1,204 @@
+/* ==========================================================================
+   SOTC Hotels - Search loading page (hotel-search-loading.html)
+   Figma desktop 41:616 (no footer), mobile 117:5104. Prefix: ld-
+   ========================================================================== */
+
+/* --- Search band under the header (Figma 95:1760: 110px, 16px padding) --- */
+.ld-band {
+  position: relative;
+  z-index: 5;
+  padding: var(--space-6) 0;
+  background-color: var(--color-white);
+  border-top: 0.5px solid var(--color-secondary-100);
+  border-bottom: 0.5px solid var(--color-secondary-100);
+  box-shadow: 1px 8px 5px 0 rgba(0, 0, 0, 0.01), 1px 4px 4px 0 rgba(0, 0, 0, 0.02), 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* --- Mobile compact summary (Figma 117:5109), hidden on larger screens --- */
+.ld-summary {
+  display: none;
+}
+
+/* --- Loader + tips (Figma 41:617 at y403, 41:620 at y754) --- */
+.ld-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 171px var(--container-gutter) 113px;
+}
+
+.ld-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 176px;
+  height: 176px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-2xl);
+}
+
+.ld-loader__img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.ld-loader__text {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+}
+
+.ld-tips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 100%;
+  margin-top: 175px;
+}
+
+.ld-tips__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 568px;
+  max-width: 100%;
+  padding: var(--space-8);
+  text-align: center;
+  background-color: var(--color-primary-50);
+  border-radius: var(--radius-md);
+}
+
+.ld-tips__title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  color: var(--color-primary-500);
+}
+
+.ld-tips__text {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-500);
+}
+
+.ld-tips__text.is-active {
+  animation: fade-in var(--duration-base) ease;
+}
+
+.ld-tips__dots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.ld-tips__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  cursor: pointer;
+  background-color: rgba(1, 78, 162, 0.22);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-base) ease;
+}
+
+/* Active pill is 30px wide in Figma (41:627) */
+.ld-tips__dot.is-active {
+  width: 30px;
+  background-color: var(--color-secondary-500);
+}
+
+/* Manual link, only shown after the auto redirect is paused */
+.ld-skip {
+  display: none;
+  margin-top: var(--space-9);
+}
+
+.ld-skip.is-visible {
+  display: inline-flex;
+}
+
+/* --- Mobile (Figma 117:5104): summary bar replaces header + search band --- */
+@media (max-width: 767.98px) {
+  .page-loading .site-header,
+  .ld-band {
+    display: none;
+  }
+
+  .ld-summary {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky, 20);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-3) var(--space-6) var(--space-6);
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-neutral-50);
+  }
+
+  .ld-summary__back {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-primary-50);
+    border-radius: var(--radius-2xl);
+  }
+
+  .ld-summary__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ld-summary__city {
+    overflow: hidden;
+    font-size: var(--fs-h6);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-base);
+    color: var(--color-body);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ld-summary__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-base);
+    color: var(--color-neutral-300);
+  }
+
+  .ld-summary__dot {
+    width: 4px;
+    height: 4px;
+    background-color: var(--color-neutral-300);
+    border-radius: 50%;
+  }
+
+  /* Loader at y246 in a frame whose bar ends at y112 */
+  .ld-loading {
+    padding: 134px var(--container-gutter) var(--space-12);
+  }
+
+  .ld-tips {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .ld-tips__box {
+    width: 100%;
+    padding: var(--space-8) var(--space-6);
+  }
+}

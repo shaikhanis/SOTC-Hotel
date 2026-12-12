@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your SOTC hotel booking payment demo is complete.">
+  <meta name="robots" content="noindex">
+  <title>Booking Confirmation | SOTC Hotels</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-checkout page-result page-result--success">
+  <!-- @partial:header-checkout -->
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="checkout-header">
+    <div class="l-container">
+      <div class="checkout-header__inner">
+        <a class="checkout-header__logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo.svg" alt="SOTC For Holidays" width="92" height="32"></a>
+        <div class="checkout-header__right">
+          <span class="checkout-header__label">Toll Free:</span>
+          <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
+          <button type="button" class="btn-login js-open-login">Login</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- @/partial:header-checkout -->
+  <main id="main" class="l-main page-enter">
+    <div class="l-container">
+      <h1 class="visually-hidden">Booking confirmation</h1>
+      <div class="co-layout">
+        <div class="co-main">
+          <section class="co-result co-result--success" aria-labelledby="resultTitle" aria-live="polite">
+            <div class="co-result__banner">
+              <span class="co-result__icon" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="18" height="18"></span>
+              <div class="co-result__content">
+                <h2 class="co-result__title" id="resultTitle">Thank you for your booking!</h2>
+                <p class="co-result__message">Your payment demo completed successfully. This static demo does not create a real reservation or charge a payment method.</p>
+                <div class="co-result__reference">
+                  <p class="co-result__ref">Ref. No. <strong class="js-payment-reference">HO00158913</strong></p>
+                  <button type="button" class="btn-sotc btn-sotc--outline js-copy" data-copy="HO00158913" aria-label="Copy booking reference"><img src="assets/icons/icon-copy-red.svg" alt="" width="16" height="16"><span class="js-copy-label">Copy</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="co-result__actions">
+              <a class="btn-sotc" href="index.html">Search more hotels</a>
+              <a class="btn-sotc btn-sotc--outline" href="hotel-listing.html">Back to hotel results</a>
+            </div>
+          </section>
+
+          <section class="co-panel is-open js-panel" aria-labelledby="summaryTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" id="summaryToggle" aria-expanded="true" aria-controls="summaryBody">
+                <span class="co-panel__label"><span class="co-panel__title" id="summaryTitle">Booking Summary</span></span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body" id="summaryBody">
+              <div class="co-summary">
+                <div class="co-summary__info">
+                  <h3 class="co-summary__room">Deluxe Room, 1 Queen Bed with Breakfast</h3>
+                  <p class="co-summary__meta"><span class="co-summary__meta-label"><img src="assets/icons/icon-night.svg" alt="" width="16" height="16">Stays:</span>2 Nights</p>
+                  <p class="co-summary__meta"><span class="co-summary__meta-label"><img class="co-summary__icon-user" src="assets/icons/icon-user.svg" alt="" width="16" height="16">No. of Travelers</span>2 Adults, 1 Child</p>
+                  <div class="co-summary__links">
+                    <button type="button" class="co-link js-policy-open" data-policy="cancellation"><img src="assets/icons/icon-new-window-red.svg" alt="" width="16" height="16">Cancellation Policy</button>
+                    <button type="button" class="co-link js-policy-open" data-policy="hotel"><img src="assets/icons/icon-new-window-red.svg" alt="" width="16" height="16">Hotel Policy</button>
+                  </div>
+                </div>
+                <div class="co-summary__times">
+                  <div class="co-summary__time"><span class="co-summary__time-label"><img src="assets/icons/icon-clock.svg" alt="" width="16" height="16">Check-In</span><strong class="co-summary__time-value">12:00 PM</strong><span class="co-summary__date">17 May, 2026</span></div>
+                  <span class="co-summary__divider" aria-hidden="true"></span>
+                  <div class="co-summary__time"><span class="co-summary__time-label"><img src="assets/icons/icon-check-out.svg" alt="" width="16" height="16">Check-Out</span><strong class="co-summary__time-value">10:30 AM</strong><span class="co-summary__date">19 May, 2026</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="co-contact" aria-label="Booking contact details">
+            <p class="co-contact__item"><img src="assets/icons/icon-mail.svg" alt="" width="20" height="20"><span>al***@gmail.com</span></p>
+            <p class="co-contact__item"><img class="co-contact__phone" src="assets/icons/icon-call.svg" alt="" width="20" height="20"><span>+91 ******5544</span></p>
+          </section>
+        </div>
+
+        <aside class="co-aside" aria-label="Fare details">
+          <section class="co-fare" aria-labelledby="fareTitle">
+            <div class="co-fare__body">
+              <h2 class="co-fare__title" id="fareTitle">Fare Break-Up</h2>
+              <dl class="co-fare__rows">
+                <div class="co-fare__row"><dt>Base Amount<span class="co-fare__note">(1 room x 1 night)</span></dt><dd>₹ 14 200</dd></div>
+                <div class="co-fare__row"><dt>Fees &amp; Taxes</dt><dd>₹ 850</dd></div>
+                <div class="co-fare__row"><dt>Promo Discount</dt><dd class="js-fare-promo">- ₹ 600</dd></div>
+                <div class="co-fare__row"><dt>Edge Points</dt><dd class="js-fare-edge">- ₹ 300</dd></div>
+                <div class="co-fare__row"><dt>Convenience Fee</dt><dd>₹ 50</dd></div>
+                <div class="co-fare__row"><dt>GST@</dt><dd>- ₹ 2 652</dd></div>
+              </dl>
+              <hr class="co-fare__rule">
+              <p class="co-fare__total"><span class="co-fare__total-label js-total-label">Payment Due</span><strong class="co-fare__total-value js-fare-total">₹ 12 380</strong></p>
+            </div>
+            <div class="co-fare__mode">
+              <p class="co-fare__mode-label">Selected Payment Mode:</p>
+              <p class="co-fare__mode-value"><span class="co-fare__radio" aria-hidden="true"></span><span class="js-mode-label">Pay At Hotel</span></p>
+            </div>
+          </section>
+          <section class="co-manage" aria-labelledby="manageTitle">
+            <div class="co-manage__inner">
+              <div class="co-manage__text">
+                <h2 class="co-manage__title" id="manageTitle">Manage Booking</h2>
+                <p class="co-manage__desc">This demo does not create a real reservation. Return to search to explore other stays.</p>
+              </div>
+              <a class="btn-sotc btn-sotc--outline co-manage__btn" href="index.html">Search hotels</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="pgPolicyModal" tabindex="-1" aria-labelledby="pgPolicyTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head"><h2 class="co-modal__title" id="pgPolicyTitle">Cancellation Policy</h2><button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button></div>
+        <div class="co-modal__body co-policy">
+          <div class="js-policy-panel" data-policy-panel="cancellation"><h3 class="co-policy__heading">CANCELLATION POLICY</h3><p>Cancellation eligibility and charges depend on the selected room rate and the hotel's terms. Review the cancellation terms shown with your room before confirming a booking.</p></div>
+          <div class="js-policy-panel" data-policy-panel="hotel" hidden><h3 class="co-policy__heading">HOTEL POLICY</h3><ul class="co-policy__list"><li>Standard check-in time is 12:00 PM and check-out time is 10:30 AM.</li><li>A valid government photo ID is required for every adult guest at check-in.</li><li>Early check-in and late check-out are subject to availability.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- @partial:login -->
+  <!-- Login / OTP modal (Figma 276:3591) -->
+  <div class="modal fade modal-sotc login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <button type="button" class="login-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        <div class="login-modal__media">
+          <div class="owl-carousel js-login-carousel">
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-staycation.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Enjoy a Warm Staycation with Flat 25% OFF!</p><p class="login-slide__desc">Book your first hotel with us and get a flat 25% off. Use Code: TCSPECIAL25</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-honeymoon.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Special Honeymoon Trips - Save Up to 40%!</p><p class="login-slide__desc">Exclusive offers on honeymoon packages. Book now and enjoy up to 40% off on top destinations.</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-winter.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Embrace the Winter Magic - Up to 35% OFF!</p><p class="login-slide__desc">Explore Norway’s stunning winter landscapes with up to 35% off on stays and experiences</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-flight.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Take Off with Flat 12% OFF on Your First Flight!</p><p class="login-slide__desc">Book your first flight and enjoy a flat 12% off. Use Code: TCFLIGHT12</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-cruise.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Cruise Away with Savings - Flat 15% OFF!</p><p class="login-slide__desc">Book your first cruise and enjoy a flat 15% off on all bookings.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="login-modal__body">
+          <img class="login-modal__logo" src="assets/images/sotc-logo-footer.jpg" alt="SOTC For Holidays" width="136" height="51">
+          <!-- Step 1: mobile number or email -->
+          <form class="login-modal__step js-login-step-1" novalidate>
+            <h2 class="login-modal__title" id="loginModalTitle">Login to your Account</h2>
+            <p class="login-modal__text">Login or signup to enjoy exclusive discounts and offers on our top trending holiday packages</p>
+            <div class="login-modal__input-wrap">
+              <label class="visually-hidden" for="loginId">Mobile Number or Email ID</label>
+              <img class="login-modal__input-icon" src="assets/icons/icon-user-circle.svg" alt="" width="14" height="14">
+              <input class="input-sotc login-modal__input" id="loginId" name="loginId" type="text" inputmode="email" autocomplete="username" placeholder="Mobile Number or Email ID" maxlength="80" required aria-describedby="loginIdError">
+            </div>
+            <p class="field__error" id="loginIdError" hidden></p>
+            <img class="login-modal__divider" src="assets/icons/divider-dashed.svg" alt="" width="329" height="1">
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Send OTP</button>
+            <p class="login-modal__signup">Don’t have an account? <a class="js-demo-link" href="#">SignUp</a></p>
+          </form>
+          <!-- Step 2: OTP -->
+          <form class="login-modal__step js-login-step-2" novalidate hidden>
+            <h2 class="login-modal__title">Verify OTP</h2>
+            <p class="login-modal__text">Enter the 6 digit code sent to <strong class="js-login-target"></strong> <button type="button" class="btn-sotc--link login-modal__edit js-login-edit">Edit</button></p>
+            <div class="otp-inputs" role="group" aria-label="One time password">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 2">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 3">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 4">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 5">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 6">
+            </div>
+            <p class="field__error js-otp-error" hidden>Please enter the complete 6 digit OTP.</p>
+            <p class="login-modal__resend">Didn’t receive the code? <button type="button" class="btn-sotc--link js-otp-resend">Resend OTP</button> <span class="js-otp-timer"></span></p>
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Verify &amp; Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <!-- @/partial:login -->
+  <script src="assets/vendor/jquery/jquery.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.js"></script>
+  <script src="assets/vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/checkout-common.js"></script>
+  <script src="assets/js/pages/payment-result.js"></script>
+</body>
+</html>

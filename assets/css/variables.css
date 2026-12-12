@@ -1,0 +1,317 @@
+/* ==========================================================================
+   SOTC Hotels - Design tokens
+   Source: Figma "SOTC-Hotels" variables (Primary, Secondry, Neutrals, Success,
+   Warning, Error, Chips, typography styles, Shadow/Small).
+   ========================================================================== */
+
+/* ---------- Local font: Poppins (OFL, see assets/fonts/Poppins-OFL.txt) ---------- */
+/* Latin */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-300-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Latin extended */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-ext-300-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Devanagari subset - provides the Rupee sign (U+20B9) */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/poppins-devanagari-300-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-devanagari-400-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-devanagari-500-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-devanagari-600-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-devanagari-700-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+:root {
+  /* ---------- Colour: Primary ---------- */
+  --color-primary-50: #FDE8E9;
+  --color-primary-100: #F9B9BB;
+  --color-primary-200: #F6979A;
+  --color-primary-300: #F2676C;
+  --color-primary-400: #EF494F;
+  --color-primary-500: #EB1C23;
+  --color-primary-600: #D61920;
+  --color-primary-tint: #FFF2F3;
+  /* active nav pill fill */
+  --color-brand-red: #FF0000;
+  /* footer "Subscribe" fill (Figma: bg red) */
+
+  /* ---------- Colour: Secondary ("Secondry" in Figma) ---------- */
+  --color-secondary-50: #EBEBEB;
+  --color-secondary-100: #C0C0C0;
+  --color-secondary-200: #A1A1A1;
+  --color-secondary-400: #5C5C5C;
+  --color-secondary-500: #333333;
+  --color-text-secondary: #444444;
+  /* "secondary/Text" */
+
+  /* ---------- Colour: Neutrals ---------- */
+  --color-neutral-50: #E6E8EA;
+  --color-neutral-100: #B1B8BF;
+  --color-neutral-200: #8B95A0;
+  --color-neutral-300: #566575;
+  --color-neutral-400: #35475A;
+  --color-neutral-500: #031931;
+
+  /* ---------- Colour: Status ---------- */
+  --color-success-50: #E6F6EE;
+  --color-success-500: #00A651;
+  --color-warning-50: #FEF3E9;
+  --color-warning-500: #F58320;
+  --color-warning-600: #DF771D;
+  --color-error-50: #FAE8E9;
+  --color-error-500: #C81720;
+  --color-chips-50: #E6F4FB;
+  --color-chips-200: #8ACEEE;
+  --color-highlight-yellow: #FFF5B0;
+
+  /* ---------- Colour: Base ---------- */
+  --color-body: #1E0001;
+  /* "Default/Body" */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-dark-panel: #333333;
+  /* dark accordion headers on TDP/PDP */
+  --color-footer-bar: #444444;
+  --color-border-footer: #E3E3E3;
+  --color-surface-m3: #FFFBFE;
+  /* M3/sys/light/surface */
+  --color-outline-m3: #79747E;
+  /* M3/sys/light/outline */
+  --color-on-surface-m3: #1C1B1F;
+  --color-placeholder: #7B7B7B;
+  --color-section-pink: #FDE8E9;
+  /* tinted section bands on Home */
+  --color-overlay: rgba(30, 0, 1, 0.55);
+
+  /* ---------- Typography ---------- */
+  --font-family-base: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  /* XSmall */
+  --fs-sm: 12px;
+  /* Small */
+  --fs-base: 14px;
+  /* Base */
+  --fs-lg: 16px;
+  /* Large */
+  --fs-h6: 18px;
+  /* Heading 6 */
+  --fs-h5: 20px;
+  /* Heading 5 */
+  --fs-h4: 22px;
+  --fs-h3: 25px;
+  /* Heading 3 */
+  --fs-h2: 28px;
+  --fs-display: 32px;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-base: 1.4;
+
+  /* ---------- Spacing scale (Figma auto-layout gaps) ---------- */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+  --space-9: 32px;
+  --space-10: 40px;
+  --space-11: 48px;
+  --space-12: 56px;
+  --space-13: 64px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 28px;
+  --radius-round: 50%;
+
+  /* ---------- Shadows ---------- */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  /* Shadow/Xsmall */
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.10);
+  /* Shadow/Small */
+  --shadow-dropdown:
+    0 40px 11px 0 rgba(0, 0, 0, 0),
+    0 25px 10px 0 rgba(0, 0, 0, 0.01),
+    0 14px 9px 0 rgba(0, 0, 0, 0.05),
+    0 6px 6px 0 rgba(0, 0, 0, 0.09),
+    0 2px 3px 0 rgba(0, 0, 0, 0.10);
+  --shadow-card-hover: 0 12px 24px -8px rgba(16, 24, 40, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(235, 28, 35, 0.25);
+
+  /* ---------- Layout ---------- */
+  --frame-desktop: 1360px;
+  /* Figma desktop frame */
+  --container-max: 1252px;
+  /* content width (x 54 to 1306) */
+  --container-gutter: 16px;
+  /* mobile side padding (Figma mobile x=16) */
+  --header-gutter: 24px;
+  --z-dropdown: 1050;
+  --z-sticky: 1020;
+  --z-header: 1030;
+  --z-drawer: 1060;
+  --z-modal: 1070;
+  --z-toast: 1090;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+
+  /* ---------- Bootstrap overrides (CSS variable layer) ---------- */
+  --bs-body-font-family: var(--font-family-base);
+  --bs-body-font-size: var(--fs-base);
+  --bs-body-line-height: var(--lh-base);
+  --bs-body-color: var(--color-body);
+  --bs-primary: var(--color-primary-500);
+  --bs-primary-rgb: 235, 28, 35;
+  --bs-danger: var(--color-error-500);
+  --bs-success: var(--color-success-500);
+  --bs-warning: var(--color-warning-500);
+  --bs-link-color: var(--color-primary-500);
+  --bs-link-color-rgb: 235, 28, 35;
+  --bs-link-hover-color: var(--color-primary-600);
+  --bs-link-hover-color-rgb: 214, 25, 32;
+  --bs-border-color: var(--color-secondary-50);
+  --bs-border-radius: var(--radius-md);
+  --bs-form-invalid-color: var(--color-error-500);
+  --bs-form-invalid-border-color: var(--color-error-500);
+  --bs-form-valid-color: var(--color-success-500);
+  --bs-form-valid-border-color: var(--color-success-500);
+}

@@ -1,0 +1,2981 @@
+/* ==========================================================================
+   SOTC Hotels - Hotel detail page (PDP)
+   Figma: 144:691 (desktop), 228:3287 (mobile), overlays 492:6182, 852:5172,
+   887:4827, 878:33080, 230:2419. Every selector is scoped to .page-detail.
+   ========================================================================== */
+
+/* ---------- Page-scoped values with no global token ---------- */
+.page-detail {
+  --pdp-border: #E4E4E4;
+  --pdp-border-room: #E1E1E1;
+  --pdp-head-border: #606060;
+  --pdp-chip-border: #E6EDF6;
+  --pdp-green-border: #B0E3C9;
+  --pdp-red-border: #EEB7BA;
+  --pdp-deadline: #874812;
+  --pdp-plan-bg: #F6F6F6;
+  --pdp-tint: #FFF8F8;
+  --pdp-note-bg: #FFECDB;
+  --pdp-radio-border: #D0D5DD;
+  --pdp-radio-fill: #F2DBDC;
+  --pdp-per-night: #6E6B7B;
+  --pdp-input-bg: #F3F3F3;
+  --pdp-input-border: #DBDBDB;
+  --pdp-offer-border: #95AFB5;
+  --pdp-faded: #BFBFBF;
+  --pdp-code: rgba(68, 68, 68, 0.5);
+  --pdp-sheet-border: #DADADA;
+  --pdp-arrow-bg: rgba(0, 0, 0, 0.49);
+  --pdp-dot-border: #6C6C6C;
+  --pdp-tab-shadow: 0 4px 4px 0 rgba(197, 197, 197, 0.12), 0 4px 4px 0 rgba(197, 197, 197, 0.12);
+  --pdp-pop-shadow: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1)) drop-shadow(0 7px 3.5px rgba(0, 0, 0, 0.09)) drop-shadow(0 16px 5px rgba(0, 0, 0, 0.05));
+  --pdp-sticky-top: 0px;
+  --pdp-bar-h: 70px;
+}
+
+@media (max-width: 1199.98px) {
+  .page-detail {
+    --pdp-sticky-top: 60px; /* mobile/tablet header is sticky (components.css) */
+  }
+}
+
+/* ==========================================================================
+   Search band (216:1197) + mobile summary bar (228:8415)
+   Below 992px the band is a Bootstrap .offcanvas-lg bottom sheet.
+   ========================================================================== */
+/* Figma mobile PDP has no site header: the summary bar replaces it */
+@media (max-width: 991.98px) {
+  .page-detail .site-header {
+    display: none;
+  }
+}
+
+.page-detail .pdp-summary {
+  display: none;
+}
+
+.page-detail .pdp-round-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--color-primary-50);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-round-btn:hover {
+  background-color: var(--color-primary-100);
+}
+
+.page-detail .pdp-round-btn:active {
+  transform: scale(0.94);
+}
+
+.page-detail .pdp-round-btn--lg {
+  width: 40px;
+  height: 40px;
+}
+
+.page-detail .pdp-summary__text {
+  display: flex;
+  flex: 1;
+  margin-left: var(--space-3);
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-detail .pdp-summary__city {
+  overflow: hidden;
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-base);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-summary__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-300);
+  white-space: nowrap;
+}
+
+.page-detail .pdp-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--color-neutral-300);
+  border-radius: var(--radius-round);
+}
+
+/* Desktop band */
+@media (min-width: 992px) {
+  .page-detail .pdp-search {
+    position: relative;
+    z-index: 5;
+    padding: var(--space-6) 0;
+    background-color: var(--color-white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 4px rgba(0, 0, 0, 0.02);
+  }
+}
+
+.page-detail .pdp-search__head {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .page-detail .pdp-summary {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 68px;
+    padding: var(--space-3) var(--container-gutter) 15px;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-neutral-50);
+  }
+
+  /* Edit search sheet */
+  .page-detail .pdp-search.offcanvas-lg {
+    --bs-offcanvas-height: auto;
+    --bs-offcanvas-zindex: var(--z-drawer);
+    max-height: 92vh;
+    padding: 30px 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 30px 30px 0 0;
+    box-shadow: none;
+  }
+
+  .page-detail .pdp-search.offcanvas-lg::before {
+    content: "";
+    position: absolute;
+    top: var(--space-3);
+    left: 50%;
+    width: 42px;
+    height: 6px;
+    margin-left: -21px;
+    background-color: var(--color-neutral-50);
+    border-radius: 5px;
+  }
+
+  .page-detail .pdp-search__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+  }
+
+  .page-detail .pdp-search__title {
+    font-size: var(--fs-h6);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-base);
+  }
+}
+
+/* ==========================================================================
+   Breadcrumb + title (216:1396, 583:3020)
+   ========================================================================== */
+.page-detail .pdp-breadcrumb {
+  padding-top: var(--space-6);
+}
+
+.page-detail .pdp-breadcrumb .breadcrumb-sotc {
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+}
+
+.page-detail .pdp-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: var(--space-6) 0 18px;
+}
+
+.page-detail .pdp-title__name {
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+}
+
+.page-detail .pdp-title__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-h6);
+  line-height: var(--lh-base);
+  white-space: nowrap;
+}
+
+.page-detail .pdp-title__star-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================================================
+   Two-column layout (left 929 / right 287, gap 36)
+   ========================================================================== */
+.page-detail .pdp-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 36px;
+  padding-bottom: 0; /* footer margin-top supplies the 48px gap */
+}
+
+.page-detail .pdp-layout__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-detail .pdp-layout__aside {
+  flex: 0 0 287px;
+  width: 287px;
+}
+
+/* Sticky aside; a negative top lets a tall aside scroll to its bottom first */
+.page-detail .pdp-aside {
+  position: sticky;
+  top: min(calc(var(--pdp-sticky-top) + 72px), calc(100vh - 900px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ==========================================================================
+   Photo mosaic (216:2279)
+   ========================================================================== */
+.page-detail .pdp-gallery {
+  display: grid;
+  grid-template-columns: 469fr 217fr 217fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 13px;
+  aspect-ratio: 929 / 253;
+}
+
+.page-detail .pdp-gallery__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-gallery__tile--main {
+  grid-row: 1 / span 2;
+}
+
+.page-detail .pdp-gallery--skeleton .skeleton {
+  display: block;
+  height: 100%;
+}
+
+.page-detail .pdp-gallery__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-gallery__media img {
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-gallery__media.is-loaded img {
+  transition: transform 600ms var(--ease-out), filter 500ms var(--ease-out), opacity 500ms var(--ease-out);
+}
+
+.page-detail .pdp-gallery__tile:hover .pdp-gallery__media.is-loaded img {
+  transform: scale(1.05);
+}
+
+/* "See All Photos" overlay on the last tile */
+.page-detail .pdp-gallery__more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.737px;
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  color: var(--color-white);
+  text-decoration: underline;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: var(--radius-md);
+  mix-blend-mode: normal;
+  transition: background-color var(--duration-base) ease;
+}
+
+.page-detail .pdp-gallery__tile:hover .pdp-gallery__more {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Mobile gallery carousel (228:3637)
+   ========================================================================== */
+.page-detail .pdp-mgallery {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .page-detail .pdp-mgallery {
+    position: relative;
+    display: block;
+    height: 212px;
+    overflow: hidden;
+  }
+
+  .page-detail .pdp-mgallery__slide {
+    display: block;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  .page-detail .pdp-mgallery__media {
+    display: block;
+    height: 212px;
+  }
+
+  /* Dots (Figma 228:3639): 8px white, active red with white ring */
+  .page-detail .pdp-mgallery .owl-dots {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .page-detail .pdp-mgallery .owl-carousel button.owl-dot span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    background-color: var(--color-white);
+    border: 0;
+    border-radius: var(--radius-round);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: background-color var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+  }
+
+  .page-detail .pdp-mgallery .owl-carousel button.owl-dot.active span {
+    background-color: var(--color-primary-500);
+    box-shadow: inset 0 0 0 1.5px var(--color-white), 0 1px 2px rgba(0, 0, 0, 0.25);
+    transform: scale(1.1);
+  }
+}
+
+/* ==========================================================================
+   Amenity icon row (216:2495) + All Amenities popover (852:5172)
+   ========================================================================== */
+.page-detail .pdp-amenity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: 22px;
+  list-style: none;
+}
+
+.page-detail .pdp-amenity-row__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 80px;
+}
+
+.page-detail .pdp-amenity-row__item:first-child {
+  width: auto;
+  padding-right: var(--space-7);
+}
+
+.page-detail .pdp-amenity-row__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--pdp-tint);
+  border: 0.833px solid var(--color-primary-200);
+  border-radius: var(--radius-xl);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-amenity-row__item:hover .pdp-amenity-row__tile {
+  transform: translateY(-2px);
+}
+
+.page-detail .pdp-amenity-row__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.page-detail .pdp-amenity-row__icon--wifi {
+  height: 18.79px;
+}
+
+.page-detail .pdp-amenity-row__label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-amenity-row__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.page-detail .pdp-amenity-row__more:hover .pdp-amenity-row__tile {
+  background-color: var(--color-primary-50);
+}
+
+/* ---------- Popovers (bubble with a tail, Figma "Union") ---------- */
+.page-detail .pdp-pop-anchor {
+  position: relative;
+}
+
+.page-detail .pdp-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 25px;
+  z-index: var(--z-dropdown);
+  padding: var(--space-5) var(--space-9) var(--space-5) var(--space-4);
+  text-align: left;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary-50);
+  border-radius: 9px;
+  filter: var(--pdp-pop-shadow);
+}
+
+.page-detail .pdp-popover::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 11px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--color-white);
+  border-right: 1px solid var(--color-primary-50);
+  border-bottom: 1px solid var(--color-primary-50);
+  transform: rotate(45deg);
+}
+
+.page-detail .pdp-popover--amenities {
+  width: 155px;
+  padding: var(--space-5);
+}
+
+.page-detail .pdp-popover--map {
+  left: -6px;
+  width: 233px;
+}
+
+.page-detail .pdp-popover--hotel {
+  left: -6px;
+  width: 258px;
+}
+
+.page-detail .pdp-popover__title {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-popover__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+  list-style: none;
+}
+
+.page-detail .pdp-popover__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+  white-space: nowrap;
+}
+
+.page-detail .pdp-popover__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+  white-space: normal;
+}
+
+.page-detail .pdp-popover__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 16.8px;
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.page-detail .pdp-popover__close:hover {
+  background-color: var(--color-primary-50);
+  transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   Mobile Download PDF / Share row (898:18731)
+   ========================================================================== */
+.page-detail .pdp-mactions {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .page-detail .pdp-mactions {
+    display: flex;
+    gap: var(--space-8);
+    margin-top: var(--space-7);
+  }
+
+  .page-detail .pdp-mactions__btn {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    line-height: normal;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    background-color: var(--color-white);
+    border: 1px solid var(--pdp-input-border);
+    border-radius: 10px;
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+
+  .page-detail .pdp-mactions__btn:hover {
+    background-color: var(--pdp-tint);
+    border-color: var(--color-primary-100);
+  }
+}
+
+/* ==========================================================================
+   Sticky tabs (216:2651) - active state per 263:3731 / 234:3711
+   ========================================================================== */
+.page-detail .pdp-tabs {
+  position: sticky;
+  top: var(--pdp-sticky-top);
+  z-index: var(--z-sticky);
+  margin-top: var(--space-8);
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-border);
+  border-bottom: 0; /* the active bar sits on the bottom edge (Figma 216:2651) */
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-xs) var(--radius-xs);
+  box-shadow: var(--pdp-tab-shadow);
+}
+
+.page-detail .pdp-tabs__track {
+  display: flex;
+  align-items: center;
+  padding: 15px 0 0; /* 1px stroke + 15 = Figma 16 */
+}
+
+.page-detail .pdp-tabs__tab {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-tabs__label {
+  width: 100%;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 24px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--duration-base) ease;
+}
+
+.page-detail .pdp-tabs__bar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-primary-500);
+  border-radius: var(--radius-xs);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.page-detail .pdp-tabs__tab:hover {
+  color: var(--color-primary-500);
+}
+
+.page-detail .pdp-tabs__tab.is-active {
+  color: var(--color-primary-500);
+}
+
+.page-detail .pdp-tabs__tab.is-active .pdp-tabs__bar {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Section cards (About / Amenities / Instructions / Policy)
+   ========================================================================== */
+.page-detail .pdp-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-11);
+  margin-top: var(--space-6);
+}
+
+.page-detail .pdp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 23px; /* 1px stroke + 23 = Figma 24 inside padding */
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-border);
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-card__title {
+  overflow: hidden;
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  text-overflow: ellipsis;
+}
+
+/* ---------- About (217:2806) ---------- */
+.page-detail .pdp-about__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--pdp-border);
+}
+
+.page-detail .pdp-about__address {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.page-detail .pdp-about__address > img {
+  flex-shrink: 0;
+}
+
+.page-detail .pdp-about__address-text {
+  min-width: 0;
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-about__link {
+  padding: 0;
+  margin-left: var(--space-1);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  color: var(--color-primary-500);
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.page-detail .pdp-about__address-text .pdp-about__link {
+  margin-left: var(--space-5);
+}
+
+.page-detail .pdp-about__link:hover {
+  color: var(--color-primary-600);
+  text-decoration: underline;
+}
+
+.page-detail .pdp-about__desc {
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-about__desc .pdp-about__link {
+  margin-left: 0;
+}
+
+.page-detail .pdp-about__ellipsis {
+  font-weight: var(--fw-regular);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-about__desc:not(.is-expanded) .pdp-about__desc-more {
+  display: none;
+}
+
+.page-detail .pdp-about__desc.is-expanded .pdp-about__desc-more {
+  animation: fade-in var(--duration-base) ease;
+}
+
+.page-detail .pdp-about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  margin: 0;
+  text-align: center;
+}
+
+.page-detail .pdp-about__stat:nth-child(3) {
+  margin-left: 12px; /* Figma: 48px between the two stat groups, 36px inside */
+}
+
+.page-detail .pdp-about__stat dt {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-tight);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-about__stat dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+}
+
+/* ==========================================================================
+   Room & Rates (221:10347)
+   ========================================================================== */
+.page-detail .pdp-rooms__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 36px;
+}
+
+.page-detail .pdp-rooms__title {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  white-space: nowrap;
+}
+
+.page-detail .pdp-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.page-detail .pdp-filters__label {
+  flex-shrink: 0;
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+}
+
+.page-detail .pdp-filters__chips {
+  display: flex;
+  gap: var(--space-5);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.page-detail .pdp-filters__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.page-detail .pdp-filter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 36px;
+  padding: 0 var(--space-6);
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+  color: var(--color-body);
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-chip-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.page-detail .pdp-filter:hover {
+  border-color: var(--color-primary-200);
+}
+
+.page-detail .pdp-filter:active {
+  transform: scale(0.97);
+}
+
+.page-detail .pdp-filter.is-active {
+  color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-500);
+}
+
+.page-detail .pdp-filter__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.page-detail .pdp-filter--breakfast .pdp-filter__icon {
+  width: 13.71px;
+}
+
+.page-detail .pdp-filter__text--mobile,
+.page-detail .pdp-filter--hotel {
+  display: none;
+}
+
+.page-detail .pdp-rooms__list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-6);
+}
+
+/* ---------- Room accordion (219:10161) ---------- */
+.page-detail .pdp-room__heading {
+  font-size: inherit;
+}
+
+.page-detail .pdp-room__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 53px;
+  padding: var(--space-5) var(--space-6);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--color-dark-panel);
+  border: 1px solid var(--pdp-head-border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition: border-radius var(--duration-base) ease;
+}
+
+.page-detail .pdp-room:not(.is-open) .pdp-room__head {
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-room__name {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-base);
+  color: var(--color-white);
+}
+
+.page-detail .pdp-room__toggle {
+  position: relative;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.page-detail .pdp-room__head:hover .pdp-room__toggle {
+  transform: scale(1.08);
+}
+
+.page-detail .pdp-room__toggle-icon {
+  position: absolute;
+  top: -0.5px;
+  left: -0.5px;
+  transition: opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+}
+
+.page-detail .pdp-room__toggle-icon--plus {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.page-detail .pdp-room:not(.is-open) .pdp-room__toggle-icon--plus {
+  opacity: 1;
+  transform: none;
+}
+
+.page-detail .pdp-room:not(.is-open) .pdp-room__toggle-icon--minus {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+/* Height animation via grid rows (0fr <-> 1fr) */
+.page-detail .pdp-room__collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-in-out);
+}
+
+.page-detail .pdp-room:not(.is-open) .pdp-room__collapse {
+  grid-template-rows: 0fr;
+}
+
+.page-detail .pdp-room__collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-detail .pdp-room__collapse-inner > .pdp-room__body {
+  transition: opacity var(--duration-base) ease;
+}
+
+.page-detail .pdp-room:not(.is-open) .pdp-room__collapse-inner > .pdp-room__body {
+  opacity: 0;
+}
+
+.page-detail .pdp-room__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-6) 15px; /* 1px stroke + 15 = Figma 16 */
+  border: 1px solid var(--pdp-border-room);
+  border-top: 0;
+}
+
+.page-detail .pdp-room__aside {
+  display: flex;
+  flex: 0 0 269px;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 269px;
+}
+
+.page-detail .pdp-room__plans {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.page-detail .pdp-room--skeleton .pdp-room__head {
+  border: 0;
+}
+
+.page-detail .pdp-skeleton-media {
+  display: block;
+  height: 160px;
+}
+
+.page-detail .pdp-skeleton-plan {
+  display: block;
+  height: 195px;
+  border-radius: var(--radius-xl);
+}
+
+/* ---------- Room image carousel ---------- */
+.page-detail .pdp-room__carousel {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-room__slide {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+  background: none;
+  border: 0;
+}
+
+.page-detail .pdp-room__media {
+  display: block;
+  height: 160px;
+  border-radius: var(--radius-md);
+}
+
+/* Room arrows: 24px round (shared look with lightbox arrows, see below) */
+.page-detail .pdp-room__arrow {
+  width: 24px;
+  height: 24px;
+  border-width: 1px;
+}
+
+.page-detail .pdp-room__arrow--prev {
+  left: var(--space-3);
+}
+
+.page-detail .pdp-room__arrow--next {
+  right: var(--space-3);
+}
+
+.page-detail .pdp-room__arrow-glyph {
+  width: 6px;
+  height: 10px;
+}
+
+.page-detail .pdp-room__carousel .owl-dots {
+  position: absolute;
+  top: 146px;
+  left: 50%;
+  z-index: 2;
+  gap: var(--space-1);
+  margin: 0;
+  filter: drop-shadow(0 1px 0.5px rgba(0, 0, 0, 0.1)) drop-shadow(0 2px 1px rgba(0, 0, 0, 0.09));
+  transform: translateX(-50%);
+}
+
+.page-detail .pdp-room__carousel .owl-carousel button.owl-dot span {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-secondary-100);
+  border: 1px solid var(--pdp-dot-border);
+  border-radius: 5px;
+}
+
+.page-detail .pdp-room__carousel .owl-carousel button.owl-dot.active span {
+  width: 20px;
+  background-color: var(--color-white);
+  border-color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-room__subtitle {
+  padding-bottom: var(--space-6);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-base);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--pdp-border);
+}
+
+.page-detail .pdp-room__inclusions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-room__inclusions-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+}
+
+.page-detail .pdp-room__inclusions-list {
+  padding-left: 18px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  list-style: disc;
+}
+
+/* ---------- Rate plan card ---------- */
+.page-detail .pdp-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: 15px; /* 1px stroke + 15 = Figma 16 */
+  background-color: var(--pdp-plan-bg);
+  border: 1px solid var(--pdp-border-room);
+  border-radius: var(--radius-xl);
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+}
+
+.page-detail .pdp-plan:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.page-detail .pdp-plan.is-selected {
+  background-color: var(--pdp-tint);
+  border-color: var(--color-primary-500);
+}
+
+.page-detail .pdp-plan:not([hidden]),
+.page-detail .pdp-room:not([hidden]) {
+  animation: fade-in var(--duration-base) ease;
+}
+
+.page-detail .pdp-plan__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--pdp-border);
+}
+
+.page-detail .pdp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 7px var(--space-3);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  line-height: 14px;
+  color: var(--color-body);
+  white-space: nowrap;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-green-border);
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-badge--red {
+  border-color: var(--pdp-red-border);
+}
+
+.page-detail .pdp-badge--button {
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-badge--button:hover {
+  background-color: var(--color-success-50);
+}
+
+.page-detail .pdp-badge__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.page-detail .pdp-badge__icon--zero {
+  width: 13.02px;
+  height: 13px;
+}
+
+.page-detail .pdp-badge__icon--hotel {
+  height: 7.38px;
+  margin: 0 -0.34px 0 0.34px;
+}
+
+.page-detail .pdp-badge__info {
+  width: 10px;
+  height: 10px;
+}
+
+.page-detail .pdp-plan__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.page-detail .pdp-plan__name {
+  margin: 0;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-base);
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-plan__policy {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+}
+
+.page-detail .pdp-plan__deadline {
+  color: var(--pdp-deadline);
+}
+
+.page-detail .pdp-plan__policy-link {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.page-detail .pdp-plan__policy-link:hover {
+  color: var(--color-primary-500);
+  text-decoration: underline;
+}
+
+.page-detail .pdp-plan__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.page-detail .pdp-plan__price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-plan__amount {
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-plan__unit {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  white-space: nowrap;
+}
+
+.page-detail .pdp-plan__select {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 100px;
+  height: 40px;
+  padding: var(--space-4) var(--space-6);
+  font-family: inherit;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: 26px;
+  color: var(--color-primary-500);
+  cursor: pointer;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary-100);
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.page-detail .pdp-plan__select:hover {
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-500);
+}
+
+.page-detail .pdp-plan__select:active {
+  transform: scale(0.97);
+}
+
+.page-detail .pdp-plan__check {
+  display: none;
+}
+
+.page-detail .pdp-plan__select.is-selected .pdp-plan__check {
+  display: block;
+}
+
+.page-detail .pdp-plan__select.is-selected {
+  color: var(--color-white);
+  background-color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  animation: pop-in var(--duration-slow) var(--ease-out);
+}
+
+/* ---------- No Rooms (878:34234) ---------- */
+.page-detail .pdp-norooms {
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-8) var(--space-8);
+  text-align: center;
+}
+
+.page-detail .pdp-norooms__media {
+  display: block;
+  width: 492px;
+  max-width: 100%;
+  aspect-ratio: 492 / 300;
+  overflow: hidden;
+}
+
+/* The art board has a headline on top and white space below that Figma crops off */
+.page-detail .pdp-norooms__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform: scale(1.12);
+  transform-origin: 50% 78%;
+}
+
+.page-detail .pdp-norooms__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.page-detail .pdp-norooms__title {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+}
+
+.page-detail .pdp-norooms__sub {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+}
+
+/* ---------- Amenities chips (221:10811) ---------- */
+.page-detail .pdp-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.page-detail .pdp-amenities__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--fs-base);
+  line-height: 15px;
+  color: var(--color-neutral-400);
+  white-space: nowrap;
+  background-color: var(--pdp-tint);
+  border: 1px solid var(--color-primary-100);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Instructions / Policy (221:11026, 221:11087) ---------- */
+.page-detail .pdp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.page-detail .pdp-info__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.page-detail .pdp-info__group + .pdp-info__group {
+  padding-top: 22px;
+  border-top: 1px solid var(--pdp-border);
+}
+
+.page-detail .pdp-info__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+}
+
+.page-detail .pdp-info__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+}
+
+.page-detail .pdp-info__list {
+  padding-left: 21px;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+  list-style: disc;
+}
+
+/* Figma uses a small text bullet */
+.page-detail .pdp-info__list li::marker,
+.page-detail .pdp-room__inclusions-list li::marker {
+  font-size: 0.75em;
+}
+
+/* ==========================================================================
+   Booking card (226:1276)
+   ========================================================================== */
+.page-detail .pdp-book {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding: 23px;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-border);
+  border-radius: 10px;
+}
+
+.page-detail .pdp-book__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--pdp-border);
+}
+
+.page-detail .pdp-book__price {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.page-detail .pdp-book__amount {
+  font-size: var(--fs-h3);
+  font-size: 24px;
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-book__unit {
+  font-size: var(--fs-sm);
+  line-height: normal;
+  color: var(--pdp-per-night);
+}
+
+.page-detail .pdp-book__label {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-book__room {
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-book__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- 16px radio (Figma "_Checkbox base") ---------- */
+.page-detail .pdp-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  cursor: pointer;
+}
+
+.page-detail .pdp-radio input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.page-detail .pdp-radio__mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-radio-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-radio__mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background-color: var(--color-primary-500);
+  border-radius: var(--radius-round);
+  transform: scale(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.page-detail .pdp-radio input:checked + .pdp-radio__mark {
+  background-color: var(--pdp-radio-fill);
+  border-color: var(--color-primary-500);
+}
+
+.page-detail .pdp-radio input:checked + .pdp-radio__mark::after {
+  transform: scale(1);
+}
+
+.page-detail .pdp-radio input:focus-visible + .pdp-radio__mark {
+  box-shadow: var(--shadow-focus);
+}
+
+.page-detail .pdp-radio:hover .pdp-radio__mark {
+  border-color: var(--color-primary-300);
+}
+
+.page-detail .pdp-radio__label {
+  overflow: hidden;
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+  color: var(--color-neutral-400);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-book__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+  background-color: var(--pdp-note-bg);
+  border-radius: var(--radius-md);
+}
+
+.page-detail .pdp-book__note img {
+  flex-shrink: 0;
+}
+
+.page-detail .pdp-book__note strong {
+  font-weight: var(--fw-semibold);
+}
+
+.page-detail .pdp-book__note:not([hidden]),
+.page-detail .pdp-sheet__note:not([hidden]) {
+  animation: slide-down var(--duration-base) var(--ease-out);
+}
+
+.page-detail .pdp-book__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.page-detail .pdp-book__cta.btn-sotc {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-3) var(--space-6);
+  font-size: 15px;
+  font-weight: var(--fw-bold);
+  line-height: normal;
+  background-color: var(--color-brand-red);
+  border-color: var(--color-brand-red);
+}
+
+.page-detail .pdp-book__cta.btn-sotc:hover {
+  background-color: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+}
+
+/* Wishlist button (865:5666) */
+.page-detail .pdp-book__wish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-6);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-input-border);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-book__wish:hover {
+  background-color: var(--pdp-tint);
+  border-color: var(--color-primary-100);
+}
+
+.page-detail .pdp-book__wish-icon--on,
+.page-detail .pdp-book__wish.is-active .pdp-book__wish-icon--off {
+  display: none;
+}
+
+.page-detail .pdp-book__wish.is-active .pdp-book__wish-icon--on {
+  display: block;
+  animation: pop-in var(--duration-slow) var(--ease-out);
+}
+
+.page-detail .pdp-book__links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-detail .pdp-book__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: normal;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transition: color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-book__link:last-child {
+  flex: 1;
+}
+
+.page-detail .pdp-book__link:hover {
+  color: var(--color-primary-500);
+}
+
+.page-detail .pdp-book__sep {
+  width: 1px;
+  height: 18px;
+  background-color: var(--color-secondary-100);
+}
+
+/* ==========================================================================
+   Offers card (221:11243)
+   ========================================================================== */
+.page-detail .pdp-offers {
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-border);
+  border-radius: 10px;
+}
+
+.page-detail .pdp-offers__top {
+  padding: var(--space-6) var(--space-8) var(--space-6);
+  border-bottom: 1px solid var(--pdp-border);
+}
+
+.page-detail .pdp-offers__title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-offers__hint {
+  margin: 0 0 0 var(--space-8);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  color: var(--color-success-500);
+}
+
+.page-detail .pdp-coupon {
+  margin-top: var(--space-3);
+}
+
+.page-detail .pdp-coupon__label {
+  display: block;
+  margin: 0 0 var(--space-1) 1px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-coupon__field {
+  position: relative;
+}
+
+.page-detail .pdp-coupon__input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 0 56px 0 var(--space-4);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  background-color: var(--pdp-input-bg);
+  border: 1px solid var(--pdp-input-border);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-coupon__input:focus {
+  background-color: var(--color-white);
+  border-color: var(--color-primary-500);
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.page-detail .pdp-coupon__input.is-invalid {
+  background-color: var(--pdp-tint);
+  border-color: var(--color-error-500);
+  animation: shake 400ms ease;
+}
+
+.page-detail .pdp-coupon__input.is-valid {
+  background-color: var(--color-success-50);
+  border-color: var(--color-success-500);
+}
+
+.page-detail .pdp-coupon__apply {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 34px;
+  padding: 0 var(--space-3);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  color: var(--pdp-faded);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transition: color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-coupon__apply.is-ready {
+  color: var(--color-primary-500);
+}
+
+.page-detail .pdp-coupon .field__error {
+  margin-top: var(--space-1);
+}
+
+.page-detail .pdp-coupon__success {
+  margin-top: var(--space-1);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-base);
+  color: var(--color-success-500);
+  animation: slide-down var(--duration-fast) var(--ease-out);
+}
+
+.page-detail .pdp-offers__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-8) var(--space-8);
+  list-style: none;
+}
+
+.page-detail .pdp-offer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 85px;
+  padding: var(--space-4) var(--space-4) var(--space-3) 25px;
+  cursor: pointer;
+  background-color: var(--pdp-input-bg);
+  border: 1px dashed var(--pdp-offer-border);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-offer input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.page-detail .pdp-offer__radio {
+  position: absolute;
+  top: var(--space-6);
+  left: var(--space-3);
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-secondary-100);
+  border-radius: var(--radius-round);
+  transition: border var(--duration-fast) ease;
+}
+
+.page-detail .pdp-offer__code {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: normal;
+  color: var(--pdp-code);
+}
+
+.page-detail .pdp-offer__logo {
+  width: 12px;
+  height: 13px;
+  object-fit: cover;
+}
+
+.page-detail .pdp-offer__logo--hdfc {
+  width: 15.3px;
+  height: 12px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.page-detail .pdp-offer__desc {
+  display: -webkit-box;
+  margin-left: -15px;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  color: var(--pdp-faded);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.page-detail .pdp-offer:hover {
+  border-color: var(--color-primary-200);
+}
+
+.page-detail .pdp-offer input:focus-visible ~ .pdp-offer__radio {
+  box-shadow: var(--shadow-focus);
+}
+
+.page-detail .pdp-offer.is-active {
+  background-color: var(--pdp-tint);
+  border-style: solid;
+  border-color: var(--color-primary-500);
+}
+
+.page-detail .pdp-offer.is-active .pdp-offer__radio {
+  border: 3px solid var(--color-primary-500);
+}
+
+.page-detail .pdp-offer.is-active .pdp-offer__code {
+  color: var(--color-text-secondary);
+}
+
+.page-detail .pdp-offer.is-active .pdp-offer__desc {
+  color: var(--color-neutral-300);
+}
+
+/* ==========================================================================
+   Coupon messages
+   ========================================================================== */
+.page-detail .pdp-coupon__msg {
+  margin-top: var(--space-1);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-base);
+  animation: slide-down var(--duration-fast) var(--ease-out);
+}
+
+.page-detail .pdp-coupon__msg.is-error {
+  color: var(--color-error-500);
+}
+
+.page-detail .pdp-coupon__msg.is-success {
+  color: var(--color-success-500);
+}
+
+/* ==========================================================================
+   Mobile sticky price bar (230:2401) - shown below 992px (see Responsive)
+   ========================================================================== */
+.page-detail .pdp-bar {
+  display: none;
+}
+
+/* ==========================================================================
+   Payment bottom sheet (230:2419) - Bootstrap offcanvas-bottom
+   ========================================================================== */
+.page-detail .pdp-sheet.offcanvas-bottom {
+  --bs-offcanvas-height: auto;
+  --bs-offcanvas-zindex: var(--z-drawer);
+  max-width: 480px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-6) 30px;
+  overflow: visible;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+}
+
+.page-detail .pdp-sheet__grabber {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 50px;
+  height: 6px;
+  background-color: var(--color-white);
+  border-radius: 5px;
+  transform: translateX(-50%);
+}
+
+.page-detail .pdp-sheet__title {
+  margin: 0 0 var(--space-6) 1px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-base);
+}
+
+.page-detail .pdp-sheet__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.page-detail .pdp-sheet__option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  cursor: pointer;
+  background-color: var(--color-white);
+  border: 1px solid var(--pdp-sheet-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-sheet__option.is-active {
+  border-color: var(--color-primary-200);
+}
+
+.page-detail .pdp-sheet__option .pdp-radio__label {
+  color: var(--color-body);
+}
+
+.page-detail .pdp-sheet__amount {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-300);
+  white-space: nowrap;
+}
+
+.page-detail .pdp-sheet__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: -9px;
+  padding: 17px var(--space-5) var(--space-3);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+  background-color: var(--pdp-note-bg);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.page-detail .pdp-sheet__note img {
+  flex-shrink: 0;
+}
+
+.page-detail .pdp-sheet__note strong {
+  font-weight: var(--fw-semibold);
+}
+
+.page-detail .pdp-sheet__cta.btn-sotc {
+  width: 100%;
+  min-height: 40px;
+  margin-top: var(--space-6);
+  font-weight: var(--fw-regular);
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   Image preview / lightbox (492:6182, mobile 503:9240) - Bootstrap modal
+   ========================================================================== */
+.page-detail .pdp-lightbox {
+  --bs-modal-zindex: var(--z-modal);
+}
+
+.page-detail .pdp-lightbox__dialog {
+  max-width: min(1350px, calc(100vw - 32px));
+  margin: var(--space-6) auto;
+}
+
+.page-detail .pdp-lightbox__content {
+  height: min(915px, calc(100vh - 32px));
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+
+.page-detail .pdp-lightbox__grabber {
+  display: none;
+}
+
+.page-detail .pdp-lightbox__head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: 56px;
+  padding: 0 var(--space-6);
+  background-color: var(--color-primary-500);
+}
+
+.page-detail .pdp-lightbox__title {
+  overflow: hidden;
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  color: var(--color-white);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-detail .pdp-lightbox__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-round);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-lightbox__close:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: rotate(90deg);
+}
+
+.page-detail .pdp-lightbox__close-icon--red {
+  display: none;
+}
+
+.page-detail .pdp-lightbox__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--color-black);
+}
+
+.page-detail .pdp-lightbox__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-detail .pdp-lightbox__img.is-swapping {
+  animation: fade-in var(--duration-base) ease;
+}
+
+/* Round arrow: translucent fill + white ring (shared by room carousel arrows) */
+.page-detail .pdp-lightbox__nav,
+.page-detail .pdp-room__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--pdp-arrow-bg);
+  border: 1.5px solid var(--color-white);
+  border-radius: var(--radius-round);
+  backdrop-filter: blur(2px);
+  transform: translateY(-50%);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.page-detail .pdp-lightbox__nav {
+  width: 36px;
+  height: 36px;
+}
+
+.page-detail .pdp-lightbox__nav:hover,
+.page-detail .pdp-room__arrow:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.page-detail .pdp-lightbox__nav--prev {
+  left: var(--space-8);
+}
+
+.page-detail .pdp-lightbox__nav--next {
+  right: var(--space-8);
+}
+
+.page-detail .pdp-lightbox__nav--prev .pdp-lightbox__glyph,
+.page-detail .pdp-room__arrow--prev .pdp-room__arrow-glyph {
+  transform: scaleX(-1);
+}
+
+.page-detail .pdp-lightbox__bar {
+  flex-shrink: 0;
+  padding: var(--space-6) var(--space-8);
+  background-color: var(--color-white);
+}
+
+.page-detail .pdp-lightbox__thumbs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.page-detail .pdp-lightbox__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.page-detail .pdp-lightbox__thumb {
+  flex: 0 0 100px;
+  width: 100px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
+}
+
+.page-detail .pdp-lightbox__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-detail .pdp-lightbox__thumb:hover {
+  opacity: 0.85;
+}
+
+.page-detail .pdp-lightbox__thumb.is-active {
+  border-color: var(--color-primary-500);
+}
+
+/* ==========================================================================
+   Fare unavailable (887:4827)
+   ========================================================================== */
+.page-detail .pdp-fare__dialog {
+  max-width: 328px;
+  margin-inline: auto;
+}
+
+.page-detail .pdp-fare__content {
+  padding: var(--space-6) 16px;
+  border: 0;
+  border-radius: 20px;
+}
+
+.page-detail .pdp-fare__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 295 / 180;
+  border-radius: var(--radius-xs);
+}
+
+.page-detail .pdp-fare__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.page-detail .pdp-fare__title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-base);
+}
+
+.page-detail .pdp-fare__sub {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+}
+
+.page-detail .pdp-fare__actions {
+  display: flex;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+.page-detail .pdp-fare__btn {
+  flex: 1;
+  height: 48px;
+  padding: 0 var(--space-5);
+  font-family: inherit;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+  color: var(--color-white);
+  cursor: pointer;
+  background-color: var(--color-primary-500);
+  border: 1px solid var(--color-primary-500);
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.page-detail .pdp-fare__btn:hover {
+  background-color: var(--color-primary-600);
+}
+
+.page-detail .pdp-fare__btn:active {
+  transform: scale(0.98);
+}
+
+.page-detail .pdp-fare__btn--outline {
+  color: var(--color-primary-500);
+  background-color: var(--color-white);
+}
+
+.page-detail .pdp-fare__btn--outline:hover {
+  background-color: var(--color-primary-50);
+}
+
+/* ==========================================================================
+   Cancellation policy modal (no Figma frame: built from .modal-sotc)
+   ========================================================================== */
+.page-detail .pdp-policy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-detail .pdp-policy__step {
+  position: relative;
+  padding-left: var(--space-8);
+}
+
+.page-detail .pdp-policy__step::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-error-500);
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 0 3px var(--color-error-50);
+}
+
+.page-detail .pdp-policy__step--free::before {
+  background-color: var(--color-success-500);
+  box-shadow: 0 0 0 3px var(--color-success-50);
+}
+
+.page-detail .pdp-policy__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -14px;
+  left: 5.5px;
+  width: 1px;
+  background-color: var(--pdp-border);
+}
+
+.page-detail .pdp-policy__when {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+}
+
+.page-detail .pdp-policy__what {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-base);
+  color: var(--color-neutral-400);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Laptop: slightly narrower main column, tabs text shrinks */
+@media (max-width: 1299.98px) {
+  .page-detail .pdp-tabs__label {
+    font-size: var(--fs-base);
+  }
+
+  .page-detail .pdp-about__stats {
+    gap: var(--space-6);
+  }
+
+  .page-detail .pdp-about__stat:nth-child(3) {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .page-detail .pdp-layout {
+    gap: var(--space-8);
+  }
+
+  .page-detail .pdp-room__body {
+    flex-direction: column;
+  }
+
+  .page-detail .pdp-room__aside {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .page-detail .pdp-room__carousel {
+    flex: 0 0 269px;
+    width: 269px;
+  }
+
+  .page-detail .pdp-room__subtitle,
+  .page-detail .pdp-room__inclusions {
+    flex: 1 1 200px;
+  }
+
+  .page-detail .pdp-room__plans {
+    width: 100%;
+  }
+
+  .page-detail .pdp-rooms__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .page-detail .pdp-filters {
+    max-width: 100%;
+  }
+}
+
+/* Tablet + mobile: single column, booking card -> sticky bottom bar */
+@media (max-width: 991.98px) {
+  .page-detail {
+    padding-bottom: var(--pdp-bar-h);
+  }
+
+  .page-detail .pdp-layout {
+    flex-direction: column;
+  }
+
+  /* Figma mobile has no booking / offers cards: the price bar + pay sheet replace them */
+  .page-detail .pdp-layout__aside {
+    display: none;
+  }
+
+  .page-detail .pdp-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: var(--pdp-bar-h);
+    padding: 11px var(--container-gutter) 17px;
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-neutral-50);
+    animation: slide-up var(--duration-slow) var(--ease-out);
+  }
+
+  .page-detail .pdp-bar__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    line-height: var(--lh-base);
+  }
+
+  .page-detail .pdp-bar__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    white-space: nowrap;
+  }
+
+  .page-detail .pdp-bar__amount {
+    font-size: var(--fs-h6);
+    font-weight: var(--fw-bold);
+    color: var(--color-primary-500);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-detail .pdp-bar__unit {
+    font-size: var(--fs-xs);
+    color: var(--color-neutral-400);
+  }
+
+  .page-detail .pdp-bar__room {
+    overflow: hidden;
+    font-size: var(--fs-xs);
+    color: var(--color-neutral-300);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-detail .pdp-bar__btn {
+    flex: 0 0 100px;
+    height: 42px;
+    padding: 0 var(--space-5);
+    font-family: inherit;
+    font-size: var(--fs-base);
+    line-height: var(--lh-tight);
+    color: var(--color-white);
+    cursor: pointer;
+    background-color: var(--color-primary-500);
+    border: 0;
+    border-radius: var(--radius-xs);
+    transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  }
+
+  .page-detail .pdp-bar__btn:hover {
+    background-color: var(--color-primary-600);
+  }
+
+  .page-detail .pdp-bar__btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Tabs scroll horizontally (Figma 234:3711 is 567px wide) */
+  .page-detail .pdp-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .page-detail .pdp-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-detail .pdp-tabs__track {
+    min-width: 567px;
+    padding-top: var(--space-3);
+  }
+
+  .page-detail .pdp-tabs__tab {
+    gap: var(--space-3);
+  }
+
+  .page-detail .pdp-tabs__label {
+    font-size: var(--fs-base);
+  }
+
+  /* Mobile filter chips (Figma 898:18293): compact, scroll-x, below the title */
+  .page-detail .pdp-filters {
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .page-detail .pdp-filters__chips {
+    gap: var(--space-3);
+  }
+
+  .page-detail .pdp-filter {
+    gap: var(--space-1);
+    height: 26px;
+    padding: 0 var(--space-3);
+    font-size: var(--fs-2xs);
+  }
+
+  .page-detail .pdp-filter__icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .page-detail .pdp-filter__icon img {
+    max-width: 10px;
+    max-height: 10px;
+  }
+
+  .page-detail .pdp-filter--hotel .pdp-filter__icon,
+  .page-detail .pdp-filter--hotel .pdp-filter__icon img {
+    width: 14px;
+    max-width: 14px;
+  }
+
+  .page-detail .pdp-filter--hotel {
+    display: inline-flex;
+  }
+
+  .page-detail .pdp-filter__text--desktop {
+    display: none;
+  }
+
+  .page-detail .pdp-filter__text--mobile {
+    display: inline;
+  }
+}
+
+/* Mobile (Figma 360 frames) */
+@media (max-width: 767.98px) {
+  .page-detail .pdp-layout {
+    padding-bottom: var(--space-6);
+  }
+
+  /* Tabs bleed to the right screen edge (Figma 234:3711) */
+  .page-detail .pdp-tabs {
+    margin-top: 13px;
+    margin-right: calc(-1 * var(--container-gutter));
+    border-right: 0;
+    border-radius: var(--radius-md) 0 0 var(--radius-xs);
+  }
+
+  /* Mobile chip order: Zero Payment, Free Cancellation, Breakfast, Pay at Hotel (898:18293) */
+  .page-detail .pdp-filter--free {
+    order: 1;
+  }
+
+  .page-detail .pdp-filter--breakfast {
+    order: 2;
+  }
+
+  .page-detail .pdp-filter--hotel {
+    order: 3;
+  }
+
+  /* Mobile room photos have dots only */
+  .page-detail .pdp-room__arrow {
+    display: none;
+  }
+
+  /* About card, mobile type scale (Figma 228:8907) */
+  .page-detail .pdp-about .pdp-card__title {
+    font-size: var(--fs-base);
+  }
+
+  .page-detail .pdp-about__address {
+    align-items: center;
+  }
+
+  .page-detail .pdp-about__address-text,
+  .page-detail .pdp-about__address-text .pdp-about__link {
+    font-size: var(--fs-sm);
+    line-height: 18px;
+  }
+
+  .page-detail .pdp-about__address-text .pdp-about__link {
+    margin-left: var(--space-1);
+  }
+
+  .page-detail .pdp-about__desc,
+  .page-detail .pdp-about__desc .pdp-about__link {
+    font-size: var(--fs-sm);
+    line-height: 21px;
+  }
+
+  /* Collapsed: 3 lines, Read More sits on the last line */
+  .page-detail .pdp-about__desc:not(.is-expanded) {
+    position: relative;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .page-detail .pdp-about__desc:not(.is-expanded) .pdp-about__desc-more {
+    display: inline;
+  }
+
+  .page-detail .pdp-about__desc:not(.is-expanded) .pdp-about__more {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding-left: var(--space-1);
+    background-color: var(--color-white);
+  }
+
+  .page-detail .pdp-about__stat dt {
+    font-size: var(--fs-sm);
+  }
+
+  .page-detail .pdp-tabs__label {
+    line-height: 20px;
+  }
+
+  .page-detail .pdp-mactions__btn {
+    padding-block: 7px;
+  }
+
+  .page-detail .pdp-gallery {
+    display: none;
+  }
+
+  .page-detail .pdp-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    margin: var(--space-6) 0 0;
+  }
+
+  .page-detail .pdp-title__name {
+    font-size: var(--fs-lg);
+  }
+
+  .page-detail .pdp-title__stars {
+    font-size: var(--fs-base);
+  }
+
+  .page-detail .pdp-title__star-box {
+    width: 18px;
+    height: 18px;
+  }
+
+  .page-detail .pdp-title__star-box img {
+    width: 13px;
+    height: 12px;
+  }
+
+  .page-detail .pdp-amenity-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-1);
+    margin-top: var(--space-6);
+  }
+
+  .page-detail .pdp-amenity-row__item,
+  .page-detail .pdp-amenity-row__item:first-child {
+    width: auto;
+    min-width: 32px;
+    padding-right: 0;
+    gap: var(--space-1);
+  }
+
+  .page-detail .pdp-amenity-row__tile {
+    width: 32px;
+    height: 32px;
+    border-radius: 12.8px;
+  }
+
+  .page-detail .pdp-amenity-row__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .page-detail .pdp-amenity-row__icon--wifi {
+    height: 15px;
+  }
+
+  .page-detail .pdp-amenity-row__tile img[src*="dots"] {
+    width: 14.4px;
+    height: 3.2px;
+  }
+
+  .page-detail .pdp-amenity-row__label {
+    font-size: 9px;
+    line-height: 11px;
+  }
+
+  .page-detail .pdp-popover--amenities {
+    right: -8px;
+    left: auto;
+  }
+
+  .page-detail .pdp-popover--amenities::after {
+    right: 18px;
+    left: auto;
+  }
+
+  .page-detail .pdp-sections {
+    gap: var(--space-8);
+    margin-top: var(--space-3);
+  }
+
+  .page-detail .pdp-rooms {
+    margin-top: var(--space-5);
+  }
+
+  .page-detail .pdp-card {
+    gap: 22px;
+    padding: 11px; /* 1px stroke + 11 = Figma 12 */
+  }
+
+  .page-detail .pdp-about {
+    padding: 15px 11px;
+  }
+
+  .page-detail .pdp-card__title {
+    font-size: var(--fs-lg);
+    white-space: normal;
+  }
+
+  .page-detail .pdp-popover--map,
+  .page-detail .pdp-popover--hotel {
+    max-width: calc(100vw - 48px);
+  }
+
+  .page-detail .pdp-about__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  .page-detail .pdp-about__stat dd {
+    font-size: var(--fs-lg);
+  }
+
+  .page-detail .pdp-rooms__title {
+    font-size: var(--fs-lg);
+  }
+
+  .page-detail .pdp-rooms__head {
+    gap: var(--space-6);
+  }
+
+  .page-detail .pdp-room__body {
+    gap: var(--space-8);
+    padding: var(--space-5) 11px;
+  }
+
+  .page-detail .pdp-room__aside {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .page-detail .pdp-room__carousel {
+    flex: none;
+    width: 100%;
+    height: 180px;
+  }
+
+  .page-detail .pdp-room__media {
+    height: 180px;
+  }
+
+  .page-detail .pdp-room__subtitle,
+  .page-detail .pdp-room__inclusions {
+    flex: none;
+    width: 100%;
+  }
+
+  .page-detail .pdp-room__carousel .owl-dots {
+    top: 166px;
+    gap: 2px;
+  }
+
+  .page-detail .pdp-room__carousel .owl-carousel button.owl-dot span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .page-detail .pdp-room__carousel .owl-carousel button.owl-dot.active span {
+    width: 20px;
+  }
+
+  .page-detail .pdp-plan {
+    gap: var(--space-6);
+    padding: 11px;
+  }
+
+  .page-detail .pdp-plan__badges {
+    gap: var(--space-3);
+  }
+
+  .page-detail .pdp-badge {
+    gap: var(--space-3);
+    padding: 5px var(--space-2);
+    font-size: var(--fs-xs);
+  }
+
+  .page-detail .pdp-plan__amount {
+    font-size: var(--fs-lg);
+  }
+
+  .page-detail .pdp-plan__unit {
+    font-size: var(--fs-xs);
+  }
+
+  .page-detail .pdp-plan__select {
+    min-width: 75px;
+    height: 32px;
+    padding: 3px var(--space-5);
+    font-size: var(--fs-base);
+  }
+
+  .page-detail .pdp-norooms {
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .page-detail .pdp-norooms__text {
+    max-width: 251px;
+  }
+
+  .page-detail .pdp-norooms__title {
+    font-size: var(--fs-lg);
+  }
+
+  .page-detail .pdp-norooms__sub {
+    font-size: var(--fs-base);
+  }
+
+  .page-detail .pdp-amenities {
+    gap: var(--space-5) var(--space-3);
+  }
+
+  .page-detail .pdp-info__list {
+    padding-left: 18px;
+    font-size: var(--fs-sm);
+  }
+
+  /* Image Gallery bottom sheet (Figma 503:9240) */
+  .page-detail .pdp-lightbox__dialog {
+    display: flex;
+    align-items: flex-end;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  .page-detail .pdp-lightbox.fade .pdp-lightbox__dialog {
+    transform: translateY(40px);
+  }
+
+  .page-detail .pdp-lightbox.show .pdp-lightbox__dialog {
+    transform: none;
+  }
+
+  .page-detail .pdp-lightbox__content {
+    height: min(748px, calc(100vh - 24px));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .page-detail .pdp-lightbox__grabber {
+    display: block;
+    flex-shrink: 0;
+    width: 50px;
+    height: 6px;
+    margin: var(--space-2) auto 0;
+    background-color: var(--color-secondary-100);
+    border-radius: 5px;
+  }
+
+  .page-detail .pdp-lightbox__head {
+    height: 52px;
+    padding: 0 var(--space-6);
+    background-color: var(--color-white);
+  }
+
+  .page-detail .pdp-lightbox__title {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-base);
+    color: var(--color-body);
+  }
+
+  .page-detail .pdp-lightbox__close {
+    width: 28px;
+    height: 28px;
+    background-color: var(--color-primary-50);
+  }
+
+  .page-detail .pdp-lightbox__close:hover {
+    background-color: var(--color-primary-100);
+  }
+
+  .page-detail .pdp-lightbox__close-icon--white {
+    display: none;
+  }
+
+  .page-detail .pdp-lightbox__close-icon--red {
+    display: block;
+  }
+
+  .page-detail .pdp-lightbox__stage {
+    background-color: #CCCCCC;
+  }
+
+  .page-detail .pdp-lightbox__img {
+    object-fit: contain;
+  }
+
+  .page-detail .pdp-lightbox__nav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .page-detail .pdp-lightbox__nav--prev {
+    left: var(--space-5);
+  }
+
+  .page-detail .pdp-lightbox__nav--next {
+    right: var(--space-5);
+  }
+
+  .page-detail .pdp-lightbox__bar {
+    padding: var(--space-6);
+  }
+
+  .page-detail .pdp-lightbox__thumbs {
+    justify-content: flex-start;
+  }
+
+  .page-detail .pdp-lightbox__thumb {
+    flex-basis: 72px;
+    width: 72px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .page-detail .pdp-amenity-row__label {
+    font-size: 8px;
+  }
+
+  .page-detail .pdp-mactions {
+    gap: var(--space-5);
+  }
+}

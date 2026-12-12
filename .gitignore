@@ -1,0 +1,6 @@
+.vercel/
+.mcp.json
+.vscode/
+node_modules/
+npm-debug.log*
+Thumbs.db

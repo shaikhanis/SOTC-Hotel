@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare hotel deals in New Delhi: filter by price, star rating, locality and amenities, and book with Zero Payment on SOTC Hotels.">
+  <title>Hotels in New Delhi | SOTC Hotels</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-listing">
+  <!-- @partial:header -->
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <!-- Desktop header (Figma 3:761) -->
+    <div class="site-header__desktop">
+      <div class="site-header__top">
+        <div class="site-header__topbar">
+          <div class="site-header__tollfree">
+            <span class="site-header__tollfree-label"><img src="assets/icons/icon-phone.svg" alt="" width="16" height="16">Toll Free:</span>
+            <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
+          <a class="phone-chip" href="tel:18442315928"><img class="phone-chip__flag" src="assets/images/flag-usa.png" alt="USA" width="21" height="16">1844 231 5928 | 1877 827 7682</a>
+          </div>
+          <nav class="site-header__links" aria-label="Utility">
+            <a class="site-header__link js-demo-link" href="#">About us</a>
+            <a class="site-header__link site-header__link--care js-demo-link" href="#">Care</a>
+            <a class="site-header__link js-demo-link" href="#">Our Stores</a>
+            <a class="site-header__link site-header__link--wishlist js-wishlist" href="#">Wishlist</a>
+            <button type="button" class="btn-login js-open-login">Login</button>
+          </nav>
+        </div>
+        <hr class="site-header__divider">
+      </div>
+      <div class="site-header__nav-row">
+        <a class="site-header__logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo.svg" alt="SOTC For Holidays" width="142" height="50"></a>
+        <nav aria-label="Primary">
+          <ul class="main-nav">
+            <li class="main-nav__item">
+              <button type="button" class="nav-pill nav-pill--auto js-nav-toggle" aria-expanded="false" aria-controls="d-menu-holidays"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Holidays</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+              <ul class="nav-menu" id="d-menu-holidays" hidden>
+                <li><a class="nav-menu__link js-demo-link" href="#">India Holidays</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">International Holidays</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Honeymoon Packages</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Group Tours</a></li>
+              </ul>
+            </li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-flights.svg" alt="" width="20" height="20"><span>Flights</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"><span>Hotels</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-cruise.svg" alt="" width="20" height="20"><span>Cruise</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-rewards.svg" alt="" width="20" height="20"><span>Rewards</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-offers.svg" alt="" width="20" height="20"><span>Offers</span></a></li>
+            <li class="main-nav__item">
+              <button type="button" class="nav-pill js-nav-toggle" aria-expanded="false" aria-controls="d-menu-more"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"><span>More</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+              <ul class="nav-menu nav-menu--right" id="d-menu-more" hidden>
+                <li><a class="nav-menu__link js-demo-link" href="#">Visa</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Forex</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Travel Insurance</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Gift Cards</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <!-- Mobile header (Figma 25:1244) -->
+    <div class="site-header__mobile">
+      <div class="site-header__mobile-left">
+        <button type="button" class="site-header__menu-btn js-drawer-open" aria-label="Open menu" aria-controls="siteMenu" aria-expanded="false"><img src="assets/icons/icon-menu.svg" alt="" width="32" height="32"></button>
+        <a class="site-header__mobile-logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo-mobile.svg" alt="SOTC For Holidays" width="100" height="36"></a>
+      </div>
+      <button type="button" class="btn-login btn-login--mobile js-open-login">Login</button>
+    </div>
+  </header>
+  <!-- Mobile menu drawer -->
+  <div class="drawer" id="siteMenu" aria-hidden="true">
+    <div class="drawer__backdrop js-drawer-close"></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer__head">
+        <img src="assets/images/sotc-logo-mobile.svg" alt="SOTC For Holidays" width="100" height="36">
+        <button type="button" class="drawer__close js-drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="drawer__body">
+        <ul class="mobile-nav">
+          <li class="main-nav__item">
+            <button type="button" class="nav-pill nav-pill--auto js-nav-toggle" aria-expanded="false" aria-controls="m-menu-holidays"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Holidays</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+            <ul class="nav-menu" id="m-menu-holidays" hidden>
+              <li><a class="nav-menu__link js-demo-link" href="#">India Holidays</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">International Holidays</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Honeymoon Packages</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Group Tours</a></li>
+            </ul>
+          </li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-flights.svg" alt="" width="20" height="20"><span>Flights</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"><span>Hotels</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-cruise.svg" alt="" width="20" height="20"><span>Cruise</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-rewards.svg" alt="" width="20" height="20"><span>Rewards</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-offers.svg" alt="" width="20" height="20"><span>Offers</span></a></li>
+          <li class="main-nav__item">
+            <button type="button" class="nav-pill js-nav-toggle" aria-expanded="false" aria-controls="m-menu-more"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"><span>More</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+            <ul class="nav-menu nav-menu--right" id="m-menu-more" hidden>
+              <li><a class="nav-menu__link js-demo-link" href="#">Visa</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Forex</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Travel Insurance</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Gift Cards</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="mobile-nav__links">
+          <a class="site-header__link js-demo-link" href="#">About us</a>
+          <a class="site-header__link js-demo-link" href="#">Care</a>
+          <a class="site-header__link js-demo-link" href="#">Our Stores</a>
+          <a class="site-header__link js-wishlist" href="#">Wishlist</a>
+        </div>
+        <div class="mobile-nav__contacts">
+          <span class="site-header__tollfree-label"><img src="assets/icons/icon-phone.svg" alt="" width="16" height="16">Toll Free:</span>
+          <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
+          <a class="phone-chip" href="tel:18442315928"><img class="phone-chip__flag" src="assets/images/flag-usa.png" alt="USA" width="21" height="16">1844 231 5928 | 1877 827 7682</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- @/partial:header -->
+
+  <main id="main" class="l-main page-enter">
+    <!-- Mobile / tablet: search summary + sort & filter bar (Figma 117:5339 / 117:5319) -->
+    <div class="lst-mbar">
+      <div class="lst-summary">
+        <a class="lst-round-btn lst-summary__back" href="index.html" aria-label="Back to home"><img src="assets/icons/icon-arrow-sm-left-red.svg" alt="" width="20" height="20"></a>
+        <div class="lst-summary__text">
+          <p class="lst-summary__city js-city">New Delhi</p>
+          <p class="lst-summary__meta"><span class="js-sum-dates">17 May - 21 May</span><span class="lst-dot" aria-hidden="true"></span><span class="js-sum-rooms">1 Room</span><span class="lst-dot" aria-hidden="true"></span><span class="js-sum-guests">2 Guests</span></p>
+        </div>
+        <button type="button" class="lst-round-btn lst-round-btn--lg js-sheet-open" aria-controls="lstSearchSheet" aria-expanded="false" aria-label="Edit search"><img src="assets/icons/icon-pencil-red.svg" alt="" width="20" height="20"></button>
+      </div>
+      <div class="lst-toolbar" role="toolbar" aria-label="Sort and filter results">
+        <button type="button" class="lst-toolbar__btn js-sheet-open" aria-controls="lstSortSheet" aria-expanded="false"><img src="assets/icons/lst-sort-white.svg" alt="" width="16" height="16">Sort</button>
+        <button type="button" class="lst-toolbar__btn lst-toolbar__btn--filter js-sheet-open" aria-controls="lstFilters" aria-expanded="false"><img src="assets/icons/lst-filter-white.svg" alt="" width="16" height="16">Filter<span class="lst-toolbar__count js-filter-count" hidden>0</span></button>
+        <div class="lst-toolbar__scroll">
+          <button type="button" class="lst-toolbar__chip js-quick" data-quick="zero" aria-pressed="false"><img src="assets/icons/lst-verified-chip.svg" alt="" width="14" height="14">Zero Payment Only<img class="lst-toolbar__x" src="assets/icons/lst-x-circle.svg" alt="" width="16" height="16"></button>
+          <button type="button" class="lst-toolbar__chip js-quick" data-quick="breakfast" aria-pressed="false">Breakfast Included<img class="lst-toolbar__x" src="assets/icons/lst-x-circle.svg" alt="" width="16" height="16"></button>
+          <button type="button" class="lst-toolbar__chip js-quick" data-quick="refundable" aria-pressed="false">Refundable<img class="lst-toolbar__x" src="assets/icons/lst-x-circle.svg" alt="" width="16" height="16"></button>
+          <button type="button" class="lst-toolbar__chip js-quick" data-quick="airport" aria-pressed="false">Airport Nearby<img class="lst-toolbar__x" src="assets/icons/lst-x-circle.svg" alt="" width="16" height="16"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search band (Figma 41:1650); on mobile it is the "Edit Search" sheet (117:5124) -->
+    <section class="lst-band lst-sheet" id="lstSearchSheet" aria-labelledby="lstSearchTitle">
+      <div class="l-container">
+        <div class="lst-sheet__head lst-band__head">
+          <button type="button" class="lst-round-btn js-sheet-close" aria-label="Close search"><img src="assets/icons/icon-arrow-sm-left-red.svg" alt="" width="20" height="20"></button>
+          <h2 class="lst-sheet__title" id="lstSearchTitle">Search</h2>
+        </div>
+        <!-- @partial:search -->
+        <!-- Search widget (Figma 3:195). Behaviour: assets/js/search-widget.js -->
+        <form class="search-widget js-search-widget" id="searchWidget" action="hotel-search-loading.html" role="search" aria-label="Search hotels" novalidate>
+          <div class="search-widget__box">
+            <!-- City -->
+            <div class="search-widget__cell search-widget__cell--city">
+              <div class="search-widget__field search-widget__field--city js-sw-field" data-panel="city">
+                <img class="search-widget__icon" src="assets/icons/icon-location.svg" alt="" width="20" height="20">
+                <div class="search-widget__content search-widget__content--city">
+                  <label class="search-widget__label" for="searchWidget-city">City or Hotel Name</label>
+                  <input class="search-widget__city-input js-sw-city" id="searchWidget-city" name="city" type="text" value="New Delhi, IN" autocomplete="off" maxlength="80" placeholder="Where do you want to stay?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchWidget-city-list">
+                </div>
+              </div>
+              <p class="search-widget__error" role="alert" hidden>Please enter a city or hotel name</p>
+              <div class="search-dd search-dd--city" data-dd="city" hidden>
+                <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Search City or Hotel</div>
+                <p class="city-list__head">Matching Results <img src="assets/icons/icon-search.svg" alt="" width="16" height="16"></p>
+                <ul class="city-list" role="listbox" id="searchWidget-city-list" aria-label="Matching results">
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="New Delhi, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">New Delhi</span><span class="city-option__type">City in India</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Neemrana Fort Palace"><span class="city-option__icon"><img src="assets/icons/icon-hotel-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Neemrana Fort Palace</span><span class="city-option__type">Hotel in Neemrana, Rajasthan</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Kathmandu"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Kathmandu</span><span class="city-option__type">City in Nepal</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Nehru Palace"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Nehru Palace</span><span class="city-option__type">Area in Delhi</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Shaheed Dweep (Neil Island)"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Shaheed Dweep (Neil Island)</span><span class="city-option__type">City in Andaman and Nicobar</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="New Town"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">New Town</span><span class="city-option__type">Area in Kolkata</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Mumbai, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Mumbai</span><span class="city-option__type">City in India</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Bangalore, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Bangalore</span><span class="city-option__type">City in India</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Goa, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Goa</span><span class="city-option__type">State in India</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Jaipur, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Jaipur</span><span class="city-option__type">City in Rajasthan</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Dubai, AE"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Dubai</span><span class="city-option__type">City in UAE</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="DoubleTree by Hilton Dubai M Square Hotel and Residences"><span class="city-option__icon"><img src="assets/icons/icon-hotel-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">DoubleTree by Hilton Dubai M Square Hotel and Residences</span><span class="city-option__type">Hotel in Dubai, UAE</span></span></button></li>
+                </ul>
+                <p class="city-list__empty" hidden>No matching cities or hotels. Try another search.</p>
+              </div>
+            </div>
+            <!-- Dates -->
+            <div class="search-widget__cell search-widget__cell--dates">
+              <button type="button" class="search-widget__field search-widget__field--dates js-sw-field" data-panel="calendar" aria-expanded="false" aria-haspopup="dialog">
+                <span class="search-widget__date-half">
+                  <img class="search-widget__icon" src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-In</span><span class="search-widget__value js-sw-in">Select</span></span>
+                </span>
+                <span class="search-widget__dash" aria-hidden="true">-</span>
+                <span class="search-widget__date-half">
+                  <img class="search-widget__icon" src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-Out</span><span class="search-widget__value js-sw-out">Select</span></span>
+                </span>
+              </button>
+              <input type="hidden" name="checkIn" value="">
+              <input type="hidden" name="checkOut" value="">
+              <div class="search-dd search-dd--calendar" data-dd="calendar" role="dialog" aria-label="Select check-in and check-out date" hidden>
+                <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Select Dates</div>
+                <p class="calendar__title">Select Check-In &amp; Check-Out Date</p>
+                <div class="calendar__months" role="group" aria-label="Choose check-in and check-out dates">
+                  <div class="calendar__nav calendar__nav--prev"><button type="button" class="icon-btn js-cal-prev" aria-label="Previous month" disabled><img class="calendar__nav-bg" src="assets/icons/cal-btn-bg-prev.svg" alt="" width="36" height="36"><img class="calendar__nav-arrow" src="assets/icons/icon-arrow-prev-grey.svg" alt="" width="9" height="14"></button></div>
+                  <div class="calendar__nav calendar__nav--next"><button type="button" class="icon-btn js-cal-next" aria-label="Next month"><img class="calendar__nav-bg" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36"><img class="calendar__nav-arrow" src="assets/icons/icon-arrow-next.svg" alt="" width="9" height="14"></button></div>
+                </div>
+                <div class="search-dd__apply"><button type="button" class="btn-sotc btn-sotc--block btn-sotc--lg js-sw-close">Done</button></div>
+              </div>
+            </div>
+            <!-- Rooms & Guests -->
+            <div class="search-widget__cell search-widget__cell--guests">
+              <button type="button" class="search-widget__field search-widget__field--guests js-sw-field" data-panel="guests" aria-expanded="false" aria-haspopup="dialog">
+                <img class="search-widget__icon" src="assets/icons/icon-users.svg" alt="" width="20" height="20">
+                <span class="search-widget__content"><span class="search-widget__label">Rooms &amp;Guests</span>
+                  <span class="search-widget__value search-widget__value--desktop js-sw-guests">2 Adult</span>
+                  <span class="search-widget__value search-widget__value--mobile"><span class="js-sw-rooms-m">1 Room</span> <span class="search-widget__dot" aria-hidden="true"></span> <span class="js-sw-guests-m">2 Guests</span></span>
+                </span>
+              </button>
+              <div class="search-dd search-dd--guests" data-dd="guests" role="dialog" aria-label="Select rooms and guests" hidden>
+                <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Add Travellers</div>
+                <p class="guests__limit"><img src="assets/icons/icon-exclamation-warning.svg" alt="" width="18" height="18">Maximum 4 Rooms • 4 Guests Per Room</p>
+                <div class="guests__card">
+                  <div class="js-rooms">
+                    <div class="room-block" data-room>
+                      <div class="room-block__head">
+                        <span class="room-block__badge"><img src="assets/icons/icon-room.svg" alt="" width="16" height="16"><strong>Room <span data-room-no>1</span></strong> (<span data-room-total>2</span> Guests)</span>
+                        <button type="button" class="room-block__remove js-room-remove" aria-label="Remove room" hidden><img src="assets/icons/icon-trash-red.svg" alt="" width="18" height="20"></button>
+                      </div>
+                      <div class="room-confirm" role="alertdialog" aria-label="Remove this room?" hidden>
+                        <span>Remove Room <span data-room-no>1</span>?</span>
+                        <span class="room-confirm__actions"><button type="button" class="btn-sotc btn-sotc--outline btn-sotc--sm js-room-cancel">Cancel</button><button type="button" class="btn-sotc btn-sotc--sm js-room-confirm">Remove</button></span>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult</span><span class="pax-row__sub">12 Years &amp; Above</span></div>
+                        <div class="stepper" role="group" aria-label="Adults" data-pax="adults" data-min="1">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease adults"><img src="assets/icons/icon-minus-red.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">2</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase adults"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-child-red.svg" alt="" width="16" height="16">Child <span class="pax-row__title-note" hidden>(With Bed)</span></span><span class="pax-row__sub">2 to 12 Years Old</span></div>
+                        <div class="stepper" role="group" aria-label="Children" data-pax="children" data-min="0">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease children" disabled><img src="assets/icons/icon-minus-disabled.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">0</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase children"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Markup cloned for "Add Room" -->
+                  <template class="js-room-template">
+                    <div class="room-block" data-room>
+                      <div class="room-block__head">
+                        <span class="room-block__badge"><img src="assets/icons/icon-room.svg" alt="" width="16" height="16"><strong>Room <span data-room-no>2</span></strong> (<span data-room-total>2</span> Guests)</span>
+                        <button type="button" class="room-block__remove js-room-remove" aria-label="Remove room"><img src="assets/icons/icon-trash-red.svg" alt="" width="18" height="20"></button>
+                      </div>
+                      <div class="room-confirm" role="alertdialog" aria-label="Remove this room?" hidden>
+                        <span>Remove Room <span data-room-no>2</span>?</span>
+                        <span class="room-confirm__actions"><button type="button" class="btn-sotc btn-sotc--outline btn-sotc--sm js-room-cancel">Cancel</button><button type="button" class="btn-sotc btn-sotc--sm js-room-confirm">Remove</button></span>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult</span><span class="pax-row__sub">12 Years &amp; Above</span></div>
+                        <div class="stepper" role="group" aria-label="Adults" data-pax="adults" data-min="1">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease adults"><img src="assets/icons/icon-minus-red.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">2</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase adults"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-child-red.svg" alt="" width="16" height="16">Child <span class="pax-row__title-note" hidden>(With Bed)</span></span><span class="pax-row__sub">2 to 12 Years Old</span></div>
+                        <div class="stepper" role="group" aria-label="Children" data-pax="children" data-min="0">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease children" disabled><img src="assets/icons/icon-minus-disabled.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">0</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase children"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                  <button type="button" class="add-room-btn js-room-add"><img src="assets/icons/icon-plus-sm-red.svg" alt="" width="16" height="16">Add Room</button>
+                </div>
+                <div class="search-dd__apply"><button type="button" class="btn-sotc btn-sotc--block btn-sotc--lg js-sw-close">Done</button></div>
+              </div>
+            </div>
+          </div>
+          <!-- Submit -->
+          <button type="submit" class="btn-sotc search-widget__submit"><img src="assets/icons/icon-search-white.svg" alt="" width="16" height="16"><span class="search-widget__submit-text">Search</span></button>
+        </form>
+        <!-- @/partial:search -->
+      </div>
+    </section>
+
+    <div class="l-container lst-layout">
+      <!-- Filters: sidebar >= 1200, bottom sheet below (Figma 95:4042 / 72:1912 / m 117:5389) -->
+      <aside class="lst-filters lst-sheet" id="lstFilters" aria-labelledby="lstFiltersTitle">
+        <div class="lst-filters__head">
+          <h2 class="lst-filters__title" id="lstFiltersTitle">Filter Results</h2>
+          <button type="button" class="lst-clear js-clear-filters"><span class="lst-clear__icon"><img src="assets/icons/icon-x-red.svg" alt="" width="10" height="10"></span>Clear All</button>
+          <button type="button" class="lst-sheet__close js-sheet-close" aria-label="Close filters"><img src="assets/icons/icon-x-red.svg" alt="" width="14" height="14"></button>
+        </div>
+        <div class="lst-filters__body">
+          <section class="lst-fgroup lst-fgroup--map">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="true" aria-controls="fgMap"><img class="lst-fgroup__icon" src="assets/icons/icon-map-marker.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Explore on Map</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgMap">
+              <button type="button" class="lst-mapthumb" data-bs-toggle="modal" data-bs-target="#lstMapModal">
+                <img class="lst-mapthumb__img" src="assets/images/listing/lst-map-thumb.jpg" alt="Map of hotels in the area" width="295" height="140" loading="lazy">
+                <span class="lst-mapthumb__pill">Explore Map</span>
+              </button>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgName"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-hotel.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Hotel Name</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgName" hidden>
+              <div class="lst-fsearch">
+                <label class="visually-hidden" for="fgNameSearch">Search by Hotel Name</label>
+                <input class="lst-fsearch__input js-fsearch" id="fgNameSearch" type="search" placeholder="Search by Hotel Name" maxlength="60" autocomplete="off" data-target="fgNameList">
+                <img src="assets/icons/icon-search.svg" alt="" width="20" height="20">
+              </div>
+              <div class="lst-checks" id="fgNameList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="name" value="Shreyas Residency"><span class="check-sotc__mark"></span><span class="lst-check__label">Shreyas Residency</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="name" value="Zip By Spree Hotels Purple Orchid"><span class="check-sotc__mark"></span><span class="lst-check__label">Zip By Spree Hotels Purple Orchid</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="name" value="Evoma Hotel"><span class="check-sotc__mark"></span><span class="lst-check__label">Evoma Hotel</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="name" value="The Signature Inn Hotel"><span class="check-sotc__mark"></span><span class="lst-check__label">The Signature Inn Hotel</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="name" value="Akshara Regency"><span class="check-sotc__mark"></span><span class="lst-check__label">Akshara Regency</span></label>
+              </div>
+              <p class="lst-checks__empty" data-empty-for="fgNameList" hidden>No matches found</p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgPrice"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-price.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Price Range</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgPrice" hidden>
+              <div class="lst-range js-range" data-min="750" data-max="125950">
+                <div class="lst-range__track"><span class="lst-range__fill js-range-fill"></span></div>
+                <label class="visually-hidden" for="fgPriceMin">Minimum price</label>
+                <input class="lst-range__input js-range-min" id="fgPriceMin" type="range" min="750" max="125950" step="50" value="750">
+                <label class="visually-hidden" for="fgPriceMax">Maximum price</label>
+                <input class="lst-range__input js-range-max" id="fgPriceMax" type="range" min="750" max="125950" step="50" value="125950">
+              </div>
+              <p class="lst-range__values"><output class="js-range-min-out" for="fgPriceMin">₹ 750</output><output class="js-range-max-out" for="fgPriceMax">₹ 1 25 950</output></p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgStar"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-star.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Star Rating</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgStar" hidden>
+              <div class="lst-checks lst-checks--2" id="fgStarList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="star" value="3"><span class="check-sotc__mark"></span><span class="lst-check__label">3 Star</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="star" value="4"><span class="check-sotc__mark"></span><span class="lst-check__label">4 Star</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="star" value="5"><span class="check-sotc__mark"></span><span class="lst-check__label">5 Star</span></label>
+              </div>
+              <p class="lst-checks__empty" data-empty-for="fgStarList" hidden>No matches found</p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgLoc"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-location.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Locality or Area</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgLoc" hidden>
+              <div class="lst-fsearch">
+                <label class="visually-hidden" for="fgLocSearch">Search by Locality or Area</label>
+                <input class="lst-fsearch__input js-fsearch" id="fgLocSearch" type="search" placeholder="Search by Locality or Area" maxlength="60" autocomplete="off" data-target="fgLocList">
+                <img src="assets/icons/icon-search.svg" alt="" width="20" height="20">
+              </div>
+              <div class="lst-checks" id="fgLocList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="locality" value="bda"><span class="check-sotc__mark"></span><span class="lst-check__label">BDA Area Main Road</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="locality" value="rrmr"><span class="check-sotc__mark"></span><span class="lst-check__label">Raja Ram Mohan Roy Road</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="locality" value="indianexpress"><span class="check-sotc__mark"></span><span class="lst-check__label">Near Indian Express</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="locality" value="orr"><span class="check-sotc__mark"></span><span class="lst-check__label">Outer Ring Road Nagawara</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="locality" value="cambridge"><span class="check-sotc__mark"></span><span class="lst-check__label">Cambridge Layout Halsoor</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="locality" value="mgroad"><span class="check-sotc__mark"></span><span class="lst-check__label">MG Road</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="locality" value="koramangala"><span class="check-sotc__mark"></span><span class="lst-check__label">Koramangala</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="locality" value="indiranagar"><span class="check-sotc__mark"></span><span class="lst-check__label">Indiranagar</span></label>
+              </div>
+              <button type="button" class="lst-see-more js-see-more" aria-controls="fgLocList" aria-expanded="false">See More</button>
+              <p class="lst-checks__empty" data-empty-for="fgLocList" hidden>No matches found</p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgType"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-property.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Property Type</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgType" hidden>
+              <div class="lst-checks lst-checks--2" id="fgTypeList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="apartment"><span class="check-sotc__mark"></span><span class="lst-check__label">Apartment</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="guesthouse"><span class="check-sotc__mark"></span><span class="lst-check__label">Guesthouse</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="villa"><span class="check-sotc__mark"></span><span class="lst-check__label">Villa</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="aparthotel"><span class="check-sotc__mark"></span><span class="lst-check__label">Aparthotel</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="hotel"><span class="check-sotc__mark"></span><span class="lst-check__label">Hotel</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="resort"><span class="check-sotc__mark"></span><span class="lst-check__label">Resort</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="park"><span class="check-sotc__mark"></span><span class="lst-check__label">Holiday Park</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="type" value="bnb"><span class="check-sotc__mark"></span><span class="lst-check__label">Bed &amp; Breakfast</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="type" value="hostel"><span class="check-sotc__mark"></span><span class="lst-check__label">Hostel</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="type" value="homestay"><span class="check-sotc__mark"></span><span class="lst-check__label">Homestay</span></label>
+              </div>
+              <button type="button" class="lst-see-more js-see-more" aria-controls="fgTypeList" aria-expanded="false">See More</button>
+              <p class="lst-checks__empty" data-empty-for="fgTypeList" hidden>No matches found</p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgCancel"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-cancellation.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Cancellation Type</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgCancel" hidden>
+              <div class="lst-checks lst-checks--2" id="fgCancelList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="cancel" value="refundable"><span class="check-sotc__mark"></span><span class="lst-check__label">Refundable</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="cancel" value="nonrefundable"><span class="check-sotc__mark"></span><span class="lst-check__label">Non-refundable</span></label>
+              </div>
+              <p class="lst-checks__empty" data-empty-for="fgCancelList" hidden>No matches found</p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgMeals"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-meals.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Meals</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgMeals" hidden>
+              <div class="lst-checks" id="fgMealsList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="meals" value="breakfast"><span class="check-sotc__mark"></span><span class="lst-check__label">Breakfast Included</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="meals" value="half"><span class="check-sotc__mark"></span><span class="lst-check__label">Breakfast + Lunch/Dinner Included</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="meals" value="all"><span class="check-sotc__mark"></span><span class="lst-check__label">All Meals</span></label>
+              </div>
+              <p class="lst-checks__empty" data-empty-for="fgMealsList" hidden>No matches found</p>
+            </div>
+          </section>
+          <section class="lst-fgroup">
+            <h3 class="lst-fgroup__heading">
+              <button type="button" class="lst-fgroup__head js-fgroup" aria-expanded="false" aria-controls="fgAmen"><img class="lst-fgroup__icon" src="assets/icons/icon-filter-amenities.svg" alt="" width="20" height="20"><span class="lst-fgroup__title">Amenities</span><img class="lst-fgroup__chev" src="assets/icons/icon-chevron-down-slate.svg" alt="" width="20" height="20"></button>
+            </h3>
+            <div class="lst-fgroup__body" id="fgAmen" hidden>
+              <div class="lst-checks lst-checks--2" id="fgAmenList">
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="ac"><span class="check-sotc__mark"></span><span class="lst-check__label">Air Conditioning</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="wifi"><span class="check-sotc__mark"></span><span class="lst-check__label">Wifi</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="bar"><span class="check-sotc__mark"></span><span class="lst-check__label">Bar/Lounge</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="pool"><span class="check-sotc__mark"></span><span class="lst-check__label">Swimming Pool</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="gym"><span class="check-sotc__mark"></span><span class="lst-check__label">Fitness</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="business"><span class="check-sotc__mark"></span><span class="lst-check__label">Business Center</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="park"><span class="check-sotc__mark"></span><span class="lst-check__label">Holiday Park</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="restaurant"><span class="check-sotc__mark"></span><span class="lst-check__label">Restaurant</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="checkin24"><span class="check-sotc__mark"></span><span class="lst-check__label">24 Hour Checkin</span></label>
+                <label class="check-sotc lst-check"><input type="checkbox" name="amenity" value="none"><span class="check-sotc__mark"></span><span class="lst-check__label">No Facilities</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="amenity" value="transfer"><span class="check-sotc__mark"></span><span class="lst-check__label">Airport Transfer</span></label>
+                <label class="check-sotc lst-check js-more-item" hidden><input type="checkbox" name="amenity" value="beverage"><span class="check-sotc__mark"></span><span class="lst-check__label">Beverages</span></label>
+              </div>
+              <button type="button" class="lst-see-more js-see-more" aria-controls="fgAmenList" aria-expanded="false">See More</button>
+              <p class="lst-checks__empty" data-empty-for="fgAmenList" hidden>No matches found</p>
+            </div>
+          </section>
+        </div>
+        <div class="lst-filters__foot">
+          <button type="button" class="btn-sotc btn-sotc--outline lst-filters__btn js-clear-filters">Clear All</button>
+          <button type="button" class="btn-sotc lst-filters__btn js-sheet-close">Apply</button>
+        </div>
+      </aside>
+
+      <div class="lst-main">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb-sotc lst-crumbs">
+            <li class="breadcrumb-sotc__item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-sotc__item"><a href="index.html">Hotels</a></li>
+            <li class="breadcrumb-sotc__item" aria-current="page"><span class="js-city">New Delhi</span></li>
+          </ol>
+        </nav>
+
+        <!-- Bank offers (Figma 41:1000) -->
+        <section class="lst-offers carousel-shell" aria-label="Bank offers">
+          <div class="owl-carousel lst-offers__track js-offers">
+            <button type="button" class="lst-offer lst-offer--icici js-sheet-open" aria-controls="lstOffersSheet" aria-expanded="false"><span class="lst-offer__logo"><img src="assets/images/listing/offer-icici.png" alt="ICICI Bank" width="50" height="50"></span><span class="lst-offer__text"><span class="lst-offer__title">Get Flat 10% Off</span><span class="lst-offer__desc">With ICICI Bank Credit or Debit Cards</span></span></button>
+            <button type="button" class="lst-offer lst-offer--gpay js-sheet-open" aria-controls="lstOffersSheet" aria-expanded="false"><span class="lst-offer__logo"><img src="assets/images/listing/offer-gpay.png" alt="Google Pay" width="50" height="50"></span><span class="lst-offer__text"><span class="lst-offer__title">Get Flat 25% Off</span><span class="lst-offer__desc">Payments Done Through Google Pay UPI</span></span></button>
+            <button type="button" class="lst-offer lst-offer--cred js-sheet-open" aria-controls="lstOffersSheet" aria-expanded="false"><span class="lst-offer__logo"><img src="assets/images/listing/offer-cred.png" alt="CRED" width="50" height="50"></span><span class="lst-offer__text"><span class="lst-offer__title">Get Flat 10% Off</span><span class="lst-offer__desc">Payments Done Through CRED App UPI</span></span></button>
+            <button type="button" class="lst-offer lst-offer--hdfc js-sheet-open" aria-controls="lstOffersSheet" aria-expanded="false"><span class="lst-offer__logo"><img src="assets/images/listing/offer-hdfc.png" alt="HDFC Bank" width="50" height="50"></span><span class="lst-offer__text"><span class="lst-offer__title">Get upto ₹2000 Off</span><span class="lst-offer__desc">With HDFC Bank Credit or Debit Cards</span></span></button>
+          </div>
+        </section>
+
+        <!-- Quick filters (Figma 129:14574) -->
+        <div class="lst-quick" role="group" aria-labelledby="lstQuickLabel">
+          <span class="lst-quick__label" id="lstQuickLabel">Quick Filters:</span>
+          <div class="lst-quick__chips">
+            <button type="button" class="lst-qchip js-quick" data-quick="zero" aria-pressed="false"><img src="assets/icons/icon-verified-green-16.svg" alt="" width="16" height="16">Zero Payment Only</button>
+            <button type="button" class="lst-qchip js-quick" data-quick="breakfast" aria-pressed="false"><img src="assets/icons/icon-coffee.svg" alt="" width="14" height="16">Breakfast Included</button>
+            <button type="button" class="lst-qchip js-quick" data-quick="refundable" aria-pressed="false"><img src="assets/icons/icon-cashback-dark-16.svg" alt="" width="16" height="16">Free Cancellation</button>
+            <button type="button" class="lst-qchip js-quick" data-quick="airport" aria-pressed="false"><img src="assets/icons/icon-plane.svg" alt="" width="16" height="16">Near Airport</button>
+          </div>
+        </div>
+
+        <!-- Results header (Figma 129:14493) -->
+        <div class="lst-head">
+          <h1 class="lst-head__title"><span class="js-count">265</span> Hotels Found in <span class="js-city">New Delhi</span></h1>
+          <div class="lst-head__tools">
+            <button type="button" class="lst-filter-btn js-sheet-open" aria-controls="lstFilters" aria-expanded="false"><img src="assets/icons/icon-filter-amenities.svg" alt="" width="16" height="16">Filters<span class="lst-toolbar__count js-filter-count" hidden>0</span></button>
+            <div class="lst-sort">
+              <span class="lst-head__label" id="lstSortLabel">Sort By:</span>
+              <div class="lst-sort__wrap">
+                <button type="button" class="lst-sort__btn js-sort-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="lstSortMenu" aria-labelledby="lstSortLabel lstSortValue"><span class="js-sort-value" id="lstSortValue">Price: Lowest First</span><img src="assets/icons/icon-chevron-down-sm.svg" alt="" width="16" height="16"></button>
+                <ul class="lst-sort__menu" id="lstSortMenu" role="listbox" aria-labelledby="lstSortLabel" tabindex="-1" hidden>
+                  <li class="lst-sort__opt" role="option" aria-selected="true" data-sort="price-asc" tabindex="-1"><span class="radio-sotc__mark"></span>Price: Lowest First</li>
+                  <li class="lst-sort__opt" role="option" aria-selected="false" data-sort="price-desc" tabindex="-1"><span class="radio-sotc__mark"></span>Price: Highest First</li>
+                  <li class="lst-sort__opt" role="option" aria-selected="false" data-sort="star-desc" tabindex="-1"><span class="radio-sotc__mark"></span>Star Rating: Highest First</li>
+                  <li class="lst-sort__opt" role="option" aria-selected="false" data-sort="star-asc" tabindex="-1"><span class="radio-sotc__mark"></span>Star Rating: Lowest First</li>
+                  <li class="lst-sort__opt" role="option" aria-selected="false" data-sort="recommended" tabindex="-1"><span class="radio-sotc__mark"></span>Recommended</li>
+                </ul>
+              </div>
+            </div>
+            <div class="lst-view" role="group" aria-labelledby="lstViewLabel">
+              <span class="lst-head__label" id="lstViewLabel">View:</span>
+              <div class="lst-view__chips">
+                <button type="button" class="lst-view__btn js-view" data-view="grid" aria-pressed="true" aria-label="Grid view"><img class="lst-view__on" src="assets/icons/icon-view-grid.svg" alt="" width="16" height="16"><img class="lst-view__off" src="assets/icons/icon-view-grid-dark.svg" alt="" width="16" height="16"></button>
+                <span class="lst-view__divider" aria-hidden="true"></span>
+                <button type="button" class="lst-view__btn js-view" data-view="list" aria-pressed="false" aria-label="List view"><img class="lst-view__on" src="assets/icons/icon-view-list-red.svg" alt="" width="16" height="16"><img class="lst-view__off" src="assets/icons/icon-view-list.svg" alt="" width="16" height="16"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- No results (Figma 633:6592 / m 628:2932): shown for ?results=none or when filters match nothing -->
+        <div class="lst-empty" id="lstEmpty" hidden>
+          <img class="lst-empty__img" src="assets/images/listing/no-results.jpg" alt="" width="492" height="300" loading="lazy">
+          <h2 class="lst-empty__title">Looks like we are out of Hotels for your current selection</h2>
+          <p class="lst-empty__text">You may adjust your travel dates or explore nearby cities for hotel choices.</p>
+          <button type="button" class="btn-sotc btn-sotc--outline lst-empty__btn js-clear-filters" hidden>Clear All Filters</button>
+        </div>
+
+        <!-- Initial loading skeleton (swapped by SOTC.revealStaticSkeletons) -->
+        <div class="lst-results lst-results--skeleton" data-skeleton="results" aria-hidden="true">
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+        </div>
+
+        <!-- Results (Figma 43:9469). Cards carry data-* used by filter / sort; cards past 8 wait for "Load More" -->
+        <div class="lst-results js-results" id="lstResults" data-skeleton-content="results" aria-live="polite" hidden>
+        <article class="lst-card" data-name="DoubleTree by Hilton Dubai M Square Hotel and Residences" data-price="1408" data-star="4" data-rank="1" data-locality="bda" data-type="hotel" data-cancel="refundable" data-meals="none" data-amenities="wifi restaurant ac gym pool transfer bar business checkin24" data-zero="1" data-airport="0">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-doubletree-villa.jpg" alt="DoubleTree by Hilton Dubai M Square Hotel and Residences" width="398" height="180" loading="lazy"></div>
+            <span class="lst-card__badge">Recommended</span>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add DoubleTree by Hilton Dubai M Square Hotel and Residences to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share DoubleTree by Hilton Dubai M Square Hotel and Residences"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">DoubleTree by Hilton Dubai M Square Hotel and Residences</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">4 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Restaurant</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-gym.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Gym</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-transfer.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Transfer</span></li>
+              <li class="lst-amenity"><button type="button" class="lst-amenity__more js-tip" data-tip="lstTipAmenities" aria-expanded="false" aria-controls="lstTipAmenities"><span class="lst-amenity__icon"><img src="assets/icons/icon-dots-red.svg" alt="" width="18" height="4"></span><span class="lst-amenity__label">+9 More</span><span class="visually-hidden"> amenities</span></button></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><button type="button" class="lst-perk__btn js-tip" data-tip="lstTipPay" aria-expanded="false" aria-controls="lstTipPay"><img src="assets/icons/icon-pay-hotel.svg" alt="" width="14" height="14">Pay at Hotel<img class="lst-perk__info" src="assets/icons/icon-info-sm.svg" alt="" width="10" height="10"><span class="visually-hidden"> - more info</span></button></li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 1 408</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="Treebo Trend The Sai Leela Suites" data-price="1650" data-star="4" data-rank="3" data-locality="rrmr" data-type="guesthouse" data-cancel="nonrefundable" data-meals="breakfast" data-amenities="wifi restaurant ac pool beverage" data-zero="1" data-airport="0">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-treebo-garden.jpg" alt="Treebo Trend The Sai Leela Suites" width="398" height="180" loading="lazy"></div>
+            <span class="lst-card__badge">Recommended</span>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add Treebo Trend The Sai Leela Suites to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share Treebo Trend The Sai Leela Suites"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">Treebo Trend The Sai Leela Suites</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">4 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-beverage.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Beverage</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk lst-perk--error"><img src="assets/icons/icon-no-money.svg" alt="" width="12" height="12">Non-Refundable</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 1 650</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="The Pride Hotel Bangalore" data-price="1890" data-star="4" data-rank="2" data-locality="indianexpress" data-type="hotel" data-cancel="refundable" data-meals="none" data-amenities="wifi ac gym pool transfer business" data-zero="1" data-airport="1">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-pool.jpg" alt="The Pride Hotel Bangalore" width="398" height="180" loading="lazy"></div>
+            <span class="lst-card__badge">Recommended</span>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add The Pride Hotel Bangalore to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share The Pride Hotel Bangalore"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">The Pride Hotel Bangalore</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">4 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-gym.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Gym</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-transfer.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Transfer</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><button type="button" class="lst-perk__btn js-tip" data-tip="lstTipPay" aria-expanded="false" aria-controls="lstTipPay"><img src="assets/icons/icon-pay-hotel.svg" alt="" width="14" height="14">Pay at Hotel<img class="lst-perk__info" src="assets/icons/icon-info-sm.svg" alt="" width="10" height="10"><span class="visually-hidden"> - more info</span></button></li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 1 890</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="The Pride Hotel Bangalore" data-price="2150" data-star="5" data-rank="5" data-locality="orr" data-type="resort" data-cancel="refundable" data-meals="breakfast" data-amenities="wifi restaurant ac gym pool transfer bar checkin24" data-zero="1" data-airport="0">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-tower.jpg" alt="The Pride Hotel Bangalore" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add The Pride Hotel Bangalore to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share The Pride Hotel Bangalore"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">The Pride Hotel Bangalore</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">5 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-gym.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Gym</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-transfer.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Transfer</span></li>
+              <li class="lst-amenity"><button type="button" class="lst-amenity__more js-tip" data-tip="lstTipAmenities" aria-expanded="false" aria-controls="lstTipAmenities"><span class="lst-amenity__icon"><img src="assets/icons/icon-dots-red.svg" alt="" width="18" height="4"></span><span class="lst-amenity__label">+9 More</span><span class="visually-hidden"> amenities</span></button></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Included</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 2 150</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <a class="lst-banner lst-banner--1 js-open-login" href="#" data-banner="1">
+          <img class="lst-banner__img" src="assets/images/listing/banner-login.png" alt="Login to unlock exclusive discounts" width="1024" height="256" loading="lazy">
+        </a>
+        <article class="lst-card" data-name="The Pride Hotel Bangalore" data-price="2390" data-star="3" data-rank="6" data-locality="cambridge" data-type="apartment" data-cancel="refundable" data-meals="none" data-amenities="restaurant ac beverage transfer" data-zero="1" data-airport="1">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-courtyard.jpg" alt="The Pride Hotel Bangalore" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add The Pride Hotel Bangalore to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share The Pride Hotel Bangalore"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">The Pride Hotel Bangalore</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">3 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-beverage.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Beverage</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-transfer.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Transfer</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><button type="button" class="lst-perk__btn js-tip" data-tip="lstTipPay" aria-expanded="false" aria-controls="lstTipPay"><img src="assets/icons/icon-pay-hotel.svg" alt="" width="14" height="14">Pay at Hotel<img class="lst-perk__info" src="assets/icons/icon-info-sm.svg" alt="" width="10" height="10"><span class="visually-hidden"> - more info</span></button></li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 2 390</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="The Pride Hotel Bangalore" data-price="2640" data-star="4" data-rank="4" data-locality="bda" data-type="villa" data-cancel="refundable" data-meals="breakfast" data-amenities="wifi restaurant ac gym pool park" data-zero="1" data-airport="0">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-sunset.jpg" alt="The Pride Hotel Bangalore" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add The Pride Hotel Bangalore to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share The Pride Hotel Bangalore"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">The Pride Hotel Bangalore</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">4 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-gym.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Gym</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Included</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 2 640</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="DoubleTree by Hilton Dubai M Square Hotel and Residences" data-price="2980" data-star="5" data-rank="7" data-locality="rrmr" data-type="hotel" data-cancel="refundable" data-meals="half" data-amenities="wifi restaurant ac pool transfer bar" data-zero="1" data-airport="0">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-doubletree-facade.jpg" alt="DoubleTree by Hilton Dubai M Square Hotel and Residences" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add DoubleTree by Hilton Dubai M Square Hotel and Residences to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share DoubleTree by Hilton Dubai M Square Hotel and Residences"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">DoubleTree by Hilton Dubai M Square Hotel and Residences</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">5 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-transfer.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Transfer</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Included</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 2 980</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="DoubleTree by Hilton Dubai M Square Hotel and Residences" data-price="3420" data-star="5" data-rank="8" data-locality="indianexpress" data-type="resort" data-cancel="refundable" data-meals="none" data-amenities="ac gym pool beverage business" data-zero="1" data-airport="1">
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-doubletree-lagoon.jpg" alt="DoubleTree by Hilton Dubai M Square Hotel and Residences" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add DoubleTree by Hilton Dubai M Square Hotel and Residences to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share DoubleTree by Hilton Dubai M Square Hotel and Residences"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">DoubleTree by Hilton Dubai M Square Hotel and Residences</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">5 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-gym.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Gym</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-beverage.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Beverage</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><button type="button" class="lst-perk__btn js-tip" data-tip="lstTipPay" aria-expanded="false" aria-controls="lstTipPay"><img src="assets/icons/icon-pay-hotel.svg" alt="" width="14" height="14">Pay at Hotel<img class="lst-perk__info" src="assets/icons/icon-info-sm.svg" alt="" width="10" height="10"><span class="visually-hidden"> - more info</span></button></li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 3 420</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="Shreyas Residency" data-price="3850" data-star="3" data-rank="9" data-locality="orr" data-type="guesthouse" data-cancel="nonrefundable" data-meals="none" data-amenities="wifi restaurant ac" data-zero="1" data-airport="0" hidden>
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-treebo-garden.jpg" alt="Shreyas Residency" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add Shreyas Residency to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share Shreyas Residency"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">Shreyas Residency</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">3 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Restaurant</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk lst-perk--error"><img src="assets/icons/icon-no-money.svg" alt="" width="12" height="12">Non-Refundable</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Chargeable</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 3 850</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="Zip By Spree Hotels Purple Orchid" data-price="4290" data-star="3" data-rank="10" data-locality="cambridge" data-type="hotel" data-cancel="refundable" data-meals="breakfast" data-amenities="wifi restaurant ac checkin24" data-zero="1" data-airport="0" hidden>
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-doubletree-villa.jpg" alt="Zip By Spree Hotels Purple Orchid" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add Zip By Spree Hotels Purple Orchid to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share Zip By Spree Hotels Purple Orchid"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">Zip By Spree Hotels Purple Orchid</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">3 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Included</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 4 290</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="Evoma Hotel" data-price="5120" data-star="4" data-rank="11" data-locality="bda" data-type="hotel" data-cancel="refundable" data-meals="all" data-amenities="wifi ac gym pool transfer bar restaurant business" data-zero="1" data-airport="1" hidden>
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-tower.jpg" alt="Evoma Hotel" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add Evoma Hotel to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share Evoma Hotel"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">Evoma Hotel</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">4 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-gym.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Gym</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-pool.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Pool</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-transfer.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Transfer</span></li>
+              <li class="lst-amenity"><button type="button" class="lst-amenity__more js-tip" data-tip="lstTipAmenities" aria-expanded="false" aria-controls="lstTipAmenities"><span class="lst-amenity__icon"><img src="assets/icons/icon-dots-red.svg" alt="" width="18" height="4"></span><span class="lst-amenity__label">+9 More</span><span class="visually-hidden"> amenities</span></button></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk"><img src="assets/icons/icon-cashback.svg" alt="" width="12" height="12">Free Cancellation</li>
+                <li class="lst-perk"><button type="button" class="lst-perk__btn js-tip" data-tip="lstTipPay" aria-expanded="false" aria-controls="lstTipPay"><img src="assets/icons/icon-pay-hotel.svg" alt="" width="14" height="14">Pay at Hotel<img class="lst-perk__info" src="assets/icons/icon-info-sm.svg" alt="" width="10" height="10"><span class="visually-hidden"> - more info</span></button></li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 5 120</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="The Signature Inn Hotel" data-price="6480" data-star="4" data-rank="12" data-locality="rrmr" data-type="aparthotel" data-cancel="nonrefundable" data-meals="breakfast" data-amenities="wifi restaurant ac beverage" data-zero="1" data-airport="0" hidden>
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-sunset.jpg" alt="The Signature Inn Hotel" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add The Signature Inn Hotel to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share The Signature Inn Hotel"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">The Signature Inn Hotel</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">4 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-restaurant.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Breakfast</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-beverage.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">Beverage</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk"><img src="assets/icons/icon-verified-green.svg" alt="" width="10" height="10">Zero Payment Booking</li>
+                <li class="lst-perk lst-perk--error"><img src="assets/icons/icon-no-money.svg" alt="" width="12" height="12">Non-Refundable</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Included</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 6 480</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="lst-card" data-name="Akshara Regency" data-price="7250" data-star="3" data-rank="13" data-locality="indianexpress" data-type="bnb" data-cancel="nonrefundable" data-meals="none" data-amenities="wifi ac" data-zero="0" data-airport="0" hidden>
+          <div class="lst-card__media">
+            <div class="lst-card__img lazy-media"><img src="assets/images/listing/hotel-pride-courtyard.jpg" alt="Akshara Regency" width="398" height="180" loading="lazy"></div>
+            <button type="button" class="lst-card__fab lst-card__fab--wish js-wish" aria-pressed="false" aria-label="Add Akshara Regency to wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="16" height="16"></button>
+            <button type="button" class="lst-card__fab lst-card__fab--share js-share" aria-label="Share Akshara Regency"><img src="assets/icons/icon-share-14.svg" alt="" width="16" height="16"></button>
+          </div>
+          <div class="lst-card__body">
+            <h3 class="lst-card__title"><a class="lst-card__link" href="hotel-detail.html">Akshara Regency</a></h3>
+            <div class="lst-card__meta">
+              <span class="lst-card__star"><img src="assets/icons/icon-star-orange.svg" alt="" width="14" height="14">3 Star Hotel</span>
+              <button type="button" class="lst-card__address js-tip" data-tip="lstTipAddress" aria-expanded="false" aria-controls="lstTipAddress"><img src="assets/icons/icon-location-sm.svg" alt="" width="14" height="14"><span class="lst-card__address-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</span></button>
+            </div>
+            <ul class="lst-card__amenities" aria-label="Amenities">
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-wifi.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">WiFi</span></li>
+              <li class="lst-amenity"><span class="lst-amenity__icon"><img src="assets/icons/icon-amenity-ac.svg" alt="" width="20" height="20"></span><span class="lst-amenity__label">AC Room</span></li>
+            </ul>
+            <div class="lst-card__deal">
+              <ul class="lst-card__perks">
+                <li class="lst-perk lst-perk--error"><img src="assets/icons/icon-no-money.svg" alt="" width="12" height="12">Non-Refundable</li>
+                <li class="lst-perk"><img src="assets/icons/icon-coffee-cup.svg" alt="" width="12" height="14">Breakfast Chargeable</li>
+              </ul>
+              <div class="lst-card__price">
+                <p class="lst-card__price-label">Starting Price:</p>
+                <p class="lst-card__price-value">₹ 7 250</p>
+                <p class="lst-card__price-tax">+ ₹ 230 taxes per night</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <a class="lst-banner lst-banner--2 js-demo-link" href="#" data-banner="2">
+          <img class="lst-banner__img" src="assets/images/listing/banner-edge-points.png" alt="Redeem Edge Points for additional savings" width="1024" height="256" loading="lazy">
+        </a>
+        </div>
+        <div class="lst-results lst-results--more" aria-hidden="true" hidden>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+          <div class="lst-skel">
+            <span class="skeleton lst-skel__img"></span>
+            <span class="skeleton skeleton--title skeleton--w-80"></span>
+            <span class="skeleton skeleton--text skeleton--w-60"></span>
+            <span class="lst-skel__row"><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span><span class="skeleton lst-skel__dot"></span></span>
+            <span class="skeleton lst-skel__box"></span>
+          </div>
+        </div>
+
+        <div class="lst-more">
+          <button type="button" class="btn-sotc btn-sotc--outline lst-more__btn js-load-more">Load More Hotels</button>
+        </div>
+
+        <!-- FAQ (Figma 92:1153) -->
+        <section class="faq lst-faq" aria-labelledby="lstFaqTitle">
+          <h2 class="faq__title lst-faq__title" id="lstFaqTitle"><img src="assets/icons/icon-faq-question.svg" alt="" width="28" height="28">Frequently Asked Questions</h2>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="true" aria-controls="lstFaq0">What is the average cost of a hotel in New Delhi?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq0"><p>Hotel prices in New Delhi typically range from ₹1,500 per night for budget stays to ₹30,000+ for luxury hotels, depending on the season and location.</p></div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstFaq1">Which areas are best for tourists to stay in New Delhi?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq1" hidden><p>Connaught Place is convenient for central sightseeing, Aerocity suits airport access and Karol Bagh or Paharganj offer lively, budget-friendly options.</p></div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstFaq2">Can I book hotels in New Delhi with SOTC as part of a holiday package?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq2" hidden><p>Yes. You can book a hotel on its own or add flights, transfers and sightseeing to create a complete SOTC holiday package.</p></div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstFaq3">Are there hotels near Indira Gandhi International Airport?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq3" hidden><p>Yes, Aerocity and nearby districts offer several hotels within a short drive of Indira Gandhi International Airport.</p></div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstFaq4">Are SOTC New Delhi hotel deals refundable?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq4" hidden><p>Many deals offer free cancellation. Look for the Free Cancellation tag on the hotel card and check the room policy before you book.</p></div>
+          </div>
+          <div class="faq__item lst-faq__item" hidden data-faq-more>
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstFaq5">Can I pay at the hotel?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq5" hidden><p>Selected hotels support Pay at Hotel. Your card is only used to secure the booking and you will not be charged today.</p></div>
+          </div>
+          <div class="faq__item lst-faq__item" hidden data-faq-more>
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstFaq6">How do I use Edge Points on hotel bookings?<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="faq__answer" id="lstFaq6" hidden><p>Log in to your SOTC account and choose to redeem Edge Points on the payment page to get additional savings.</p></div>
+          </div>
+          <button type="button" class="faq__more lst-faq__more js-faq-more" aria-expanded="false">View More</button>
+        </section>
+
+        <!-- About the city (Figma 82:1153, expanded 92:1687) -->
+        <section class="lst-about" aria-labelledby="lstAboutTitle">
+          <h2 class="lst-about__title" id="lstAboutTitle">Hotels in <span class="js-city">New Delhi</span></h2>
+          <p class="lst-about__text">New Delhi brings together historic landmarks, lively neighbourhoods and modern stays for every kind of traveller.<span class="lst-about__rest" hidden> From heritage districts to well-connected business hubs, the capital offers convenient hotels for leisure, family and work trips.</span><button type="button" class="lst-about__toggle js-read-more" aria-expanded="false" aria-controls="lstAboutMore">Read More...</button></p>
+          <div class="lst-about__more" id="lstAboutMore" hidden>
+            <p>Choose from premium hotels, comfortable mid-range stays and budget-friendly options across New Delhi. Compare locations, amenities, cancellation policies and prices before booking.</p>
+            <h3>Why Choose SOTC for Hotel Bookings?</h3>
+            <p>Finding the perfect hotel can be overwhelming, but booking through SOTC simplifies the process. Here’s why thousands of travelers trust us:</p>
+            <ul>
+              <li><strong>Handpicked Hotel Options:</strong> Each property listed with us is quality-verified and reviewed for comfort, safety, and service.</li>
+              <li><strong>Unbeatable Prices:</strong> From luxury resorts to budget hotels, we negotiate the best rates so you don’t have to.</li>
+              <li><strong>Customizable Packages:</strong> Bundle your stay with flights, transfers, and sightseeing tours for added value.</li>
+            </ul>
+            <p>Use the filters to find stays close to airports, metro stations, landmark districts and the places on your itinerary.</p>
+            <h3>Where to Stay in New Delhi: Popular Neighbourhoods</h3>
+            <p>Each area has a different pace and travel advantage. Choose the neighbourhood that best fits your plans:</p>
+            <h4>Connaught Place: Central and Well Connected</h4>
+            <p>Stay close to shopping, dining and metro links with easy access across the capital.</p>
+            <p><strong>Best for:</strong> First-time visitors, business trips and city sightseeing</p>
+            <h4>Aerocity: Convenient for Airport Travel</h4>
+            <p>A modern hospitality district with quick airport access and a wide choice of upscale stays.</p>
+            <p><strong>Best for:</strong> Short stays, international travellers and layovers</p>
+            <h4>Karol Bagh and Paharganj: Lively and Budget Friendly</h4>
+            <p>These busy districts offer convenient transport, markets and value-focused accommodation.</p>
+            <p><strong>Best for:</strong> Budget-conscious travellers and shoppers</p>
+            <h3>Types of Hotels in New Delhi for Every Traveller</h3>
+            <p>New Delhi offers a broad range of stays for leisure, family and work trips:</p>
+            <ul>
+              <li><strong>Luxury Hotels:</strong> Refined rooms, spa facilities, dining and attentive service.</li>
+              <li><strong>Mid-Range Hotels:</strong> Comfortable rooms and practical amenities at balanced rates.</li>
+              <li><strong>Budget Hotels:</strong> Clean, convenient stays close to transport and local attractions.</li>
+              <li><strong>Family-Friendly Hotels:</strong> Spacious rooms, dining options and facilities for all ages.</li>
+            </ul>
+            <h3>How to Book Hotels Online with SOTC?</h3>
+            <ul>
+              <li><strong>Step 1:</strong> Enter your city/destination, check-in and check-out dates, and number of guests.</li>
+              <li><strong>Step 2:</strong> Browse through a variety of options based on price, amenities, and customer ratings.</li>
+              <li><strong>Step 3:</strong> Select the perfect hotel that fits your needs and budget.</li>
+              <li><strong>Step 4:</strong> Proceed to secure payment and receive instant confirmation.</li>
+              <li><strong>Step 5:</strong> Pack your bags and get ready for an unforgettable stay!</li>
+            </ul>
+            <button type="button" class="lst-about__toggle js-read-less" aria-controls="lstAboutMore">Read Less...</button>
+          </div>
+        </section>
+
+        <!-- Link cloud (Figma 571:3861) -->
+        <section class="faq lst-faq lst-cloud-box" aria-label="Popular hotel searches">
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstCloud0">Most Popular Hotels in New Delhi<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud0" hidden>
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">The Leela Palace New Delhi</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Taj Palace</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">The Oberoi New Delhi</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">ITC Maurya</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hyatt Regency Delhi</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">The Lalit New Delhi</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="true" aria-controls="lstCloud1">Hotels by Amenities in New Delhi<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud1">
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with WiFi</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Air Conditioner</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Breakfast</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Pool</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Gym</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Laundry</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Beverage</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Transfer</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Hot Water</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Smoking Area</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Valet Parking</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in New Delhi with Jacuzzi</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstCloud2">Top Searched Hotels Near New Delhi<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud2" hidden>
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels near Connaught Place</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels near India Gate</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels near Karol Bagh</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels near Aerocity</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels near Paharganj</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstCloud3">Popular Cities Near New Delhi<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud3" hidden>
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Pune</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Nashik</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Shirdi</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Lonavala</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Mumbai</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstCloud4">Best Hotels in Cities Near New Delhi<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud4" hidden>
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Best Hotels in Pune</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Best Hotels in Nashik</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Best Hotels in Shirdi</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Best Hotels in Mumbai</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstCloud5">Hotels by Chain in New Delhi<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud5" hidden>
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Taj Hotels</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Marriott Hotels</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hyatt Hotels</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">ITC Hotels</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Radisson Hotels</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Lemon Tree Hotels</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="faq__item lst-faq__item">
+            <h3 class="lst-faq__h"><button type="button" class="faq__question js-faq" aria-expanded="false" aria-controls="lstCloud6">Top Hotels in India by States<img src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24"></button></h3>
+            <div class="lst-cloud__panel" id="lstCloud6" hidden>
+              <ul class="link-cloud lst-cloud">
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Goa</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Kerala</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Rajasthan</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Himachal Pradesh</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Karnataka</a></li>
+                <li><a class="link-cloud__link lst-cloud__link js-demo-link" href="#">Hotels in Maharashtra</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Mobile floating map button (Figma 123:9997) -->
+    <button type="button" class="lst-map-fab" data-bs-toggle="modal" data-bs-target="#lstMapModal"><img src="assets/icons/icon-map-marker.svg" alt="" width="14" height="14">Explore Map</button>
+  </main>
+
+  <!-- Mobile sort sheet (Figma 117:5375) -->
+  <div class="lst-sheet lst-sheet--dialog" id="lstSortSheet" role="dialog" aria-modal="true" aria-labelledby="lstSortSheetTitle">
+    <div class="lst-sheet__head">
+      <h2 class="lst-sheet__title" id="lstSortSheetTitle">Sort Results</h2>
+      <button type="button" class="lst-sheet__close js-sheet-close" aria-label="Close"><img src="assets/icons/icon-x-red.svg" alt="" width="14" height="14"></button>
+    </div>
+    <div class="lst-sheet__body lst-sortlist" role="radiogroup" aria-labelledby="lstSortSheetTitle">
+      <label class="radio-sotc lst-radio"><input type="radio" name="lstSortM" value="price-asc" checked><span class="radio-sotc__mark"></span>Price: Low to High</label>
+      <label class="radio-sotc lst-radio"><input type="radio" name="lstSortM" value="price-desc"><span class="radio-sotc__mark"></span>Price: High to Low</label>
+      <label class="radio-sotc lst-radio"><input type="radio" name="lstSortM" value="star-asc"><span class="radio-sotc__mark"></span>Star Rating: Low to High</label>
+      <label class="radio-sotc lst-radio"><input type="radio" name="lstSortM" value="star-desc"><span class="radio-sotc__mark"></span>Star Rating: High to Low</label>
+      <label class="radio-sotc lst-radio"><input type="radio" name="lstSortM" value="recommended"><span class="radio-sotc__mark"></span>Recommended</label>
+    </div>
+    <div class="lst-sheet__foot"><button type="button" class="btn-sotc btn-sotc--block lst-sheet__apply js-sort-apply">Apply</button></div>
+  </div>
+
+  <!-- Offers sheet (Figma 117:5354) -->
+  <div class="lst-sheet lst-sheet--dialog" id="lstOffersSheet" role="dialog" aria-modal="true" aria-labelledby="lstOffersTitle">
+    <div class="lst-sheet__head">
+      <h2 class="lst-sheet__title" id="lstOffersTitle">Offers</h2>
+      <button type="button" class="lst-sheet__close js-sheet-close" aria-label="Close"><img src="assets/icons/icon-x-red.svg" alt="" width="14" height="14"></button>
+    </div>
+    <div class="lst-sheet__body lst-coupons">
+      <div class="lst-coupon">
+        <div class="lst-coupon__head"><img src="assets/icons/lst-offer-orange.svg" alt="" width="22" height="22"><p class="lst-coupon__code">SIMPLYOFF</p><button type="button" class="lst-coupon__copy js-copy" data-code="SIMPLYOFF"><img src="assets/icons/lst-copy-red.svg" alt="" width="16" height="16">Copy<span class="visually-hidden"> code SIMPLYOFF</span></button></div>
+        <p class="lst-coupon__text">Use code 'SIMPLYOFF' and get INR 5,000 off per person. Offer valid till Sept'24 bookings.<br>T&amp;C Apply*</p>
+      </div>
+      <div class="lst-coupon">
+        <div class="lst-coupon__head"><img src="assets/icons/lst-offer-orange.svg" alt="" width="22" height="22"><p class="lst-coupon__code">STAY25</p><button type="button" class="lst-coupon__copy js-copy" data-code="STAY25"><img src="assets/icons/lst-copy-red.svg" alt="" width="16" height="16">Copy<span class="visually-hidden"> code STAY25</span></button></div>
+        <p class="lst-coupon__text">Use code 'STAY25' and get 25% off per person. Offer valid till May'24.<br>T&amp;C Apply*</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lst-backdrop js-sheet-close" hidden></div>
+
+  <!-- Tooltips (Figma 123:7131 address, 258:5296 pay at hotel, 852:5172 all amenities) -->
+  <div class="lst-tip" id="lstTipAddress" role="tooltip" hidden>
+    <p class="lst-tip__text js-tip-text">Cutchery Road, Halsurpete, Cottonpet, Majestic, Bengaluru, Karnataka, 560053</p>
+    <button type="button" class="lst-tip__close js-tip-close" aria-label="Close"><img src="assets/icons/icon-x-red.svg" alt="" width="14" height="14"></button>
+  </div>
+  <div class="lst-tip" id="lstTipPay" role="tooltip" hidden>
+    <p class="lst-tip__text">Your credit card is required at the checkout to secure your booking. You won't be charged today.</p>
+    <button type="button" class="lst-tip__close js-tip-close" aria-label="Close"><img src="assets/icons/icon-x-red.svg" alt="" width="14" height="14"></button>
+  </div>
+  <div class="lst-tip lst-tip--amenities" id="lstTipAmenities" role="tooltip" hidden>
+    <p class="lst-tip__heading">Amenities</p>
+    <ul class="lst-tip__list">
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Spa</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Laundry</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Parking</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Banquet</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Elevator/Lift</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Room Service</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Housekeeping</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Refrigerator</li>
+      <li><img src="assets/icons/icon-check-slate-10.svg" alt="" width="10" height="10">Business Centre</li>
+    </ul>
+    <button type="button" class="lst-tip__close js-tip-close" aria-label="Close"><img src="assets/icons/icon-x-red.svg" alt="" width="14" height="14"></button>
+  </div>
+
+  <!-- Explore on map (Figma 95:2208) -->
+  <div class="modal fade modal-sotc lst-map-modal" id="lstMapModal" tabindex="-1" aria-labelledby="lstMapTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="lst-map-modal__head">
+          <h2 class="lst-map-modal__title" id="lstMapTitle">Explore On Map</h2>
+          <button type="button" class="lst-map-modal__close" data-bs-dismiss="modal" aria-label="Close map"><img src="assets/icons/icon-close-white-34.svg" alt="" width="34" height="34"></button>
+        </div>
+        <div class="lst-map-modal__map lazy-media"><img src="assets/images/listing/lst-map-explore.jpg" alt="Map showing hotel prices around Bengaluru" width="1287" height="553" loading="lazy"></div>
+        <div class="lst-map-modal__bar">
+          <p class="lst-map-modal__place"><span class="lst-map-modal__area">Jayanagar</span><span class="lst-map-modal__city">Bengaluru, IN</span></p>
+          <button type="button" class="btn-sotc lst-map-modal__btn js-modify-search">Modify Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- @partial:footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a href="index.html" aria-label="SOTC For Holidays - Home"><img class="site-footer__logo" src="assets/images/sotc-logo-footer.jpg" alt="SOTC For Holidays" width="178" height="67" loading="lazy"></a>
+          <div class="site-footer__contact">
+            <p class="site-footer__contact-label">Contact Centralized Call Center</p>
+            <a class="site-footer__phone" href="tel:18002093344"><img src="assets/icons/icon-call.svg" alt="" width="21" height="21"><span class="site-footer__phone-number">1800 209 3344</span><span class="site-footer__phone-note">(Toll free)</span></a>
+          </div>
+        </div>
+        <form class="subscribe-form js-subscribe-form" novalidate>
+          <div class="outlined-field">
+            <label class="outlined-field__label" for="footerEmail">Enter Email</label>
+            <input class="outlined-field__input" id="footerEmail" type="email" name="email" placeholder="Subscribe for our offers &amp; updates" autocomplete="email" maxlength="120" required>
+          </div>
+          <button type="submit" class="subscribe-form__btn">Subscribe</button>
+        </form>
+      </div>
+      <ul class="site-footer__links">
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-0">About SOTC<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-0" hidden>
+            <li><a class="js-demo-link" href="#">About Us</a></li>
+            <li><a class="js-demo-link" href="#">Careers</a></li>
+            <li><a class="js-demo-link" href="#">Investor Relations</a></li>
+            <li><a class="js-demo-link" href="#">Contact Us</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-1">International Holidays<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-1" hidden>
+            <li><a class="js-demo-link" href="#">Europe</a></li>
+            <li><a class="js-demo-link" href="#">Dubai</a></li>
+            <li><a class="js-demo-link" href="#">Singapore</a></li>
+            <li><a class="js-demo-link" href="#">Thailand</a></li>
+            <li><a class="js-demo-link" href="#">Bali</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-2">Domestic Holidays<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-2" hidden>
+            <li><a class="js-demo-link" href="#">Kerala</a></li>
+            <li><a class="js-demo-link" href="#">Goa</a></li>
+            <li><a class="js-demo-link" href="#">Kashmir</a></li>
+            <li><a class="js-demo-link" href="#">Rajasthan</a></li>
+            <li><a class="js-demo-link" href="#">Andaman</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-3">Recommended Packages<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-3" hidden>
+            <li><a class="js-demo-link" href="#">Honeymoon</a></li>
+            <li><a class="js-demo-link" href="#">Family</a></li>
+            <li><a class="js-demo-link" href="#">Adventure</a></li>
+            <li><a class="js-demo-link" href="#">Pilgrimage</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-4">Customized Packages<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-4" hidden>
+            <li><a class="js-demo-link" href="#">Plan My Trip</a></li>
+            <li><a class="js-demo-link" href="#">Group Tours</a></li>
+            <li><a class="js-demo-link" href="#">Corporate Travel</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="site-footer__mobile-links">
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-0">About SOTC<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-0" hidden>
+            <li><a class="js-demo-link" href="#">About Us</a></li>
+            <li><a class="js-demo-link" href="#">Careers</a></li>
+            <li><a class="js-demo-link" href="#">Investor Relations</a></li>
+            <li><a class="js-demo-link" href="#">Contact Us</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-1">India Holidays<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-1" hidden>
+            <li><a class="js-demo-link" href="#">Kerala</a></li>
+            <li><a class="js-demo-link" href="#">Goa</a></li>
+            <li><a class="js-demo-link" href="#">Kashmir</a></li>
+            <li><a class="js-demo-link" href="#">Rajasthan</a></li>
+            <li><a class="js-demo-link" href="#">Andaman</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-2">International Holidays<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-2" hidden>
+            <li><a class="js-demo-link" href="#">Europe</a></li>
+            <li><a class="js-demo-link" href="#">Dubai</a></li>
+            <li><a class="js-demo-link" href="#">Singapore</a></li>
+            <li><a class="js-demo-link" href="#">Thailand</a></li>
+            <li><a class="js-demo-link" href="#">Bali</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-3">Top Attractions<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-3" hidden>
+            <li><a class="js-demo-link" href="#">Eiffel Tower</a></li>
+            <li><a class="js-demo-link" href="#">Burj Khalifa</a></li>
+            <li><a class="js-demo-link" href="#">Taj Mahal</a></li>
+            <li><a class="js-demo-link" href="#">Marina Bay Sands</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-4">Top Trending Featured Blogs<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-4" hidden>
+            <li><a class="js-demo-link" href="#">Best time to visit Bali</a></li>
+            <li><a class="js-demo-link" href="#">Kerala on a budget</a></li>
+            <li><a class="js-demo-link" href="#">Europe in 10 days</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="site-footer__social">
+        <p class="site-footer__social-label">Follow us</p>
+        <div class="social-icons">
+          <img class="social-icons__img" src="assets/images/footer-social-icons.png" alt="" width="408" height="60" loading="lazy">
+          <ul class="social-icons__links">
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Pinterest"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on LinkedIn"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Instagram"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Facebook"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on YouTube"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Twitter"></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="site-footer__copyright">Copyright © 2023 SOTC Travel Limited (Formerly known as SOTC Travel Private Ltd) Corporate Identification no: U63040MH2001PLC131691</p>
+  </footer>
+  <!-- @/partial:footer -->
+  <!-- @partial:login -->
+  <!-- Login / OTP modal (Figma 276:3591) -->
+  <div class="modal fade modal-sotc login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <button type="button" class="login-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        <div class="login-modal__media">
+          <div class="owl-carousel js-login-carousel">
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-staycation.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Enjoy a Warm Staycation with Flat 25% OFF!</p><p class="login-slide__desc">Book your first hotel with us and get a flat 25% off. Use Code: TCSPECIAL25</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-honeymoon.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Special Honeymoon Trips - Save Up to 40%!</p><p class="login-slide__desc">Exclusive offers on honeymoon packages. Book now and enjoy up to 40% off on top destinations.</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-winter.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Embrace the Winter Magic - Up to 35% OFF!</p><p class="login-slide__desc">Explore Norway’s stunning winter landscapes with up to 35% off on stays and experiences</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-flight.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Take Off with Flat 12% OFF on Your First Flight!</p><p class="login-slide__desc">Book your first flight and enjoy a flat 12% off. Use Code: TCFLIGHT12</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-cruise.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Cruise Away with Savings - Flat 15% OFF!</p><p class="login-slide__desc">Book your first cruise and enjoy a flat 15% off on all bookings.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="login-modal__body">
+          <img class="login-modal__logo" src="assets/images/sotc-logo-footer.jpg" alt="SOTC For Holidays" width="136" height="51">
+          <!-- Step 1: mobile number or email -->
+          <form class="login-modal__step js-login-step-1" novalidate>
+            <h2 class="login-modal__title" id="loginModalTitle">Login to your Account</h2>
+            <p class="login-modal__text">Login or signup to enjoy exclusive discounts and offers on our top trending holiday packages</p>
+            <div class="login-modal__input-wrap">
+              <label class="visually-hidden" for="loginId">Mobile Number or Email ID</label>
+              <img class="login-modal__input-icon" src="assets/icons/icon-user-circle.svg" alt="" width="14" height="14">
+              <input class="input-sotc login-modal__input" id="loginId" name="loginId" type="text" inputmode="email" autocomplete="username" placeholder="Mobile Number or Email ID" maxlength="80" required aria-describedby="loginIdError">
+            </div>
+            <p class="field__error" id="loginIdError" hidden></p>
+            <img class="login-modal__divider" src="assets/icons/divider-dashed.svg" alt="" width="329" height="1">
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Send OTP</button>
+            <p class="login-modal__signup">Don’t have an account? <a class="js-demo-link" href="#">SignUp</a></p>
+          </form>
+          <!-- Step 2: OTP -->
+          <form class="login-modal__step js-login-step-2" novalidate hidden>
+            <h2 class="login-modal__title">Verify OTP</h2>
+            <p class="login-modal__text">Enter the 6 digit code sent to <strong class="js-login-target"></strong> <button type="button" class="btn-sotc--link login-modal__edit js-login-edit">Edit</button></p>
+            <div class="otp-inputs" role="group" aria-label="One time password">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 2">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 3">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 4">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 5">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 6">
+            </div>
+            <p class="field__error js-otp-error" hidden>Please enter the complete 6 digit OTP.</p>
+            <p class="login-modal__resend">Didn’t receive the code? <button type="button" class="btn-sotc--link js-otp-resend">Resend OTP</button> <span class="js-otp-timer"></span></p>
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Verify &amp; Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <!-- @/partial:login -->
+  <script src="assets/vendor/jquery/jquery.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.js"></script>
+  <script src="assets/vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/search-widget.js"></script>
+  <script src="assets/js/pages/listing.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your SOTC hotel payment is being processed.">
+  <meta name="robots" content="noindex">
+  <title>Processing Payment | SOTC Hotels</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-checkout page-processing">
+  <div data-sotc-header="checkout"></div>
+
+  <!-- No Figma frame: layout derived from the SRP loading interstitial (Figma 41:616) -->
+  <main id="main" class="l-main page-enter">
+    <div class="l-container">
+      <section class="co-processing" aria-labelledby="processingTitle">
+        <div class="co-processing__loader" aria-hidden="true"><span class="spinner-sotc"></span></div>
+
+        <div>
+          <h1 class="co-processing__title" id="processingTitle">Processing your payment&hellip;</h1>
+          <p class="co-processing__sub">This usually takes a few seconds.</p>
+        </div>
+
+        <div class="co-progress__bar" aria-hidden="true"><div class="co-progress__fill js-progress-fill"></div></div>
+
+        <ol class="co-progress" aria-live="polite">
+          <li class="co-progress__step is-active js-step"><span class="co-progress__dot"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span><span>Verifying payment details</span></li>
+          <li class="co-progress__step js-step"><span class="co-progress__dot"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span><span>Confirming with the hotel</span></li>
+          <li class="co-progress__step js-step"><span class="co-progress__dot"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span><span>Generating your booking reference</span></li>
+        </ol>
+
+        <div class="co-facts" role="note">
+          <img src="assets/icons/icon-info.svg" alt="" width="16" height="16">
+          <p class="co-facts__title">Please do not refresh</p>
+          <p>Do not press back or refresh this page while we confirm your booking.</p>
+        </div>
+
+        <p class="visually-hidden" role="status" aria-live="polite" id="processingStatus"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/vendor/jquery/jquery.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/payment-processing.js"></script>
+</body>
+</html>

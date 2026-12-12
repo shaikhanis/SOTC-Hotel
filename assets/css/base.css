@@ -1,0 +1,377 @@
+/* ==========================================================================
+   SOTC Hotels - Base styles
+   Global element defaults, layout container, typography helpers,
+   motion primitives (page load, scroll reveal), skeleton shimmer, lazy images.
+   Loaded after Bootstrap so it can override its defaults.
+   ========================================================================== */
+
+/* ---------- Document ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: var(--font-family-base);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--color-primary-500);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+a:hover {
+  color: var(--color-primary-600);
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Visible keyboard focus everywhere (mouse clicks do not show the ring) */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+::selection {
+  background: var(--color-primary-100);
+  color: var(--color-body);
+}
+
+/* ---------- Layout container (Figma content area 1252px inside 1360 frame) ---------- */
+.l-container {
+  width: 100%;
+  max-width: calc(var(--container-max) + (var(--container-gutter) * 2));
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-gutter: 24px;
+  }
+}
+
+@media (min-width: 1300px) {
+  :root {
+    --container-gutter: 54px;
+  }
+
+  .l-container {
+    max-width: calc(var(--container-max) + (var(--container-gutter) * 2));
+  }
+}
+
+.l-main {
+  display: block;
+  min-height: 50vh;
+}
+
+/* ---------- Typography helpers (map 1:1 to Figma text styles) ---------- */
+.t-xs { font-size: var(--fs-xs); line-height: var(--lh-base); }
+.t-sm { font-size: var(--fs-sm); line-height: var(--lh-base); }
+.t-base { font-size: var(--fs-base); line-height: var(--lh-tight); }
+.t-lg { font-size: var(--fs-lg); line-height: var(--lh-base); }
+.t-h6 { font-size: var(--fs-h6); line-height: var(--lh-base); font-weight: var(--fw-bold); }
+.t-h5 { font-size: var(--fs-h5); line-height: var(--lh-base); font-weight: var(--fw-bold); }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-base); font-weight: var(--fw-bold); }
+.t-regular { font-weight: var(--fw-regular); }
+.t-medium { font-weight: var(--fw-medium); }
+.t-semibold { font-weight: var(--fw-semibold); }
+.t-bold { font-weight: var(--fw-bold); }
+.t-muted { color: var(--color-neutral-300); }
+.t-primary { color: var(--color-primary-500); }
+.t-success { color: var(--color-success-500); }
+.t-warning { color: var(--color-warning-600); }
+.t-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Section title used across pages ("Recent Searches:", "Special Offers" ...) */
+.section-title {
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
+  color: var(--color-body);
+}
+
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: var(--fs-lg);
+  }
+}
+
+/* ---------- Accessibility helpers ---------- */
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-primary-500);
+  color: var(--color-white);
+  border-radius: var(--radius-xs);
+  font-weight: var(--fw-medium);
+}
+
+.skip-link:hover {
+  color: var(--color-white);
+}
+
+[v-cloak] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Motion primitives
+   ========================================================================== */
+
+/* Page load: body fades/slides in once main.js adds .is-ready */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+}
+
+.is-ready .page-enter {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scroll reveal: elements with [data-reveal] animate in via IntersectionObserver */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal="left"] {
+  transform: translateX(-24px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(24px);
+}
+
+[data-reveal="zoom"] {
+  transform: scale(0.96);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Generic keyframes shared by components */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes draw-stroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   Skeleton loading (shimmer)
+   Usage: wrap real content in .js-skeleton-content and the placeholder in
+   .js-skeleton; main.js swaps them after the fake load delay.
+   ========================================================================== */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-neutral-50);
+  border-radius: var(--radius-md);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: skeleton-shimmer 1.2s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.skeleton--text { height: 12px; border-radius: var(--radius-xs); }
+.skeleton--title { height: 18px; border-radius: var(--radius-xs); }
+.skeleton--circle { border-radius: var(--radius-round); }
+.skeleton--btn { height: 40px; border-radius: var(--radius-xs); }
+.skeleton--w-25 { width: 25%; }
+.skeleton--w-40 { width: 40%; }
+.skeleton--w-60 { width: 60%; }
+.skeleton--w-80 { width: 80%; }
+.skeleton--w-100 { width: 100%; }
+
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Fade real content in when skeletons are removed */
+.is-loaded-in {
+  animation: fade-in var(--duration-slow) var(--ease-out) both;
+}
+
+/* ==========================================================================
+   Lazy images with blurred placeholder
+   <div class="lazy-media" style="--ratio: 16/9"> is NOT allowed (no inline
+   styles); use ratio modifier classes instead.
+   ========================================================================== */
+.lazy-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-neutral-50);
+}
+
+.lazy-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px);
+  transform: scale(1.04);
+  opacity: 0.6;
+  transition: filter 500ms var(--ease-out), transform 500ms var(--ease-out), opacity 500ms var(--ease-out);
+}
+
+.lazy-media.is-loaded img {
+  filter: none;
+  transform: none;
+  opacity: 1;
+}
+
+.ratio-16x9 { aspect-ratio: 16 / 9; }
+.ratio-4x3 { aspect-ratio: 4 / 3; }
+.ratio-3x2 { aspect-ratio: 3 / 2; }
+.ratio-1x1 { aspect-ratio: 1 / 1; }
+.ratio-3x4 { aspect-ratio: 3 / 4; }
+
+/* ==========================================================================
+   Reduced motion: disable non-essential animation
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal],
+  .page-enter {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lazy-media img {
+    filter: none;
+    transform: none;
+    opacity: 1;
+  }
+}

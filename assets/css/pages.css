@@ -1,0 +1,10 @@
+/* ==========================================================================
+   SOTC Hotels - Page styles (development index)
+   Each page owns one partial in assets/css/pages/. These imports are replaced
+   by the concatenated partials in the final build of this file.
+   ========================================================================== */
+@import url("pages/home.css");
+@import url("pages/loading.css");
+@import url("pages/listing.css");
+@import url("pages/detail.css");
+@import url("pages/checkout.css");

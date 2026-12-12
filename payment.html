@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a payment method and complete your SOTC hotel booking securely.">
+  <meta name="robots" content="noindex">
+  <title>Payment | SOTC Hotels</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-checkout page-payment has-mobile-bar">
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="pg-header">
+    <div class="l-container pg-header__inner">
+      <a class="pg-header__back" href="booking-review.html" aria-label="Back to booking review">
+        <img src="assets/icons/icon-arrow-sm-left-red.svg" alt="" width="20" height="20">
+      </a>
+      <h1 class="pg-header__title">Payment</h1>
+      <div class="pg-header__contact">
+        <span>Toll Free:</span>
+        <a class="phone-chip" href="tel:18002093344">
+          <img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">
+          1800 209 3344
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="l-main page-enter">
+    <div class="l-container">
+      <div class="co-layout" id="paymentApp">
+        <form class="co-main js-payment-form" novalidate>
+          <section class="co-panel is-open js-panel" aria-labelledby="summaryTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" id="summaryToggle" aria-expanded="true" aria-controls="summaryBody">
+                <span class="co-panel__label">
+                  <span class="co-step is-done" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                  <span class="co-panel__title" id="summaryTitle">Booking Summary</span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body" id="summaryBody">
+              <div class="co-summary">
+                <div class="co-summary__info">
+                  <h3 class="co-summary__room">Deluxe Room, 1 Queen Bed with Breakfast</h3>
+                  <p class="co-summary__meta"><span class="co-summary__meta-label"><img src="assets/icons/icon-night.svg" alt="" width="16" height="16">Stays:</span>2 Nights</p>
+                  <p class="co-summary__meta"><span class="co-summary__meta-label"><img class="co-summary__icon-user" src="assets/icons/icon-user.svg" alt="" width="16" height="16">No. of Travelers</span>2 Adults, 1 Child</p>
+                  <div class="co-summary__links">
+                    <button type="button" class="co-link js-policy-open" data-policy="cancellation"><img src="assets/icons/icon-new-window-red.svg" alt="" width="16" height="16">Cancellation Policy</button>
+                    <button type="button" class="co-link js-policy-open" data-policy="hotel"><img src="assets/icons/icon-new-window-red.svg" alt="" width="16" height="16">Hotel Policy</button>
+                  </div>
+                </div>
+                <div class="co-summary__times">
+                  <div class="co-summary__time"><span class="co-summary__time-label"><img src="assets/icons/icon-clock.svg" alt="" width="16" height="16">Check-In</span><strong class="co-summary__time-value">12:00 PM</strong><span class="co-summary__date">17 May, 2026</span></div>
+                  <span class="co-summary__divider" aria-hidden="true"></span>
+                  <div class="co-summary__time"><span class="co-summary__time-label"><img src="assets/icons/icon-check-out.svg" alt="" width="16" height="16">Check-Out</span><strong class="co-summary__time-value">10:30 AM</strong><span class="co-summary__date">19 May, 2026</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="co-redeem" aria-labelledby="redeemTitle" data-reveal>
+            <h2 class="co-redeem__title" id="redeemTitle"><img src="assets/images/checkout/holiday-rewards.png" alt="" width="36" height="28" loading="lazy">Redeem Points</h2>
+            <p class="co-redeem__desc">Check your available redeemable points with your mobile number.</p>
+            <div class="co-redeem__row">
+              <div class="co-redeem__form">
+                <div class="field co-redeem__field">
+                  <label class="field__label" for="redeemMobile">Mobile Number</label>
+                  <input class="input-sotc" id="redeemMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter your Mobile Number" autocomplete="tel-national" aria-describedby="redeemError redeemResult">
+                  <p class="field__error" id="redeemError" role="alert" hidden></p>
+                  <p class="co-redeem__result" id="redeemResult" role="status" hidden></p>
+                </div>
+                <button type="button" class="btn-sotc co-redeem__btn btn-sotc--soft js-check-points" aria-disabled="true">Check</button>
+              </div>
+              <span class="co-redeem__sep" aria-hidden="true"></span>
+              <div class="co-earn">
+                <p class="co-earn__title"><img src="assets/images/checkout/holiday-rewards.png" alt="" width="31" height="24" loading="lazy">Earn +680</p>
+                <p class="co-earn__text"><strong>Holiday Reward points on this booking</strong><span>Points will be credited within 60 days of checkout</span></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="co-panel co-panel--sm is-open" aria-labelledby="methodsTitle" data-reveal>
+            <div class="co-panel__head">
+              <span class="co-panel__label">
+                <span class="co-step js-method-step" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                <h2 class="co-panel__title" id="methodsTitle">Select Payment Method</h2>
+              </span>
+            </div>
+            <div class="co-panel__body">
+              <div class="co-methods">
+                <p class="field__error js-method-error" role="alert" hidden></p>
+
+                <section class="co-method" data-method="upi">
+                  <h3 class="visually-hidden">UPI Payment</h3>
+                  <button type="button" class="co-method__head js-method-toggle" id="method-upi" aria-expanded="false" aria-controls="methodBody-upi">
+                    <span class="co-method-head"><img class="co-method-head__icon" src="assets/images/checkout/upi-logo.png" alt="" width="18" height="18"><span class="co-method-head__text"><span class="co-method-head__title">UPI Payment</span><span class="co-method-head__sub">Google Pay, BHIM UPI, Paytm, PhonePe, CRED...</span></span></span>
+                    <span class="co-method__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-dark.svg" alt="" width="12" height="12"></span>
+                  </button>
+                  <div class="co-method__body" id="methodBody-upi" role="region" aria-labelledby="method-upi" hidden>
+                    <hr class="co-cardbox__rule">
+                    <div class="co-upi co-method__pad">
+                      <fieldset class="co-upi__apps">
+                        <legend>Pay using any UPI app</legend>
+                        <label class="co-choice"><input type="radio" name="upiApp" value="gpay"><img src="assets/images/checkout/offer-gpay.png" alt="" width="18" height="18">Google Pay</label>
+                        <label class="co-choice"><input type="radio" name="upiApp" value="paytm"><img src="assets/images/checkout/offer-paytm.png" alt="" width="18" height="18">Paytm</label>
+                        <label class="co-choice"><input type="radio" name="upiApp" value="cred"><img src="assets/images/checkout/offer-cred.png" alt="" width="18" height="18">CRED</label>
+                        <label class="co-choice"><input type="radio" name="upiApp" value="bhim"><img src="assets/images/checkout/upi-logo.png" alt="" width="18" height="18">BHIM UPI</label>
+                      </fieldset>
+                      <p class="co-upi__or">or</p>
+                      <div class="field co-upi__field">
+                        <label class="field__label" for="upiId">UPI ID</label>
+                        <input class="input-sotc" id="upiId" type="text" placeholder="Enter UPI ID (e.g. name@okbank)" maxlength="60" autocomplete="off" aria-describedby="upiError upiHint">
+                        <p class="field__error" id="upiError" role="alert" hidden></p>
+                        <p class="field__hint" id="upiHint">Demo: enter <strong>fail@upi</strong> to simulate a failed payment.</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="co-method" data-method="card">
+                  <h3 class="visually-hidden">Credit or Debit Card</h3>
+                  <button type="button" class="co-method__head js-method-toggle" id="method-card" aria-expanded="false" aria-controls="methodBody-card">
+                    <span class="co-method-head"><img class="co-method-head__icon" src="assets/icons/icon-card.svg" alt="" width="18" height="18"><span class="co-method-head__text"><span class="co-method-head__title">Credit/Debit Card</span><span class="co-method-head__sub">All Major Banks Available</span></span></span>
+                    <span class="co-method__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-dark.svg" alt="" width="12" height="12"></span>
+                  </button>
+                  <div class="co-method__body" id="methodBody-card" role="region" aria-labelledby="method-card" hidden>
+                    <hr class="co-cardbox__rule">
+                    <div class="co-cardform js-card-form" data-prefix="pgCard">
+                      <div class="field co-cardform__number">
+                        <label class="field__label" for="pgCardNumber">Card Number</label>
+                        <input class="input-sotc js-card-number" id="pgCardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Enter Card Number" maxlength="19" aria-describedby="pgCardNumberErr">
+                        <p class="field__error" id="pgCardNumberErr" hidden></p>
+                      </div>
+                      <div class="co-cardform__row">
+                        <div class="field co-cardform__expiry">
+                          <span class="field__label" id="pgCardExpLabel">Expiry Date</span>
+                          <div class="co-cardform__expiry-fields">
+                            <label class="visually-hidden" for="pgCardMonth">Expiry month</label>
+                            <select class="input-sotc js-card-month" id="pgCardMonth" autocomplete="cc-exp-month" aria-labelledby="pgCardExpLabel" aria-describedby="pgCardExpErr">
+                              <option value="">Month</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                            </select>
+                            <label class="visually-hidden" for="pgCardYear">Expiry year</label>
+                            <select class="input-sotc js-card-year" id="pgCardYear" autocomplete="cc-exp-year" aria-labelledby="pgCardExpLabel" aria-describedby="pgCardExpErr">
+                              <option value="">Year</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option>
+                            </select>
+                          </div>
+                          <p class="field__error" id="pgCardExpErr" hidden></p>
+                        </div>
+                        <div class="field co-cardform__cvv">
+                          <label class="field__label" for="pgCardCvv">CVV</label>
+                          <input class="input-sotc js-card-cvv" id="pgCardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="3" aria-describedby="pgCardCvvErr">
+                          <p class="field__error" id="pgCardCvvErr" hidden></p>
+                        </div>
+                      </div>
+                      <div class="field co-cardform__name">
+                        <label class="field__label" for="pgCardName">Name on Card</label>
+                        <input class="input-sotc js-card-name" id="pgCardName" type="text" autocomplete="cc-name" placeholder="Enter Name" maxlength="40" aria-describedby="pgCardNameErr">
+                        <p class="field__error" id="pgCardNameErr" hidden></p>
+                      </div>
+                    </div>
+                    <p class="field__hint co-method__pad mt-3">Demo: a card number ending in <strong>0002</strong> simulates a failed payment. Card details are not saved.</p>
+                  </div>
+                </section>
+
+                <section class="co-method" data-method="netbanking">
+                  <h3 class="visually-hidden">Net Banking</h3>
+                  <button type="button" class="co-method__head js-method-toggle" id="method-netbanking" aria-expanded="false" aria-controls="methodBody-netbanking">
+                    <span class="co-method-head"><img class="co-method-head__icon" src="assets/icons/icon-bank.svg" alt="" width="18" height="18"><span class="co-method-head__text"><span class="co-method-head__title">Net Banking</span><span class="co-method-head__sub">All Major Banks Available</span></span></span>
+                    <span class="co-method__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-dark.svg" alt="" width="12" height="12"></span>
+                  </button>
+                  <div class="co-method__body" id="methodBody-netbanking" role="region" aria-labelledby="method-netbanking" hidden>
+                    <hr class="co-cardbox__rule">
+                    <div class="co-banks co-method__pad">
+                      <fieldset class="co-banks__grid">
+                        <legend>Popular Banks</legend>
+                        <label class="co-choice"><input type="radio" name="bank" value="icici"><img src="assets/images/checkout/bank-icici.png" alt="" width="18" height="18">ICICI Bank</label>
+                        <label class="co-choice"><input type="radio" name="bank" value="hdfc"><img src="assets/images/checkout/bank-hdfc.png" alt="" width="18" height="18">HDFC Bank</label>
+                        <label class="co-choice"><input type="radio" name="bank" value="sbi">State Bank of India</label>
+                        <label class="co-choice"><input type="radio" name="bank" value="axis">Axis Bank</label>
+                      </fieldset>
+                      <div class="field co-banks__select">
+                        <label class="field__label" for="otherBank">Other Banks</label>
+                        <select class="input-sotc" id="otherBank" aria-describedby="bankError">
+                          <option value="">Select your bank</option>
+                          <option>Bank of Baroda</option><option>Canara Bank</option><option>IDFC FIRST Bank</option><option>Indian Bank</option><option>IndusInd Bank</option><option>Kotak Mahindra Bank</option><option>Punjab National Bank</option><option>Union Bank of India</option><option>Yes Bank</option>
+                        </select>
+                        <p class="field__error" id="bankError" role="alert" hidden>Please select your bank</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="co-method" data-method="paypal">
+                  <h3 class="visually-hidden">PayPal</h3>
+                  <button type="button" class="co-method__head js-method-toggle" id="method-paypal" aria-expanded="false" aria-controls="methodBody-paypal">
+                    <span class="co-method-head"><img class="co-method-head__icon" src="assets/icons/icon-paypal.svg" alt="" width="18" height="18"><span class="co-method-head__text"><span class="co-method-head__title">PayPal</span><span class="co-method-head__sub">International cards accepted</span></span></span>
+                    <span class="co-method__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-dark.svg" alt="" width="12" height="12"></span>
+                  </button>
+                  <div class="co-method__body" id="methodBody-paypal" role="region" aria-labelledby="method-paypal" hidden>
+                    <hr class="co-cardbox__rule">
+                    <div class="co-paypal co-method__pad">
+                      <p>You will be redirected to PayPal to complete your payment securely.</p>
+                      <button type="button" class="btn-sotc btn-sotc--outline js-paypal-ready"><img src="assets/icons/icon-paypal.svg" alt="" width="18" height="18">Continue with PayPal</button>
+                      <p class="field__error js-paypal-error" role="alert" hidden>Please confirm PayPal to continue.</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <div class="co-terms" data-reveal>
+            <div class="co-terms__text">
+              <div class="co-terms__agreement">
+                <label class="check-sotc co-terms__check" id="termsLabel" for="termsCheck">
+                  <input type="checkbox" id="termsCheck" aria-describedby="termsCopy termsError">
+                  <span class="check-sotc__mark"></span>
+                  <span class="visually-hidden">Accept booking terms</span>
+                </label>
+                <p class="co-terms__copy" id="termsCopy">I understand and agree with the rules and restrictions of this fare, the <button type="button" class="co-terms__link js-policy-open" data-policy="payment">Payment Terms</button>, <button type="button" class="co-terms__link js-policy-open" data-policy="cancellation">Cancellation Policy</button>, <button type="button" class="co-terms__link js-policy-open" data-policy="visa">Traveller Visa Declaration</button> and the <button type="button" class="co-terms__link js-policy-open" data-policy="terms">Terms &amp; Conditions</button> of Thomas Cook.</p>
+              </div>
+              <p class="field__error" id="termsError" role="alert" hidden>Please accept the terms and conditions to continue.</p>
+            </div>
+            <button type="submit" class="btn-sotc co-terms__btn js-pay-action" aria-busy="false">Pay <span class="js-pay-amount">₹ 12 380</span></button>
+          </div>
+        </form>
+
+        <aside class="co-aside" aria-label="Price details and offers">
+          <div class="co-aside__fare">
+            <section class="co-fare" aria-labelledby="fareTitle">
+              <div class="co-fare__body">
+                <h2 class="co-fare__title" id="fareTitle">Fare Break-Up</h2>
+                <dl class="co-fare__rows">
+                  <div class="co-fare__row"><dt>Base Amount<span class="co-fare__note">(1 room x 1 night)</span></dt><dd>₹ 14 200</dd></div>
+                  <div class="co-fare__row"><dt>Fees &amp; Taxes</dt><dd>₹ 850</dd></div>
+                  <div class="co-fare__row"><dt>Promo Discount</dt><dd class="js-fare-promo">- ₹ 600</dd></div>
+                  <div class="co-fare__row"><dt>Edge Points</dt><dd class="js-fare-edge">- ₹ 300</dd></div>
+                  <div class="co-fare__row"><dt>Convenience Fee</dt><dd>₹ 50</dd></div>
+                  <div class="co-fare__row"><dt>GST@</dt><dd>- ₹ 2 652</dd></div>
+                  <div class="co-fare__row js-intl-only" hidden><dt>TCS @20%</dt><dd>- ₹ 1 025</dd></div>
+                </dl>
+                <hr class="co-fare__rule">
+                <p class="co-fare__total co-fare__total--grand"><span class="co-fare__total-label js-total-label">Grand Total</span><strong class="co-fare__total-value js-fare-total">₹ 12 380</strong></p>
+              </div>
+              <div class="co-fare__mode">
+                <p class="co-fare__mode-label">Selected Payment Mode:</p>
+                <p class="co-fare__mode-value"><span class="co-fare__radio" aria-hidden="true"></span><span class="js-mode-label">Pay At Hotel</span></p>
+              </div>
+            </section>
+          </div>
+
+          <section class="co-offers js-offers js-mode-full" aria-labelledby="offersTitle" hidden>
+            <div class="co-offers__top">
+              <h2 class="co-offers__title" id="offersTitle"><img src="assets/icons/icon-offers-slate.svg" alt="" width="20" height="20">Offers</h2>
+              <div class="co-coupon">
+                <label class="co-coupon__label" for="couponCode">Have a coupon code?</label>
+                <div class="co-coupon__box js-coupon-box is-applied">
+                  <input class="co-coupon__input js-coupon-input" id="couponCode" type="text" maxlength="12" placeholder="Enter coupon code" autocomplete="off" spellcheck="false" value="ICICI2675" readonly aria-describedby="couponCodeStatus couponCodeError">
+                  <button type="button" class="co-coupon__clear js-coupon-remove" aria-label="Remove coupon"><img src="assets/icons/icon-remove-coupon.svg" alt="" width="12" height="12"></button>
+                  <span class="co-coupon__status co-coupon__status--applied js-coupon-applied" id="couponCodeStatus" role="status">Applied</span>
+                  <button type="button" class="co-coupon__status co-coupon__status--apply js-coupon-apply" hidden>Apply</button>
+                </div>
+                <p class="field__error js-coupon-error" id="couponCodeError" role="alert" hidden></p>
+              </div>
+            </div>
+            <hr class="co-offers__rule">
+            <p class="co-offers__sub">Available Offers:</p>
+            <ul class="co-offers__list" aria-label="Available offers">
+              <li><label class="co-offer js-offer is-active"><input type="radio" name="offer" value="ICICI2675" checked><span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/bank-icici.png" alt="" width="15" height="12" loading="lazy">ICICI2675<span class="co-offer__apply" aria-hidden="true">Apply</span></span><span class="co-offer__desc">Flat Rs. 2500 off on return flights, Special offer for ICICI BANK users</span></label></li>
+              <li><label class="co-offer js-offer"><input type="radio" name="offer" value="HDFC3456"><span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/bank-hdfc.png" alt="" width="15" height="12" loading="lazy">HDFC3456<span class="co-offer__apply" aria-hidden="true">Apply</span></span><span class="co-offer__desc">Flat Rs.550 off on HDFC Debit/Credit card &amp; Net banking</span></label></li>
+              <li><label class="co-offer js-offer"><input type="radio" name="offer" value="GPAY2560"><span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/offer-gpay.png" alt="" width="15" height="12" loading="lazy">GPAY2560<span class="co-offer__apply" aria-hidden="true">Apply</span></span><span class="co-offer__desc">Flat Rs.550 off on Google Pay UPI payments</span></label></li>
+              <li><label class="co-offer js-offer"><input type="radio" name="offer" value="CRED25OFF"><span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/offer-cred.png" alt="" width="15" height="12" loading="lazy">CRED25OFF<span class="co-offer__apply" aria-hidden="true">Apply</span></span><span class="co-offer__desc">Flat Rs.550 off when you pay using CRED UPI</span></label></li>
+              <li><label class="co-offer js-offer"><input type="radio" name="offer" value="PAYTM500"><span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/offer-paytm.png" alt="" width="15" height="12" loading="lazy">PAYTM500<span class="co-offer__apply" aria-hidden="true">Apply</span></span><span class="co-offer__desc">Flat Rs.500 off on Paytm Wallet &amp; UPI payments</span></label></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <div class="co-bar" role="region" aria-label="Price summary">
+      <div class="co-bar__price">
+        <button type="button" class="co-bar__fare-btn" data-bs-toggle="modal" data-bs-target="#fareModal">Fare breakup <img src="assets/icons/icon-chevron-down.svg" alt="" width="14" height="14"></button>
+        <p class="co-bar__total">Total: <strong class="co-bar__amount js-fare-total">₹ 12 380</strong></p>
+      </div>
+      <button type="button" class="btn-sotc co-bar__btn js-pay-action" aria-busy="false">Pay Now</button>
+    </div>
+  </main>
+
+  <div class="modal fade modal-sotc co-modal co-modal--sheet" id="fareModal" tabindex="-1" aria-labelledby="fareModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="co-modal__head co-modal__head--light">
+          <h2 class="co-modal__title" id="fareModalTitle">Fare Break-Up</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/co-close-dark.svg" alt="" width="24" height="24"></button>
+        </div>
+        <div class="co-modal__body co-modal__body--fare">
+          <section class="co-fare" aria-label="Fare break-up">
+            <div class="co-fare__body">
+              <dl class="co-fare__rows">
+                <div class="co-fare__row"><dt>Base Amount<span class="co-fare__note">(1 room x 1 night)</span></dt><dd>₹ 14 200</dd></div>
+                <div class="co-fare__row"><dt>Fees &amp; Taxes</dt><dd>₹ 850</dd></div>
+                <div class="co-fare__row"><dt>Promo Discount</dt><dd class="js-fare-promo">- ₹ 600</dd></div>
+                <div class="co-fare__row"><dt>Edge Points</dt><dd class="js-fare-edge">- ₹ 300</dd></div>
+                <div class="co-fare__row"><dt>Convenience Fee</dt><dd>₹ 50</dd></div>
+                <div class="co-fare__row"><dt>GST@</dt><dd>- ₹ 2 652</dd></div>
+                <div class="co-fare__row js-intl-only" hidden><dt>TCS @20%</dt><dd>- ₹ 1 025</dd></div>
+              </dl>
+              <hr class="co-fare__rule">
+              <p class="co-fare__total co-fare__total--grand"><span class="co-fare__total-label js-total-label">Grand Total</span><strong class="co-fare__total-value js-fare-total">₹ 12 380</strong></p>
+            </div>
+            <div class="co-fare__mode">
+              <p class="co-fare__mode-label">Selected Payment Mode:</p>
+              <p class="co-fare__mode-value"><span class="co-fare__radio" aria-hidden="true"></span><span class="js-mode-label">Pay At Hotel</span></p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="pgPolicyModal" tabindex="-1" aria-labelledby="pgPolicyTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="pgPolicyTitle">Payment Terms</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+          <div class="js-policy-panel" data-policy-panel="payment"><ul class="co-policy__list"><li>The amount shown includes the applicable charges and taxes listed in the fare breakup.</li><li>Payment is simulated for this local demo. No payment details are sent or stored.</li></ul></div>
+          <div class="js-policy-panel" data-policy-panel="cancellation" hidden><h3 class="co-policy__heading">CANCELLATION POLICY</h3><p>Cancellation eligibility and charges depend on the selected room rate and the hotel's terms. Review the cancellation terms shown with your room before confirming a booking.</p></div>
+          <div class="js-policy-panel" data-policy-panel="hotel" hidden><h3 class="co-policy__heading">HOTEL POLICY</h3><ul class="co-policy__list"><li>Standard check-in time is 12:00 PM and check-out time is 10:30 AM.</li><li>A valid government photo ID is required for every adult guest at check-in.</li><li>Early check-in and late check-out are subject to availability.</li></ul></div>
+          <div class="js-policy-panel" data-policy-panel="visa" hidden><h3 class="co-policy__heading">TRAVELLER VISA DECLARATION</h3><p>Travellers are responsible for carrying valid passports, visas and other documents required for their stay.</p></div>
+          <div class="js-policy-panel" data-policy-panel="terms" hidden><h3 class="co-policy__heading">TERMS &amp; CONDITIONS</h3><p>All bookings are subject to the selected hotel's room, payment, cancellation and identification requirements. This page is a local demonstration and does not create a real reservation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/jquery/jquery.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.js"></script>
+  <script src="assets/vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/checkout-common.js"></script>
+  <script src="assets/js/pages/payment.js"></script>
+</body>
+</html>

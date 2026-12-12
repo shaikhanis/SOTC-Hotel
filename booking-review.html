@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your hotel booking, add guest and contact details and continue to payment.">
+  <title>Review Booking | SOTC Hotels</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-checkout page-review has-mobile-bar">
+  <!-- @partial:header-checkout -->
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="checkout-header">
+    <div class="l-container">
+      <div class="checkout-header__inner">
+        <a class="checkout-header__logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo.svg" alt="SOTC For Holidays" width="92" height="32"></a>
+        <div class="checkout-header__right">
+          <span class="checkout-header__label">Toll Free:</span>
+          <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
+          <button type="button" class="btn-login js-open-login">Login</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- @/partial:header-checkout -->
+
+  <main id="main" class="l-main page-enter">
+    <div class="l-container">
+      <h1 class="visually-hidden">Review your booking</h1>
+      <!-- TDP (Figma 258:1781; steps 867:16662 ... 867:24880; variants 975:38824 / 975:62109 / 958:26332) -->
+      <div class="co-layout">
+        <form class="co-main js-review-form" id="reviewForm" action="payment.html" novalidate>
+          <!-- Booking Summary (Figma 276:3399) -->
+          <section class="co-panel is-open js-panel" id="summary" aria-labelledby="summaryTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="true" aria-controls="summaryBody">
+                <span class="co-panel__label">
+                  <span class="co-step is-done" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                  <span class="co-panel__title" id="summaryTitle">Booking Summary</span>
+                  <span class="visually-hidden js-step-status">(completed)</span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body" id="summaryBody">
+              <div class="co-skel-summary" data-skeleton="summary" aria-hidden="true">
+                <div class="skeleton-stack"><span class="skeleton skeleton--title skeleton--w-80"></span><span class="skeleton skeleton--text skeleton--w-40"></span><span class="skeleton skeleton--text skeleton--w-60"></span><span class="skeleton skeleton--text skeleton--w-80"></span></div>
+                <div class="co-skel-summary__times"><span class="skeleton"></span><span class="skeleton"></span></div>
+              </div>
+              <div class="co-summary" data-skeleton-content="summary" hidden>
+                <div class="co-summary__info">
+                  <h3 class="co-summary__room js-room-name">Deluxe Room, 1 Queen Bed with Breakfast</h3>
+                  <p class="co-summary__meta"><span class="co-summary__meta-label"><img src="assets/icons/icon-night.svg" alt="" width="16" height="16">Stays:</span>2 Nights</p>
+                  <p class="co-summary__meta"><span class="co-summary__meta-label"><img class="co-summary__icon-user" src="assets/icons/icon-user.svg" alt="" width="16" height="16">No. of Travelers</span>2 Adults, 1 Child</p>
+                  <div class="co-summary__links">
+                    <button type="button" class="co-link" data-bs-toggle="modal" data-bs-target="#policyCancellation"><img src="assets/icons/icon-new-window-red.svg" alt="" width="16" height="16">Cancellation Policy</button>
+                    <button type="button" class="co-link" data-bs-toggle="modal" data-bs-target="#policyHotel"><img src="assets/icons/icon-new-window-red.svg" alt="" width="16" height="16">Hotel Policy</button>
+                  </div>
+                </div>
+                <div class="co-summary__times">
+                  <div class="co-summary__time"><span class="co-summary__time-label"><img src="assets/icons/icon-clock.svg" alt="" width="16" height="16">Check-In</span><strong class="co-summary__time-value">12:00 PM</strong><span class="co-summary__date">17 May, 2026</span></div>
+                  <span class="co-summary__divider" aria-hidden="true"></span>
+                  <div class="co-summary__time"><span class="co-summary__time-label"><img src="assets/icons/icon-check-out.svg" alt="" width="16" height="16">Check-Out</span><strong class="co-summary__time-value">10:30 AM</strong><span class="co-summary__date">19 May, 2026</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Login / Signup banner (Figma 258:2036) - guests only -->
+          <section class="co-login js-guest-only" aria-labelledby="loginBannerTitle">
+            <img class="co-login__art" src="assets/images/checkout/checkout-login-skyline.svg" alt="" width="272" height="91">
+            <div class="co-login__text">
+              <h2 class="co-login__title" id="loginBannerTitle">Login or Signup to enjoy exclusive deals!!</h2>
+              <p class="co-login__desc">Earn loyalty points, save booking details &amp; manage all your holidays</p>
+            </div>
+            <button type="button" class="btn-sotc co-login__btn js-open-login">Login</button>
+          </section>
+
+          <!-- Guest Details (Figma 258:1782; collapsed + done = "Traveler Details", 867:19629) -->
+          <section class="co-panel is-open js-panel js-step" id="stepGuests" data-step="guests" aria-labelledby="stepGuestsTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="true" aria-controls="stepGuestsBody">
+                <span class="co-panel__label">
+                  <span class="co-step" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                  <span class="co-panel__title js-guests-title" id="stepGuestsTitle">Guest Details</span>
+                  <span class="visually-hidden js-step-status"></span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body co-panel__body--round" id="stepGuestsBody">
+              <div class="co-panel__inner co-guests">
+                <div class="co-rooms" role="tablist" aria-label="Rooms">
+                  <button type="button" class="co-room-chip is-active js-room-tab" role="tab" id="roomTab1" aria-selected="true" aria-controls="roomPanel1"><img class="co-room-chip__on" src="assets/icons/icon-room-white.svg" alt="" width="16" height="16"><img class="co-room-chip__off" src="assets/icons/icon-room-red.svg" alt="" width="16" height="16">Room 1</button>
+                  <button type="button" class="co-room-chip js-room-tab" role="tab" id="roomTab2" aria-selected="false" aria-controls="roomPanel2" tabindex="-1"><img class="co-room-chip__on" src="assets/icons/icon-room-white.svg" alt="" width="16" height="16"><img class="co-room-chip__off" src="assets/icons/icon-room-red.svg" alt="" width="16" height="16">Room 2</button>
+                </div>
+                <p class="co-notice"><img src="assets/icons/icon-info.svg" alt="" width="16" height="16"><span class="d-none d-md-inline">Ensure the first guest's details are of the lead guest, who will be considered the buyer of the tour package. Please Enter all guest names as on passport.</span><span class="d-md-none">Ensure the first guest's details are of the Lead guest</span></p>
+                <div class="co-room js-room" role="tabpanel" id="roomPanel1" aria-labelledby="roomTab1">
+                    <div class="co-guest js-guest js-pan-guest" role="group" aria-labelledby="r1a1Tag">
+                      <div class="co-guest__top">
+                        <p class="co-tag" id="r1a1Tag"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult 1</p>
+                        <div class="co-saved js-member-only" hidden>
+                          <label class="co-saved__label" for="r1a1Saved">Select from Saved Details:</label>
+                          <select class="input-sotc co-saved__select js-saved" id="r1a1Saved">
+                            <option value="" selected>Select Adult</option>
+                            <option value="Albert Flores">Albert Flores</option>
+                            <option value="Jyothi Sharma">Jyothi Sharma</option>
+                            <option value="Rahul Sharma">Rahul Sharma</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset class="co-titles">
+                        <legend>Title:</legend>
+                        <label class="radio-sotc"><input type="radio" name="r1a1Title" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                        <label class="radio-sotc"><input type="radio" name="r1a1Title" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                        <label class="radio-sotc"><input type="radio" name="r1a1Title" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                        <label class="radio-sotc"><input type="radio" name="r1a1Title" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                      </fieldset>
+                      <div class="co-row">
+                          <div class="field">
+                            <label class="field__label" for="r1a1First">First Name</label>
+                            <input class="input-sotc" id="r1a1First" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="r1a1FirstErr">
+                            <p class="field__error" id="r1a1FirstErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1a1Last">Last Name</label>
+                            <input class="input-sotc" id="r1a1Last" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="r1a1LastErr">
+                            <p class="field__error" id="r1a1LastErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1a1Dob">Date of Birth</label>
+                            <div class="co-date">
+                              <input class="input-sotc js-date" id="r1a1Dob" type="text" placeholder="Select Date" autocomplete="off" inputmode="none" readonly aria-haspopup="dialog" aria-expanded="false" aria-controls="dobCalendar" aria-describedby="r1a1DobErr">
+                              <img src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                            </div>
+                            <p class="field__error" id="r1a1DobErr" hidden></p>
+                          </div>
+                          <div class="field co-pan js-intl-only" hidden>
+                            <label class="field__label" for="r1a1Pan">PAN Number</label>
+                            <div class="co-pan__row">
+                              <input class="input-sotc js-pan" id="r1a1Pan" type="text" placeholder="Enter 10 Digit PAN" maxlength="10" autocomplete="off" spellcheck="false" aria-describedby="r1a1PanErr">
+                              <button type="button" class="btn-sotc co-pan__btn js-pan-verify">Verify</button>
+                            </div>
+                            <p class="field__error" id="r1a1PanErr" hidden></p>
+                            <p class="co-pan__ok js-pan-ok" role="status" hidden>PAN verified</p>
+                          </div>
+                      </div>
+                      <div class="co-save">
+                        <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save details for future bookings</label>
+                        <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                      </div>
+                    </div>
+                    <div class="co-guest js-guest" role="group" aria-labelledby="r1a2Tag">
+                      <div class="co-guest__top">
+                        <p class="co-tag" id="r1a2Tag"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult 2</p>
+                        <div class="co-saved js-member-only" hidden>
+                          <label class="co-saved__label" for="r1a2Saved">Select from Saved Details:</label>
+                          <select class="input-sotc co-saved__select js-saved" id="r1a2Saved">
+                            <option value="" selected>Select Adult</option>
+                            <option value="Albert Flores">Albert Flores</option>
+                            <option value="Jyothi Sharma">Jyothi Sharma</option>
+                            <option value="Rahul Sharma">Rahul Sharma</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset class="co-titles">
+                        <legend>Title:</legend>
+                        <label class="radio-sotc"><input type="radio" name="r1a2Title" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                        <label class="radio-sotc"><input type="radio" name="r1a2Title" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                        <label class="radio-sotc"><input type="radio" name="r1a2Title" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                        <label class="radio-sotc"><input type="radio" name="r1a2Title" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                      </fieldset>
+                      <div class="co-row co-row--2">
+                          <div class="field">
+                            <label class="field__label" for="r1a2First">First Name</label>
+                            <input class="input-sotc" id="r1a2First" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="r1a2FirstErr">
+                            <p class="field__error" id="r1a2FirstErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1a2Last">Last Name</label>
+                            <input class="input-sotc" id="r1a2Last" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="r1a2LastErr">
+                            <p class="field__error" id="r1a2LastErr" hidden></p>
+                          </div>
+                      </div>
+                      <div class="co-save">
+                        <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save details for future bookings</label>
+                        <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                      </div>
+                    </div>
+                    <div class="co-guest js-guest" role="group" aria-labelledby="r1c1Tag">
+                      <div class="co-guest__top">
+                        <p class="co-tag" id="r1c1Tag"><img class="co-tag__child" src="assets/icons/icon-child-red.svg" alt="" width="16" height="16">Child 1</p>
+                        <div class="co-saved js-member-only" hidden>
+                          <label class="co-saved__label" for="r1c1Saved">Select from Saved Details:</label>
+                          <select class="input-sotc co-saved__select js-saved" id="r1c1Saved">
+                            <option value="" selected>Select Adult</option>
+                            <option value="Albert Flores">Albert Flores</option>
+                            <option value="Jyothi Sharma">Jyothi Sharma</option>
+                            <option value="Rahul Sharma">Rahul Sharma</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset class="co-titles">
+                        <legend>Title:</legend>
+                        <label class="radio-sotc"><input type="radio" name="r1c1Title" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                        <label class="radio-sotc"><input type="radio" name="r1c1Title" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                        <label class="radio-sotc"><input type="radio" name="r1c1Title" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                        <label class="radio-sotc"><input type="radio" name="r1c1Title" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                      </fieldset>
+                      <div class="co-row">
+                          <div class="field">
+                            <label class="field__label" for="r1c1First">First Name</label>
+                            <input class="input-sotc" id="r1c1First" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="r1c1FirstErr">
+                            <p class="field__error" id="r1c1FirstErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1c1Last">Last Name</label>
+                            <input class="input-sotc" id="r1c1Last" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="r1c1LastErr">
+                            <p class="field__error" id="r1c1LastErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1c1Dob">Date of Birth</label>
+                            <div class="co-date">
+                              <input class="input-sotc js-date" id="r1c1Dob" type="text" placeholder="Select Date" autocomplete="off" inputmode="none" readonly aria-haspopup="dialog" aria-expanded="false" aria-controls="dobCalendar" aria-describedby="r1c1DobErr">
+                              <img src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                            </div>
+                            <p class="field__error" id="r1c1DobErr" hidden></p>
+                          </div>
+                      </div>
+                      <div class="co-save">
+                        <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save details for future bookings</label>
+                        <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                      </div>
+                    </div>
+                    <div class="co-guest js-guest" role="group" aria-labelledby="r1c2Tag">
+                      <div class="co-guest__top">
+                        <p class="co-tag" id="r1c2Tag"><img class="co-tag__child" src="assets/icons/icon-child-red.svg" alt="" width="16" height="16">Child 2</p>
+                        <div class="co-saved js-member-only" hidden>
+                          <label class="co-saved__label" for="r1c2Saved">Select from Saved Details:</label>
+                          <select class="input-sotc co-saved__select js-saved" id="r1c2Saved">
+                            <option value="" selected>Select Adult</option>
+                            <option value="Albert Flores">Albert Flores</option>
+                            <option value="Jyothi Sharma">Jyothi Sharma</option>
+                            <option value="Rahul Sharma">Rahul Sharma</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset class="co-titles">
+                        <legend>Title:</legend>
+                        <label class="radio-sotc"><input type="radio" name="r1c2Title" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                        <label class="radio-sotc"><input type="radio" name="r1c2Title" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                        <label class="radio-sotc"><input type="radio" name="r1c2Title" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                        <label class="radio-sotc"><input type="radio" name="r1c2Title" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                      </fieldset>
+                      <div class="co-row">
+                          <div class="field">
+                            <label class="field__label" for="r1c2First">First Name</label>
+                            <input class="input-sotc" id="r1c2First" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="r1c2FirstErr">
+                            <p class="field__error" id="r1c2FirstErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1c2Last">Last Name</label>
+                            <input class="input-sotc" id="r1c2Last" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="r1c2LastErr">
+                            <p class="field__error" id="r1c2LastErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r1c2Dob">Date of Birth</label>
+                            <div class="co-date">
+                              <input class="input-sotc js-date" id="r1c2Dob" type="text" placeholder="Select Date" autocomplete="off" inputmode="none" readonly aria-haspopup="dialog" aria-expanded="false" aria-controls="dobCalendar" aria-describedby="r1c2DobErr">
+                              <img src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                            </div>
+                            <p class="field__error" id="r1c2DobErr" hidden></p>
+                          </div>
+                      </div>
+                      <div class="co-save">
+                        <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save details for future bookings</label>
+                        <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                      </div>
+                    </div>
+                </div>
+                <div class="co-room js-room" role="tabpanel" id="roomPanel2" aria-labelledby="roomTab2" hidden>
+                    <div class="co-guest js-guest" role="group" aria-labelledby="r2a1Tag">
+                      <div class="co-guest__top">
+                        <p class="co-tag" id="r2a1Tag"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult 1</p>
+                        <div class="co-saved js-member-only" hidden>
+                          <label class="co-saved__label" for="r2a1Saved">Select from Saved Details:</label>
+                          <select class="input-sotc co-saved__select js-saved" id="r2a1Saved">
+                            <option value="" selected>Select Adult</option>
+                            <option value="Albert Flores">Albert Flores</option>
+                            <option value="Jyothi Sharma">Jyothi Sharma</option>
+                            <option value="Rahul Sharma">Rahul Sharma</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset class="co-titles">
+                        <legend>Title:</legend>
+                        <label class="radio-sotc"><input type="radio" name="r2a1Title" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                        <label class="radio-sotc"><input type="radio" name="r2a1Title" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                        <label class="radio-sotc"><input type="radio" name="r2a1Title" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                        <label class="radio-sotc"><input type="radio" name="r2a1Title" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                      </fieldset>
+                      <div class="co-row co-row--2">
+                          <div class="field">
+                            <label class="field__label" for="r2a1First">First Name</label>
+                            <input class="input-sotc" id="r2a1First" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="r2a1FirstErr">
+                            <p class="field__error" id="r2a1FirstErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r2a1Last">Last Name</label>
+                            <input class="input-sotc" id="r2a1Last" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="r2a1LastErr">
+                            <p class="field__error" id="r2a1LastErr" hidden></p>
+                          </div>
+                      </div>
+                      <div class="co-save">
+                        <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save details for future bookings</label>
+                        <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                      </div>
+                    </div>
+                    <div class="co-guest js-guest" role="group" aria-labelledby="r2a2Tag">
+                      <div class="co-guest__top">
+                        <p class="co-tag" id="r2a2Tag"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult 2</p>
+                        <div class="co-saved js-member-only" hidden>
+                          <label class="co-saved__label" for="r2a2Saved">Select from Saved Details:</label>
+                          <select class="input-sotc co-saved__select js-saved" id="r2a2Saved">
+                            <option value="" selected>Select Adult</option>
+                            <option value="Albert Flores">Albert Flores</option>
+                            <option value="Jyothi Sharma">Jyothi Sharma</option>
+                            <option value="Rahul Sharma">Rahul Sharma</option>
+                          </select>
+                        </div>
+                      </div>
+                      <fieldset class="co-titles">
+                        <legend>Title:</legend>
+                        <label class="radio-sotc"><input type="radio" name="r2a2Title" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                        <label class="radio-sotc"><input type="radio" name="r2a2Title" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                        <label class="radio-sotc"><input type="radio" name="r2a2Title" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                        <label class="radio-sotc"><input type="radio" name="r2a2Title" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                      </fieldset>
+                      <div class="co-row co-row--2">
+                          <div class="field">
+                            <label class="field__label" for="r2a2First">First Name</label>
+                            <input class="input-sotc" id="r2a2First" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="r2a2FirstErr">
+                            <p class="field__error" id="r2a2FirstErr" hidden></p>
+                          </div>
+                          <div class="field">
+                            <label class="field__label" for="r2a2Last">Last Name</label>
+                            <input class="input-sotc" id="r2a2Last" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="r2a2LastErr">
+                            <p class="field__error" id="r2a2LastErr" hidden></p>
+                          </div>
+                      </div>
+                      <div class="co-save">
+                        <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save details for future bookings</label>
+                        <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contact Details (Figma 867:19629 invalid / 867:20309 valid) -->
+          <section class="co-panel js-panel js-step" id="stepContact" data-step="contact" aria-labelledby="stepContactTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="false" aria-controls="stepContactBody">
+                <span class="co-panel__label">
+                  <span class="co-step" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                  <span class="co-panel__title" id="stepContactTitle">Contact Details</span>
+                  <span class="visually-hidden js-step-status"></span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body co-panel__body--round" id="stepContactBody" hidden>
+              <div class="co-panel__inner">
+                <p class="co-pill-note"><img src="assets/icons/icon-info.svg" alt="" width="16" height="16">We will send your booking details to the email id and mobile number you enter below</p>
+                <div class="co-row co-row--2">
+                  <div class="field">
+                    <label class="field__label" for="contactEmail">Email ID</label>
+                    <div class="co-input-icon">
+                      <img src="assets/icons/icon-mail.svg" alt="" width="20" height="20">
+                      <input class="input-sotc" id="contactEmail" type="email" inputmode="email" autocomplete="email" placeholder="Enter Email ID" maxlength="80" data-validate="email" aria-describedby="contactEmailErr">
+                    </div>
+                    <p class="field__error" id="contactEmailErr" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="contactMobile">Mobile Number</label>
+                    <div class="co-input-icon co-input-icon--phone">
+                      <span class="co-input-icon__prefix"><img src="assets/images/checkout/flag-india-square.png" alt="" width="20" height="20">+91 -</span>
+                      <input class="input-sotc js-digits" id="contactMobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Enter Mobile Number" maxlength="10" data-validate="mobile" aria-describedby="contactMobileErr">
+                    </div>
+                    <p class="field__error" id="contactMobileErr" hidden></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Address for Communication, optional (Figma 867:22034) -->
+          <section class="co-panel js-panel js-step" id="stepAddress" data-step="address" data-optional="true" aria-labelledby="stepAddressTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="false" aria-controls="stepAddressBody">
+                <span class="co-panel__label">
+                  <span class="co-panel__title" id="stepAddressTitle">Address for Communication</span>
+                  <span class="co-panel__optional">(Optional)</span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body co-panel__body--round" id="stepAddressBody" hidden>
+              <div class="co-panel__inner co-address">
+                <fieldset class="co-titles">
+                  <legend>Title:</legend>
+                  <label class="radio-sotc"><input type="radio" name="addrTitle" value="Mr" checked><span class="radio-sotc__mark"></span>Mr</label>
+                  <label class="radio-sotc"><input type="radio" name="addrTitle" value="Mrs"><span class="radio-sotc__mark"></span>Mrs</label>
+                  <label class="radio-sotc"><input type="radio" name="addrTitle" value="Ms"><span class="radio-sotc__mark"></span>Ms</label>
+                  <label class="radio-sotc"><input type="radio" name="addrTitle" value="Dr."><span class="radio-sotc__mark"></span>Dr.</label>
+                </fieldset>
+                <div class="co-row co-row--2">
+                  <div class="field">
+                            <label class="field__label" for="addrFirst">First Name</label>
+                            <input class="input-sotc" id="addrFirst" type="text" placeholder="Enter First Name" maxlength="40" autocomplete="given-name" data-validate="name" aria-describedby="addrFirstErr">
+                            <p class="field__error" id="addrFirstErr" hidden></p>
+                          </div>
+                  <div class="field">
+                            <label class="field__label" for="addrLast">Last Name</label>
+                            <input class="input-sotc" id="addrLast" type="text" placeholder="Enter Last Name" maxlength="40" autocomplete="family-name" data-validate="name" aria-describedby="addrLastErr">
+                            <p class="field__error" id="addrLastErr" hidden></p>
+                          </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="addrLine">Address</label>
+                  <input class="input-sotc" id="addrLine" type="text" placeholder="Enter Address" maxlength="120" autocomplete="street-address" data-validate="address" aria-describedby="addrLineErr">
+                  <p class="field__error" id="addrLineErr" hidden></p>
+                </div>
+                <div class="co-row">
+                  <div class="field">
+                    <label class="field__label" for="addrState">State</label>
+                    <select class="input-sotc" id="addrState" autocomplete="address-level1" data-validate="select" aria-describedby="addrStateErr">
+                      <option value="" selected disabled>Select State</option>
+                      <option value="Andhra Pradesh">Andhra Pradesh</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Goa">Goa</option>
+                      <option value="Gujarat">Gujarat</option>
+                      <option value="Karnataka">Karnataka</option>
+                      <option value="Kerala">Kerala</option>
+                      <option value="Maharashtra">Maharashtra</option>
+                      <option value="Rajasthan">Rajasthan</option>
+                      <option value="Tamil Nadu">Tamil Nadu</option>
+                      <option value="Telangana">Telangana</option>
+                      <option value="Uttar Pradesh">Uttar Pradesh</option>
+                      <option value="West Bengal">West Bengal</option>
+                    </select>
+                    <p class="field__error" id="addrStateErr" hidden></p>
+                  </div>
+                  <div class="field">
+                            <label class="field__label" for="addrCity">City</label>
+                            <input class="input-sotc" id="addrCity" type="text" placeholder="Enter City" maxlength="40" autocomplete="address-level2" data-validate="city" aria-describedby="addrCityErr">
+                            <p class="field__error" id="addrCityErr" hidden></p>
+                          </div>
+                  <div class="field">
+                    <label class="field__label" for="addrPin">PIN Code</label>
+                    <input class="input-sotc js-digits" id="addrPin" type="text" inputmode="numeric" placeholder="Enter PIN Code" maxlength="6" autocomplete="postal-code" data-validate="pin" aria-describedby="addrPinErr">
+                    <p class="field__error" id="addrPinErr" hidden></p>
+                  </div>
+                </div>
+                <div class="co-save">
+                  <label class="check-sotc"><input type="checkbox" class="js-save-check" disabled><span class="check-sotc__mark"></span>Save address for future bookings</label>
+                  <button type="button" class="co-save__login js-open-login js-guest-only">(<span>Login Required</span>)</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- GST Number Verification, optional (Figma 867:22547) -->
+          <section class="co-panel js-panel js-step" id="stepGst" data-step="gst" data-optional="true" aria-labelledby="stepGstTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="false" aria-controls="stepGstBody">
+                <span class="co-panel__label">
+                  <span class="co-panel__title" id="stepGstTitle">GST Number Verification</span>
+                  <span class="co-panel__optional">(Optional)</span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body co-panel__body--round" id="stepGstBody" hidden>
+              <div class="co-panel__inner co-gst">
+                <div class="co-gst__top">
+                  <label class="check-sotc"><input type="checkbox" class="js-gst-use"><span class="check-sotc__mark"></span>Use GSTIN for this Booking (Optional)</label>
+                  <button type="button" class="co-gst__info" data-bs-toggle="modal" data-bs-target="#policyTax">Tax Disclaimer</button>
+                </div>
+                <div class="co-gst__fields js-gst-fields" hidden>
+                  <div class="co-gst__row">
+                    <div class="field">
+                      <label class="field__label" for="gstNumber">GSTIN Number</label>
+                      <input class="input-sotc js-gst-input" id="gstNumber" type="text" placeholder="Enter GSTIN Number" maxlength="15" autocomplete="off" spellcheck="false" aria-describedby="gstNumberErr">
+                    </div>
+                    <button type="button" class="btn-sotc btn-sotc--soft co-gst__btn js-gst-verify" aria-disabled="true">Verify</button>
+                  </div>
+                  <p class="field__error" id="gstNumberErr" hidden></p>
+                  <p class="co-pill-note co-pill-note--success js-gst-ok" role="status" hidden><img src="assets/icons/icon-info.svg" alt="" width="16" height="16"><span>GSTIN Number Verified! Trade Name: <strong>SOTC</strong> | Legal Name: <strong>SOTC</strong></span></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Offers on mobile sit in the main flow (Figma 975:79259) -->
+          <div class="co-offers-slot js-offers-slot-main" aria-hidden="true"></div>
+
+          <!-- LRS Declaration, international only (Figma 973:35946) -->
+          <section class="co-panel js-panel js-step js-intl-only" id="stepLrs" data-step="lrs" aria-labelledby="stepLrsTitle" hidden>
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="false" aria-controls="stepLrsBody">
+                <span class="co-panel__label">
+                  <span class="co-step" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                  <span class="co-panel__title" id="stepLrsTitle">Liberalized Remittance Scheme (LRS) Declaration</span>
+                  <span class="visually-hidden js-step-status"></span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body co-panel__body--round" id="stepLrsBody" hidden>
+              <fieldset class="co-panel__inner co-lrs">
+                <legend class="visually-hidden">LRS declaration</legend>
+                <label class="radio-sotc co-lrs__option"><input type="radio" name="lrs" value="not-utilised"><span class="radio-sotc__mark"></span><span>Under the utilization of the Liberalized Remittance Scheme (LRS) limit for foreign exchange remittance, I confirm that I have not utilized the limit of INR 10 lakh for the current financial year and hence TCS is not applicable for me.</span></label>
+                <label class="radio-sotc co-lrs__option"><input type="radio" name="lrs" value="utilised"><span class="radio-sotc__mark"></span><span>Under the utilization of the Liberalized Remittance Scheme (LRS) limit for foreign exchange remittance, I confirm that I have utilized the limit of INR 10 lakh for the current financial year. Under this circumstance, 20% TCS is applicable for me on the total price.</span></label>
+                <p class="field__error js-lrs-error" hidden>Please select one declaration to continue.</p>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- Credit/Debit Card Details: guarantee for Pay at Hotel / Zero Payment (Figma 346:8508) -->
+          <section class="co-panel co-panel--sm js-panel js-step js-mode-pay" id="stepCard" data-step="card" aria-labelledby="stepCardTitle">
+            <h2 class="co-panel__heading">
+              <button type="button" class="co-panel__head js-panel-toggle" aria-expanded="false" aria-controls="stepCardBody">
+                <span class="co-panel__label">
+                  <span class="co-step" aria-hidden="true"><img src="assets/icons/icon-check-white.svg" alt="" width="16" height="16"></span>
+                  <span class="co-panel__title" id="stepCardTitle">Credit/Debit Card Details</span>
+                  <span class="visually-hidden js-step-status"></span>
+                </span>
+                <span class="co-panel__toggle" aria-hidden="true"><img src="assets/icons/icon-chevron-left-white.svg" alt="" width="13" height="13"></span>
+              </button>
+            </h2>
+            <div class="co-panel__body" id="stepCardBody" hidden>
+              <div class="co-panel__inner">
+                <p class="co-pill-note"><img src="assets/icons/icon-info.svg" alt="" width="16" height="16">Your credit card is required at the checkout to secure your booking. You won't be charged today.</p>
+                <div class="co-cardbox">
+                  <div class="co-method-head">
+                    <img class="co-method-head__icon" src="assets/icons/icon-card.svg" alt="" width="18" height="18">
+                    <span class="co-method-head__text"><span class="co-method-head__title">Credit/Debit Card</span><span class="co-method-head__sub">All Major Banks Available</span></span>
+                  </div>
+                  <hr class="co-cardbox__rule">
+                  <div class="co-cardform js-card-form" data-prefix="tdpCard">
+                      <fieldset class="co-cardbox__types">
+                        <legend>Select Card Type:</legend>
+                        <label class="radio-sotc"><input type="radio" name="tdpCardType" value="credit" checked><span class="radio-sotc__mark"></span>Credit Card</label>
+                        <label class="radio-sotc"><input type="radio" name="tdpCardType" value="debit"><span class="radio-sotc__mark"></span>Debit Card</label>
+                      </fieldset>
+                      <div class="co-cardbox__grid">
+                        <div class="field co-cardbox__number">
+                          <label class="field__label" for="tdpCardNumber">Card Number</label>
+                          <input class="input-sotc js-card-number" id="tdpCardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Enter Card Number" maxlength="19" aria-describedby="tdpCardNumberErr">
+                          <p class="field__error" id="tdpCardNumberErr" hidden></p>
+                        </div>
+                        <div class="field">
+                          <span class="field__label" id="tdpCardExpLabel">Expiry Date</span>
+                          <div class="co-cardbox__expiry">
+                            <select class="input-sotc js-card-month" id="tdpCardMonth" autocomplete="cc-exp-month" aria-labelledby="tdpCardExpLabel tdpCardMonth" aria-describedby="tdpCardExpErr">
+                              <option value="" selected disabled>Month</option>
+                              <option value="1">January</option>
+                              <option value="2">February</option>
+                              <option value="3">March</option>
+                              <option value="4">April</option>
+                              <option value="5">May</option>
+                              <option value="6">June</option>
+                              <option value="7">July</option>
+                              <option value="8">August</option>
+                              <option value="9">September</option>
+                              <option value="10">October</option>
+                              <option value="11">November</option>
+                              <option value="12">December</option>
+                            </select>
+                            <select class="input-sotc js-card-year" id="tdpCardYear" autocomplete="cc-exp-year" aria-labelledby="tdpCardExpLabel tdpCardYear" aria-describedby="tdpCardExpErr">
+                              <option value="" selected disabled>Year</option>
+                              <option value="2026">2026</option>
+                              <option value="2027">2027</option>
+                              <option value="2028">2028</option>
+                              <option value="2029">2029</option>
+                              <option value="2030">2030</option>
+                              <option value="2031">2031</option>
+                              <option value="2032">2032</option>
+                              <option value="2033">2033</option>
+                              <option value="2034">2034</option>
+                              <option value="2035">2035</option>
+                              <option value="2036">2036</option>
+                              <option value="2037">2037</option>
+                              <option value="2038">2038</option>
+                              <option value="2039">2039</option>
+                              <option value="2040">2040</option>
+                              <option value="2041">2041</option>
+                            </select>
+                          </div>
+                          <p class="field__error" id="tdpCardExpErr" hidden></p>
+                        </div>
+                        <div class="field co-cvv">
+                          <label class="field__label" for="tdpCardCvv">CVV</label>
+                          <input class="input-sotc js-card-cvv" id="tdpCardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="&bull;&bull;&bull;" maxlength="3" aria-describedby="tdpCardCvvErr">
+                          <p class="field__error" id="tdpCardCvvErr" hidden></p>
+                        </div>
+                        <div class="field co-cardbox__name">
+                          <label class="field__label" for="tdpCardName">Name on the Card</label>
+                          <input class="input-sotc js-card-name" id="tdpCardName" type="text" autocomplete="cc-name" placeholder="Enter Name" maxlength="40" aria-describedby="tdpCardNameErr">
+                          <p class="field__error" id="tdpCardNameErr" hidden></p>
+                        </div>
+                      </div>
+                      <p class="co-cardform__masked js-card-masked" role="status" hidden>Card ending <strong class="js-card-last4">••••</strong> will be used for this booking.</p>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Terms + Continue (Figma 867:25050) -->
+          <div class="co-terms">
+            <div class="co-terms__text">
+              <label class="check-sotc co-terms__check js-terms">
+                <input type="checkbox" id="termsCheck" aria-describedby="termsErr">
+                <span class="check-sotc__mark"></span>
+                <span>I understand and agree with the rules and restrictions of this fare, the <button type="button" class="co-terms__link" data-bs-toggle="modal" data-bs-target="#policyPayment">Payment Terms</button> , <button type="button" class="co-terms__link" data-bs-toggle="modal" data-bs-target="#policyCancellation">Cancellation Policy</button> , <button type="button" class="co-terms__link" data-bs-toggle="modal" data-bs-target="#policyVisa">Traveller Visa Declaration</button> and the <button type="button" class="co-terms__link" data-bs-toggle="modal" data-bs-target="#policyTerms">Terms &amp; Conditions</button> of SOTC.</span>
+              </label>
+              <p class="field__error" id="termsErr" hidden>Please accept the terms and conditions to continue.</p>
+            </div>
+            <button type="submit" class="btn-sotc co-terms__btn js-submit">Continue</button>
+          </div>
+        </form>
+
+        <!-- Right column: Fare Break-Up (Figma 867:23780) + Offers for Full Payment (975:71940) -->
+        <aside class="co-aside" aria-label="Price details">
+          <div class="co-aside__fare">
+            <div class="co-fare co-skel-fare-wrap" data-skeleton="fare" aria-hidden="true">
+              <div class="co-fare__body skeleton-stack co-skel-fare">
+                <span class="skeleton skeleton--title skeleton--w-60"></span>
+                <span class="skeleton skeleton--text skeleton--w-100"></span>
+                <span class="skeleton skeleton--text skeleton--w-100"></span>
+                <span class="skeleton skeleton--text skeleton--w-100"></span>
+                <span class="skeleton skeleton--text skeleton--w-100"></span>
+                <span class="skeleton skeleton--text skeleton--w-100"></span>
+                <span class="skeleton skeleton--btn skeleton--w-100"></span>
+              </div>
+            </div>
+            <div data-skeleton-content="fare" hidden>
+            <section class="co-fare" aria-labelledby="fareTitle">
+              <div class="co-fare__body">
+                <h2 class="co-fare__title" id="fareTitle">Fare Break-Up</h2>
+                <dl class="co-fare__rows">
+                  <div class="co-fare__row"><dt>Base Amount<span class="co-fare__note">(1 room x 1 night)</span></dt><dd>₹ 14 200</dd></div>
+                  <div class="co-fare__row"><dt>Fees &amp; Taxes</dt><dd>₹ 850</dd></div>
+                  <div class="co-fare__row"><dt>Promo Discount</dt><dd class="js-fare-promo">- ₹ 600</dd></div>
+                  <div class="co-fare__row"><dt>Edge Points</dt><dd class="js-fare-edge">- ₹ 300</dd></div>
+                  <div class="co-fare__row"><dt>Convenience Fee</dt><dd>₹ 50</dd></div>
+                  <div class="co-fare__row"><dt>GST@</dt><dd>- ₹ 2 652</dd></div>
+                  <div class="co-fare__row js-intl-only" hidden><dt>TCS @20%</dt><dd>- ₹ 1 025</dd></div>
+                </dl>
+                <hr class="co-fare__rule">
+                <p class="co-fare__total"><span class="co-fare__total-label js-total-label">Payment Due</span><strong class="co-fare__total-value js-fare-total">₹ 12 380</strong></p>
+              </div>
+              <div class="co-fare__mode">
+                <p class="co-fare__mode-label">Selected Payment Mode:</p>
+                <p class="co-fare__mode-value"><span class="co-fare__radio" aria-hidden="true"></span><span class="js-mode-label">Pay At Hotel</span></p>
+              </div>
+            </section>
+            </div>
+          </div>
+          <div class="co-offers-slot js-offers-slot-aside">
+          <section class="co-offers js-offers js-mode-full" aria-labelledby="offersTitle" hidden>
+            <div class="co-offers__top">
+              <h2 class="co-offers__title" id="offersTitle"><img src="assets/icons/icon-offers-slate.svg" alt="" width="20" height="20">Offers</h2>
+              <div class="co-coupon">
+                <label class="co-coupon__label" for="couponCode">Have a coupon code?</label>
+                <div class="co-coupon__box js-coupon-box is-applied">
+                  <input class="co-coupon__input js-coupon-input" id="couponCode" type="text" maxlength="12" placeholder="Enter Promo Code" autocomplete="off" spellcheck="false" value="ICICI2675" readonly aria-describedby="couponMsg">
+                  <button type="button" class="co-coupon__clear js-coupon-remove" aria-label="Remove coupon"><img src="assets/icons/icon-remove-coupon.svg" alt="" width="12" height="12"></button>
+                  <span class="co-coupon__status co-coupon__status--applied js-coupon-applied">Applied</span>
+                  <button type="button" class="co-coupon__status co-coupon__status--apply js-coupon-apply" hidden>Apply</button>
+                </div>
+                <p class="field__error js-coupon-error" id="couponMsg" role="alert" hidden></p>
+              </div>
+            </div>
+            <hr class="co-offers__rule">
+            <p class="co-offers__sub">Available Offers:</p>
+            <ul class="co-offers__list" aria-label="Available offers">
+              <li>
+                <label class="co-offer js-offer is-active">
+                  <input type="radio" name="offer" value="ICICI2675" checked>
+                  <span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/bank-icici.png" alt="" width="15" height="12" loading="lazy">ICICI2675<span class="co-offer__apply" aria-hidden="true">Apply</span></span>
+                  <span class="co-offer__desc">Flat Rs. 2500 off on return flights, Special offer for ICICI BANK users</span>
+                </label>
+              </li>
+              <li>
+                <label class="co-offer js-offer">
+                  <input type="radio" name="offer" value="HDFC3456">
+                  <span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/bank-hdfc.png" alt="" width="15" height="12" loading="lazy">HDFC3456<span class="co-offer__apply" aria-hidden="true">Apply</span></span>
+                  <span class="co-offer__desc">Flat Rs.550 off on HDFC Debit/Credit card &amp; Net banking</span>
+                </label>
+              </li>
+              <li>
+                <label class="co-offer js-offer">
+                  <input type="radio" name="offer" value="GPAY2560">
+                  <span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/offer-gpay.png" alt="" width="15" height="12" loading="lazy">GPAY2560<span class="co-offer__apply" aria-hidden="true">Apply</span></span>
+                  <span class="co-offer__desc">Flat Rs.550 off on Google Pay UPI payments</span>
+                </label>
+              </li>
+              <li>
+                <label class="co-offer js-offer">
+                  <input type="radio" name="offer" value="CRED25OFF">
+                  <span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/offer-cred.png" alt="" width="15" height="12" loading="lazy">CRED25OFF<span class="co-offer__apply" aria-hidden="true">Apply</span></span>
+                  <span class="co-offer__desc">Flat Rs.550 off when you pay using CRED UPI</span>
+                </label>
+              </li>
+              <li>
+                <label class="co-offer js-offer">
+                  <input type="radio" name="offer" value="PAYTM500">
+                  <span class="co-offer__head"><span class="co-offer__dot" aria-hidden="true"></span><img class="co-offer__logo" src="assets/images/checkout/offer-paytm.png" alt="" width="15" height="12" loading="lazy">PAYTM500<span class="co-offer__apply" aria-hidden="true">Apply</span></span>
+                  <span class="co-offer__desc">Flat Rs.500 off on Paytm Wallet &amp; UPI payments</span>
+                </label>
+              </li>
+            </ul>
+          </section>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Mobile sticky price bar (Figma 276:3656) -->
+    <div class="co-bar" role="region" aria-label="Price summary">
+      <div class="co-bar__price">
+        <button type="button" class="co-bar__fare-btn" data-bs-toggle="modal" data-bs-target="#fareModal">Fare breakup <img src="assets/icons/icon-chevron-down.svg" alt="" width="14" height="14"></button>
+        <p class="co-bar__total">Total: <strong class="co-bar__amount js-fare-total">₹ 12 380</strong></p>
+      </div>
+      <button type="button" class="btn-sotc co-bar__btn js-bar-action is-pending">Continue</button>
+    </div>
+  </main>
+
+  <div class="modal fade modal-sotc co-dob-calendar" id="dobCalendar" tabindex="-1" aria-labelledby="dobCalendarTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="co-modal__head co-modal__head--light co-dob-calendar__head">
+          <div>
+            <h2 class="co-modal__title" id="dobCalendarTitle">Date of birth</h2>
+            <p class="co-dob-calendar__hint">Choose a date before today</p>
+          </div>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close date picker"><img src="assets/icons/co-close-dark.svg" alt="" width="24" height="24"></button>
+        </div>
+        <div class="co-modal__body co-dob-calendar__body">
+          <div class="co-dob-calendar__controls">
+            <button type="button" class="co-dob-calendar__nav js-dob-prev" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></button>
+            <label class="visually-hidden" for="dobCalendarMonth">Month</label>
+            <select class="co-dob-calendar__select" id="dobCalendarMonth" aria-label="Month"></select>
+            <label class="visually-hidden" for="dobCalendarYear">Year</label>
+            <select class="co-dob-calendar__select" id="dobCalendarYear" aria-label="Year"></select>
+            <button type="button" class="co-dob-calendar__nav js-dob-next" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></button>
+          </div>
+          <div class="co-dob-calendar__weekdays" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="co-dob-calendar__days js-dob-days" role="group" aria-label="Date of birth calendar"></div>
+          <div class="co-dob-calendar__actions">
+            <button type="button" class="btn-sotc btn-sotc--outline js-dob-clear">Clear date</button>
+            <button type="button" class="btn-sotc js-dob-cancel" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fare break-up sheet (Figma 276:6251) -->
+  <div class="modal fade modal-sotc co-modal co-modal--sheet" id="fareModal" tabindex="-1" aria-labelledby="fareModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="co-modal__head co-modal__head--light">
+          <h2 class="co-modal__title" id="fareModalTitle">Fare Break-Up</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/co-close-dark.svg" alt="" width="24" height="24"></button>
+        </div>
+        <div class="co-modal__body co-modal__body--fare">
+            <section class="co-fare" aria-label="Fare break-up">
+              <div class="co-fare__body">
+                <dl class="co-fare__rows">
+                  <div class="co-fare__row"><dt>Base Amount<span class="co-fare__note">(1 room x 1 night)</span></dt><dd>₹ 14 200</dd></div>
+                  <div class="co-fare__row"><dt>Fees &amp; Taxes</dt><dd>₹ 850</dd></div>
+                  <div class="co-fare__row"><dt>Promo Discount</dt><dd class="js-fare-promo">- ₹ 600</dd></div>
+                  <div class="co-fare__row"><dt>Edge Points</dt><dd class="js-fare-edge">- ₹ 300</dd></div>
+                  <div class="co-fare__row"><dt>Convenience Fee</dt><dd>₹ 50</dd></div>
+                  <div class="co-fare__row"><dt>GST@</dt><dd>- ₹ 2 652</dd></div>
+                  <div class="co-fare__row js-intl-only" hidden><dt>TCS @20%</dt><dd>- ₹ 1 025</dd></div>
+                </dl>
+                <hr class="co-fare__rule">
+                <p class="co-fare__total"><span class="co-fare__total-label js-total-label">Payment Due</span><strong class="co-fare__total-value js-fare-total">₹ 12 380</strong></p>
+              </div>
+              <div class="co-fare__mode">
+                <p class="co-fare__mode-label">Selected Payment Mode:</p>
+                <p class="co-fare__mode-value"><span class="co-fare__radio" aria-hidden="true"></span><span class="js-mode-label">Pay At Hotel</span></p>
+              </div>
+            </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy sheets (Figma 276:3574 / 276:3583 / 276:3561) -->
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="policyCancellation" tabindex="-1" aria-labelledby="policyCancellationTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="policyCancellationTitle">Cancellation Policy</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+            <h3 class="co-policy__heading">CANCELLATIONS:</h3>
+            <p>All services such as Airline seats / Hotel accommodation / ground transportation etc for group tours are pre blocked well in advance. We are liable to pay to all our suppliers / vendors and bear the overhead costs involved in rendering services to you. If You or any member of your group elect to cancel your booking for any reason, You must intimate the Company in writing on working days within office time. If the Booking Form has been signed / accepted by OTP by one or -more persons for themselves and for others mentioned in the form, communication signed by such signatories would be treated as valid communication for cancellation for all such persons mentioned in the form. The computation of the period of notice of cancellation shall commence only from the time the written request reaches the Company at your booking office on working days within office time. Cancellations are subject to fees and/or forfeiture which vary by your date of booking, your date of cancellation, and by package. You shall be bound by the cancellation charges which shall apply when the cancellation happens on your own accord or due to any circumstances. If circumstances make you cancel the Tour, the cancellation must be intimated to us in writing.</p>
+            <p>Booking amount will be applicable for cancellations of files on undecided departure date. The cancellation term shall be applicable for passengers traveling on all SOTC. In the event, You have opted for the SOTC Trip Protection, your Cancellation Charges shall be calculated and determined by the Company in accordance with the SOTC Trip Protection. The Terms &amp; Conditions of Thomas Cook Trip Protection will apply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="policyTerms" tabindex="-1" aria-labelledby="policyTermsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="policyTermsTitle">Terms &amp; Conditions</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+            <p>All services such as Airline seats / Hotel accommodation / ground transportation etc for group tours are pre blocked well in advance. We are liable to pay to all our suppliers / vendors and bear the overhead costs involved in rendering services to you. If You or any member of your group elect to cancel your booking for any reason, You must intimate the Company in writing on working days within office time. If the Booking Form has been signed / accepted by OTP by one or -more persons for themselves and for others mentioned in the form, communication signed by such signatories would be treated as valid communication for cancellation for all such persons mentioned in the form. The computation of the period of notice of cancellation shall commence only from the time the written request reaches the Company at your booking office on working days within office time. Cancellations are subject to fees and/or forfeiture which vary by your date of booking, your date of cancellation, and by package. You shall be bound by the cancellation charges which shall apply when the cancellation happens on your own accord or due to any circumstances. If circumstances make you cancel the Tour, the cancellation must be intimated to us in writing.</p>
+            <p>Booking amount will be applicable for cancellations of files on undecided departure date. The cancellation term shall be applicable for passengers traveling on all SOTC. In the event, You have opted for the SOTC Trip Protection, your Cancellation Charges shall be calculated and determined by the Company in accordance with the SOTC Trip Protection. The Terms &amp; Conditions of Thomas Cook Trip Protection will apply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="policyHotel" tabindex="-1" aria-labelledby="policyHotelTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="policyHotelTitle">Hotel Policy</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+            <ul class="co-policy__list">
+              <li>Standard check-in time is 12:00 PM and check-out time is 10:30 AM.</li>
+              <li>A valid government photo ID is required for every adult guest at check-in.</li>
+              <li>Early check-in and late check-out are subject to availability and may be chargeable.</li>
+              <li>Pets are not allowed. Smoking is permitted only in designated areas.</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="policyPayment" tabindex="-1" aria-labelledby="policyPaymentTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="policyPaymentTitle">Payment Terms</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+            <ul class="co-policy__list">
+              <li>The amount shown is inclusive of applicable taxes and fees unless stated otherwise.</li>
+              <li>For Pay at Hotel and Zero Payment bookings your card is used only to guarantee the reservation; you will not be charged today.</li>
+              <li>Offers and Edge Points are applied as per their individual terms.</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="policyVisa" tabindex="-1" aria-labelledby="policyVisaTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="policyVisaTitle">Traveller Visa Declaration</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+            <ul class="co-policy__list">
+              <li>I confirm that every traveller holds the valid travel documents and visas required for this stay.</li>
+              <li>SOTC is not responsible for denied entry due to incomplete documentation.</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade modal-sotc co-modal co-modal--sheet co-modal--policy" id="policyTax" tabindex="-1" aria-labelledby="policyTaxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="co-modal__head">
+          <h2 class="co-modal__title" id="policyTaxTitle">Tax Disclaimer</h2>
+          <button type="button" class="co-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        </div>
+        <div class="co-modal__body co-policy">
+            <p>I/we confirm that with regard to this booking, the address of the Lead Passenger as mentioned in the Booking Form is accurate and complete in all aspects, and the said address will be used by us for determining the “location of the Client” for the purposes of levy of GST.</p>
+            <h3 class="co-policy__heading co-policy__heading--lg">Tax Collected at Source (TCS) for Outbound/International Tour Packages to paid additional over and above the mentioned tour cost. Calculation will be as below:</h3>
+            <p>Tax Collection at Source (TCS) at the rate of 5% up to outbound tour of INR 10 lakh and 20% beyond INR 10 lakhs per individual payer per annum will be levied under section 206C(1G)(b) of the Income Tax Act on outbound tour services. The TCS collected will be reflected in the 26AS of the passenger in whose name receipt is raised (Payer/s for the package) for claiming Income Tax credit. Hence the name of the payer &amp; the associated PAN Number on the receipt should be reconfirmed at the time of making the payment for the holiday package booking.</p>
+            <h3 class="co-policy__heading co-policy__heading--red">Non-refund of TCS:</h3>
+            <p>In the event of cancellation of services and refund of amount, Tax collected at source under section 206C(1G)(b) of the Income Tax Act, 1961 shall not be refunded (TCS applied on the cancellation amount). The non-refunded TCS will be reflected in the 26AS of the passenger in whose name the receipt is raised for claiming Income Tax credit.<br>In case of no Income Tax Payable against your PAN, you can claim the refund of the TCS amount at the time of filing your IT returns.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price update (Figma 987:56050) - shown with ?price=updated -->
+  <div class="modal fade modal-sotc co-modal co-price" id="priceModal" tabindex="-1" aria-labelledby="priceModalTitle" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <img class="co-price__art" src="assets/images/checkout/co-price-updated.png" alt="Illustration: room price updated" width="295" height="180">
+        <h2 class="co-price__title" id="priceModalTitle">Price Update</h2>
+        <p class="co-price__text">The rate for your chosen room has increased. You may proceed with the updated price or explore other available options.</p>
+        <div class="co-price__actions">
+          <a class="btn-sotc btn-sotc--outline co-price__btn" href="hotel-detail.html">Explore Other</a>
+          <button type="button" class="btn-sotc co-price__btn js-price-accept" data-bs-dismiss="modal">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- @partial:login -->
+  <!-- Login / OTP modal (Figma 276:3591) -->
+  <div class="modal fade modal-sotc login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <button type="button" class="login-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        <div class="login-modal__media">
+          <div class="owl-carousel js-login-carousel">
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-staycation.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Enjoy a Warm Staycation with Flat 25% OFF!</p><p class="login-slide__desc">Book your first hotel with us and get a flat 25% off. Use Code: TCSPECIAL25</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-honeymoon.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Special Honeymoon Trips - Save Up to 40%!</p><p class="login-slide__desc">Exclusive offers on honeymoon packages. Book now and enjoy up to 40% off on top destinations.</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-winter.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Embrace the Winter Magic - Up to 35% OFF!</p><p class="login-slide__desc">Explore Norway’s stunning winter landscapes with up to 35% off on stays and experiences</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-flight.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Take Off with Flat 12% OFF on Your First Flight!</p><p class="login-slide__desc">Book your first flight and enjoy a flat 12% off. Use Code: TCFLIGHT12</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-cruise.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Cruise Away with Savings - Flat 15% OFF!</p><p class="login-slide__desc">Book your first cruise and enjoy a flat 15% off on all bookings.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="login-modal__body">
+          <img class="login-modal__logo" src="assets/images/sotc-logo-footer.jpg" alt="SOTC For Holidays" width="136" height="51">
+          <!-- Step 1: mobile number or email -->
+          <form class="login-modal__step js-login-step-1" novalidate>
+            <h2 class="login-modal__title" id="loginModalTitle">Login to your Account</h2>
+            <p class="login-modal__text">Login or signup to enjoy exclusive discounts and offers on our top trending holiday packages</p>
+            <div class="login-modal__input-wrap">
+              <label class="visually-hidden" for="loginId">Mobile Number or Email ID</label>
+              <img class="login-modal__input-icon" src="assets/icons/icon-user-circle.svg" alt="" width="14" height="14">
+              <input class="input-sotc login-modal__input" id="loginId" name="loginId" type="text" inputmode="email" autocomplete="username" placeholder="Mobile Number or Email ID" maxlength="80" required aria-describedby="loginIdError">
+            </div>
+            <p class="field__error" id="loginIdError" hidden></p>
+            <img class="login-modal__divider" src="assets/icons/divider-dashed.svg" alt="" width="329" height="1">
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Send OTP</button>
+            <p class="login-modal__signup">Don’t have an account? <a class="js-demo-link" href="#">SignUp</a></p>
+          </form>
+          <!-- Step 2: OTP -->
+          <form class="login-modal__step js-login-step-2" novalidate hidden>
+            <h2 class="login-modal__title">Verify OTP</h2>
+            <p class="login-modal__text">Enter the 6 digit code sent to <strong class="js-login-target"></strong> <button type="button" class="btn-sotc--link login-modal__edit js-login-edit">Edit</button></p>
+            <div class="otp-inputs" role="group" aria-label="One time password">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 2">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 3">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 4">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 5">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 6">
+            </div>
+            <p class="field__error js-otp-error" hidden>Please enter the complete 6 digit OTP.</p>
+            <p class="login-modal__resend">Didn’t receive the code? <button type="button" class="btn-sotc--link js-otp-resend">Resend OTP</button> <span class="js-otp-timer"></span></p>
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Verify &amp; Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <!-- @/partial:login -->
+
+  <script src="assets/vendor/jquery/jquery.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.js"></script>
+  <script src="assets/vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/checkout-common.js"></script>
+  <script src="assets/js/pages/booking-review.js"></script>
+</body>
+</html>

@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book hotels in India and abroad with SOTC. Search hotels, explore special offers, trending holiday destinations and popular flight routes.">
+  <title>Hotels | SOTC Hotels</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="page-home">
+  <!-- @partial:header -->
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <!-- Desktop header (Figma 3:761) -->
+    <div class="site-header__desktop">
+      <div class="site-header__top">
+        <div class="site-header__topbar">
+          <div class="site-header__tollfree">
+            <span class="site-header__tollfree-label"><img src="assets/icons/icon-phone.svg" alt="" width="16" height="16">Toll Free:</span>
+            <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
+          <a class="phone-chip" href="tel:18442315928"><img class="phone-chip__flag" src="assets/images/flag-usa.png" alt="USA" width="21" height="16">1844 231 5928 | 1877 827 7682</a>
+          </div>
+          <nav class="site-header__links" aria-label="Utility">
+            <a class="site-header__link js-demo-link" href="#">About us</a>
+            <a class="site-header__link site-header__link--care js-demo-link" href="#">Care</a>
+            <a class="site-header__link js-demo-link" href="#">Our Stores</a>
+            <a class="site-header__link site-header__link--wishlist js-wishlist" href="#">Wishlist</a>
+            <button type="button" class="btn-login js-open-login">Login</button>
+          </nav>
+        </div>
+        <hr class="site-header__divider">
+      </div>
+      <div class="site-header__nav-row">
+        <a class="site-header__logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo.svg" alt="SOTC For Holidays" width="142" height="50"></a>
+        <nav aria-label="Primary">
+          <ul class="main-nav">
+            <li class="main-nav__item">
+              <button type="button" class="nav-pill nav-pill--auto js-nav-toggle" aria-expanded="false" aria-controls="d-menu-holidays"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Holidays</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+              <ul class="nav-menu" id="d-menu-holidays" hidden>
+                <li><a class="nav-menu__link js-demo-link" href="#">India Holidays</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">International Holidays</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Honeymoon Packages</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Group Tours</a></li>
+              </ul>
+            </li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-flights.svg" alt="" width="20" height="20"><span>Flights</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"><span>Hotels</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-cruise.svg" alt="" width="20" height="20"><span>Cruise</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-rewards.svg" alt="" width="20" height="20"><span>Rewards</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-offers.svg" alt="" width="20" height="20"><span>Offers</span></a></li>
+            <li class="main-nav__item">
+              <button type="button" class="nav-pill js-nav-toggle" aria-expanded="false" aria-controls="d-menu-more"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"><span>More</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+              <ul class="nav-menu nav-menu--right" id="d-menu-more" hidden>
+                <li><a class="nav-menu__link js-demo-link" href="#">Visa</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Forex</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Travel Insurance</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Gift Cards</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <!-- Mobile header (Figma 25:1244) -->
+    <div class="site-header__mobile">
+      <div class="site-header__mobile-left">
+        <button type="button" class="site-header__menu-btn js-drawer-open" aria-label="Open menu" aria-controls="siteMenu" aria-expanded="false"><img src="assets/icons/icon-menu.svg" alt="" width="32" height="32"></button>
+        <a class="site-header__mobile-logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo-mobile.svg" alt="SOTC For Holidays" width="100" height="36"></a>
+      </div>
+      <button type="button" class="btn-login btn-login--mobile js-open-login">Login</button>
+    </div>
+  </header>
+  <!-- Mobile menu drawer -->
+  <div class="drawer" id="siteMenu" aria-hidden="true">
+    <div class="drawer__backdrop js-drawer-close"></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="drawer__head">
+        <img src="assets/images/sotc-logo-mobile.svg" alt="SOTC For Holidays" width="100" height="36">
+        <button type="button" class="drawer__close js-drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="drawer__body">
+        <ul class="mobile-nav">
+          <li class="main-nav__item">
+            <button type="button" class="nav-pill nav-pill--auto js-nav-toggle" aria-expanded="false" aria-controls="m-menu-holidays"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Holidays</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+            <ul class="nav-menu" id="m-menu-holidays" hidden>
+              <li><a class="nav-menu__link js-demo-link" href="#">India Holidays</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">International Holidays</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Honeymoon Packages</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Group Tours</a></li>
+            </ul>
+          </li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-flights.svg" alt="" width="20" height="20"><span>Flights</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"><span>Hotels</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-cruise.svg" alt="" width="20" height="20"><span>Cruise</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-rewards.svg" alt="" width="20" height="20"><span>Rewards</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-offers.svg" alt="" width="20" height="20"><span>Offers</span></a></li>
+          <li class="main-nav__item">
+            <button type="button" class="nav-pill js-nav-toggle" aria-expanded="false" aria-controls="m-menu-more"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"><span>More</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+            <ul class="nav-menu nav-menu--right" id="m-menu-more" hidden>
+              <li><a class="nav-menu__link js-demo-link" href="#">Visa</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Forex</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Travel Insurance</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Gift Cards</a></li>
+            </ul>
+          </li>
+        </ul>
+        <div class="mobile-nav__links">
+          <a class="site-header__link js-demo-link" href="#">About us</a>
+          <a class="site-header__link js-demo-link" href="#">Care</a>
+          <a class="site-header__link js-demo-link" href="#">Our Stores</a>
+          <a class="site-header__link js-wishlist" href="#">Wishlist</a>
+        </div>
+        <div class="mobile-nav__contacts">
+          <span class="site-header__tollfree-label"><img src="assets/icons/icon-phone.svg" alt="" width="16" height="16">Toll Free:</span>
+          <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
+          <a class="phone-chip" href="tel:18442315928"><img class="phone-chip__flag" src="assets/images/flag-usa.png" alt="USA" width="21" height="16">1844 231 5928 | 1877 827 7682</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- @/partial:header -->
+
+  <main id="main" class="l-main page-enter">
+
+    <!-- Mobile category row (Figma 25:1199) -->
+    <nav class="home-cats" aria-label="Explore SOTC">
+      <ul class="home-cats__list">
+        <li><a class="home-cats__item js-demo-link" href="#"><span class="home-cats__btn"><img src="assets/icons/icon-cat-holidays.svg" alt="" width="20" height="20"></span>Holidays</a></li>
+        <li><a class="home-cats__item js-demo-link" href="#"><span class="home-cats__btn"><img src="assets/icons/icon-cat-flights.svg" alt="" width="20" height="20"></span>Flights</a></li>
+        <li><a class="home-cats__item is-active" href="index.html" aria-current="page"><span class="home-cats__btn"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"></span>Hotels</a></li>
+        <li><a class="home-cats__item js-demo-link" href="#"><span class="home-cats__btn"><img src="assets/icons/icon-cat-cruise.svg" alt="" width="20" height="20"></span>Cruise</a></li>
+        <li><a class="home-cats__item js-demo-link" href="#"><img class="home-cats__btn-img" src="assets/icons/icon-cat-rewards-button.svg" alt="" width="56" height="56">Rewards</a></li>
+        <li><a class="home-cats__item js-demo-link" href="#"><span class="home-cats__btn"><img src="assets/icons/icon-cat-offers.svg" alt="" width="20" height="20"></span>Offers</a></li>
+        <li><a class="home-cats__item js-demo-link" href="#"><span class="home-cats__btn"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"></span>More</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero banner carousel (Figma 3:154) + search bar (3:195) + More Options (3:156) -->
+    <section class="home-hero" aria-label="Search hotels">
+      <div class="home-hero__media">
+        <video class="home-hero__video js-hero-video" autoplay muted loop playsinline poster="assets/images/home/hero-resort.jpg" aria-label="SOTC holiday resort experience">
+          <source src="assets/images/home/hero-resort.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="l-container home-hero__panel">
+        <h1 class="visually-hidden">Book hotels in India and abroad</h1>
+        <!-- @partial:search -->
+        <!-- Search widget (Figma 3:195). Behaviour: assets/js/search-widget.js -->
+        <form class="search-widget js-search-widget" id="searchWidget" action="hotel-search-loading.html" role="search" aria-label="Search hotels" novalidate>
+          <div class="search-widget__box">
+            <!-- City -->
+            <div class="search-widget__cell search-widget__cell--city">
+              <div class="search-widget__field search-widget__field--city js-sw-field" data-panel="city">
+                <img class="search-widget__icon" src="assets/icons/icon-location.svg" alt="" width="20" height="20">
+                <div class="search-widget__content search-widget__content--city">
+                  <label class="search-widget__label" for="searchWidget-city">City or Hotel Name</label>
+                  <input class="search-widget__city-input js-sw-city" id="searchWidget-city" name="city" type="text" value="New Delhi, IN" autocomplete="off" maxlength="80" placeholder="Where do you want to stay?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchWidget-city-list">
+                </div>
+              </div>
+              <p class="search-widget__error" role="alert" hidden>Please enter a city or hotel name</p>
+              <div class="search-dd search-dd--city" data-dd="city" hidden>
+                <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Search City or Hotel</div>
+                <p class="city-list__head">Matching Results <img src="assets/icons/icon-search.svg" alt="" width="16" height="16"></p>
+                <ul class="city-list" role="listbox" id="searchWidget-city-list" aria-label="Matching results">
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="New Delhi, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">New Delhi</span><span class="city-option__type">City in India</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Neemrana Fort Palace"><span class="city-option__icon"><img src="assets/icons/icon-hotel-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Neemrana Fort Palace</span><span class="city-option__type">Hotel in Neemrana, Rajasthan</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Kathmandu"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Kathmandu</span><span class="city-option__type">City in Nepal</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Nehru Palace"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Nehru Palace</span><span class="city-option__type">Area in Delhi</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="Shaheed Dweep (Neil Island)"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Shaheed Dweep (Neil Island)</span><span class="city-option__type">City in Andaman and Nicobar</span></span></button></li>
+                  <li role="option" aria-selected="false"><button type="button" class="city-option" tabindex="-1" data-value="New Town"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">New Town</span><span class="city-option__type">Area in Kolkata</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Mumbai, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Mumbai</span><span class="city-option__type">City in India</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Bangalore, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Bangalore</span><span class="city-option__type">City in India</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Goa, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Goa</span><span class="city-option__type">State in India</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Jaipur, IN"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Jaipur</span><span class="city-option__type">City in Rajasthan</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="Dubai, AE"><span class="city-option__icon"><img src="assets/icons/icon-marker-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">Dubai</span><span class="city-option__type">City in UAE</span></span></button></li>
+                  <li role="option" aria-selected="false" hidden><button type="button" class="city-option" tabindex="-1" data-value="DoubleTree by Hilton Dubai M Square Hotel and Residences"><span class="city-option__icon"><img src="assets/icons/icon-hotel-red.svg" alt="" width="18" height="18"></span><span class="city-option__text"><span class="city-option__name">DoubleTree by Hilton Dubai M Square Hotel and Residences</span><span class="city-option__type">Hotel in Dubai, UAE</span></span></button></li>
+                </ul>
+                <p class="city-list__empty" hidden>No matching cities or hotels. Try another search.</p>
+              </div>
+            </div>
+            <!-- Dates -->
+            <div class="search-widget__cell search-widget__cell--dates">
+              <button type="button" class="search-widget__field search-widget__field--dates js-sw-field" data-panel="calendar" aria-expanded="false" aria-haspopup="dialog">
+                <span class="search-widget__date-half">
+                  <img class="search-widget__icon" src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-In</span><span class="search-widget__value js-sw-in">Select</span></span>
+                </span>
+                <span class="search-widget__dash" aria-hidden="true">-</span>
+                <span class="search-widget__date-half">
+                  <img class="search-widget__icon" src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
+                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-Out</span><span class="search-widget__value js-sw-out">Select</span></span>
+                </span>
+              </button>
+              <input type="hidden" name="checkIn" value="">
+              <input type="hidden" name="checkOut" value="">
+              <div class="search-dd search-dd--calendar" data-dd="calendar" role="dialog" aria-label="Select check-in and check-out date" hidden>
+                <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Select Dates</div>
+                <p class="calendar__title">Select Check-In &amp; Check-Out Date</p>
+                <div class="calendar__months" role="group" aria-label="Choose check-in and check-out dates">
+                  <div class="calendar__nav calendar__nav--prev"><button type="button" class="icon-btn js-cal-prev" aria-label="Previous month" disabled><img class="calendar__nav-bg" src="assets/icons/cal-btn-bg-prev.svg" alt="" width="36" height="36"><img class="calendar__nav-arrow" src="assets/icons/icon-arrow-prev-grey.svg" alt="" width="9" height="14"></button></div>
+                  <div class="calendar__nav calendar__nav--next"><button type="button" class="icon-btn js-cal-next" aria-label="Next month"><img class="calendar__nav-bg" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36"><img class="calendar__nav-arrow" src="assets/icons/icon-arrow-next.svg" alt="" width="9" height="14"></button></div>
+                </div>
+                <div class="search-dd__apply"><button type="button" class="btn-sotc btn-sotc--block btn-sotc--lg js-sw-close">Done</button></div>
+              </div>
+            </div>
+            <!-- Rooms & Guests -->
+            <div class="search-widget__cell search-widget__cell--guests">
+              <button type="button" class="search-widget__field search-widget__field--guests js-sw-field" data-panel="guests" aria-expanded="false" aria-haspopup="dialog">
+                <img class="search-widget__icon" src="assets/icons/icon-users.svg" alt="" width="20" height="20">
+                <span class="search-widget__content"><span class="search-widget__label">Rooms &amp;Guests</span>
+                  <span class="search-widget__value search-widget__value--desktop js-sw-guests">2 Adult</span>
+                  <span class="search-widget__value search-widget__value--mobile"><span class="js-sw-rooms-m">1 Room</span> <span class="search-widget__dot" aria-hidden="true"></span> <span class="js-sw-guests-m">2 Guests</span></span>
+                </span>
+              </button>
+              <div class="search-dd search-dd--guests" data-dd="guests" role="dialog" aria-label="Select rooms and guests" hidden>
+                <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Add Travellers</div>
+                <p class="guests__limit"><img src="assets/icons/icon-exclamation-warning.svg" alt="" width="18" height="18">Maximum 4 Rooms • 4 Guests Per Room</p>
+                <div class="guests__card">
+                  <div class="js-rooms">
+                    <div class="room-block" data-room>
+                      <div class="room-block__head">
+                        <span class="room-block__badge"><img src="assets/icons/icon-room.svg" alt="" width="16" height="16"><strong>Room <span data-room-no>1</span></strong> (<span data-room-total>2</span> Guests)</span>
+                        <button type="button" class="room-block__remove js-room-remove" aria-label="Remove room" hidden><img src="assets/icons/icon-trash-red.svg" alt="" width="18" height="20"></button>
+                      </div>
+                      <div class="room-confirm" role="alertdialog" aria-label="Remove this room?" hidden>
+                        <span>Remove Room <span data-room-no>1</span>?</span>
+                        <span class="room-confirm__actions"><button type="button" class="btn-sotc btn-sotc--outline btn-sotc--sm js-room-cancel">Cancel</button><button type="button" class="btn-sotc btn-sotc--sm js-room-confirm">Remove</button></span>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult</span><span class="pax-row__sub">12 Years &amp; Above</span></div>
+                        <div class="stepper" role="group" aria-label="Adults" data-pax="adults" data-min="1">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease adults"><img src="assets/icons/icon-minus-red.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">2</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase adults"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-child-red.svg" alt="" width="16" height="16">Child <span class="pax-row__title-note" hidden>(With Bed)</span></span><span class="pax-row__sub">2 to 12 Years Old</span></div>
+                        <div class="stepper" role="group" aria-label="Children" data-pax="children" data-min="0">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease children" disabled><img src="assets/icons/icon-minus-disabled.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">0</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase children"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Markup cloned for "Add Room" -->
+                  <template class="js-room-template">
+                    <div class="room-block" data-room>
+                      <div class="room-block__head">
+                        <span class="room-block__badge"><img src="assets/icons/icon-room.svg" alt="" width="16" height="16"><strong>Room <span data-room-no>2</span></strong> (<span data-room-total>2</span> Guests)</span>
+                        <button type="button" class="room-block__remove js-room-remove" aria-label="Remove room"><img src="assets/icons/icon-trash-red.svg" alt="" width="18" height="20"></button>
+                      </div>
+                      <div class="room-confirm" role="alertdialog" aria-label="Remove this room?" hidden>
+                        <span>Remove Room <span data-room-no>2</span>?</span>
+                        <span class="room-confirm__actions"><button type="button" class="btn-sotc btn-sotc--outline btn-sotc--sm js-room-cancel">Cancel</button><button type="button" class="btn-sotc btn-sotc--sm js-room-confirm">Remove</button></span>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-user-red.svg" alt="" width="16" height="16">Adult</span><span class="pax-row__sub">12 Years &amp; Above</span></div>
+                        <div class="stepper" role="group" aria-label="Adults" data-pax="adults" data-min="1">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease adults"><img src="assets/icons/icon-minus-red.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">2</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase adults"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                      <div class="pax-row">
+                        <div class="pax-row__info"><span class="pax-row__title"><img src="assets/icons/icon-child-red.svg" alt="" width="16" height="16">Child <span class="pax-row__title-note" hidden>(With Bed)</span></span><span class="pax-row__sub">2 to 12 Years Old</span></div>
+                        <div class="stepper" role="group" aria-label="Children" data-pax="children" data-min="0">
+                          <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease children" disabled><img src="assets/icons/icon-minus-disabled.svg" alt="" width="14" height="14"></button>
+                          <span class="stepper__value" aria-live="polite">0</span>
+                          <button type="button" class="stepper__btn" data-step="1" aria-label="Increase children"><img src="assets/icons/icon-plus-red.svg" alt="" width="14" height="14"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                  <button type="button" class="add-room-btn js-room-add"><img src="assets/icons/icon-plus-sm-red.svg" alt="" width="16" height="16">Add Room</button>
+                </div>
+                <div class="search-dd__apply"><button type="button" class="btn-sotc btn-sotc--block btn-sotc--lg js-sw-close">Done</button></div>
+              </div>
+            </div>
+          </div>
+          <!-- Submit -->
+          <button type="submit" class="btn-sotc search-widget__submit"><img src="assets/icons/icon-search-white.svg" alt="" width="16" height="16"><span class="search-widget__submit-text">Search</span></button>
+        </form>
+        <!-- @/partial:search -->
+        <div class="home-stars" role="group" aria-label="Filter by star rating">
+          <span class="home-stars__label">More Options:</span>
+          <button type="button" class="home-stars__chip js-star-chip is-active" aria-pressed="true" data-stars="any">Any Stars</button>
+          <button type="button" class="home-stars__chip js-star-chip" aria-pressed="false" data-stars="3">3 Stars</button>
+          <button type="button" class="home-stars__chip js-star-chip" aria-pressed="false" data-stars="4">4 Stars</button>
+          <button type="button" class="home-stars__chip js-star-chip" aria-pressed="false" data-stars="5">5 Stars</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breadcrumb (Figma 3:760) -->
+    <div class="l-container home-breadcrumb">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb-sotc">
+          <li class="breadcrumb-sotc__item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-sotc__item" aria-current="page">Hotels</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Recent searches (Figma 3:554 / mobile 25:736) -->
+    <section class="l-container home-recent" aria-labelledby="recentTitle" data-reveal>
+      <h2 class="home-recent__title" id="recentTitle"><span class="home-recent__title-lg">Recent Searches:</span><span class="home-recent__title-sm">Recently Searched</span></h2>
+
+      <div class="home-recent__list" data-skeleton="recent" aria-hidden="true">
+        <div class="recent-card recent-card--skeleton">
+          <div class="skeleton recent-card__media"></div>
+          <div class="skeleton-stack recent-card__body">
+            <div class="skeleton skeleton--text skeleton--w-100"></div>
+            <div class="skeleton skeleton--text skeleton--w-40"></div>
+            <div class="skeleton skeleton--text skeleton--w-60"></div>
+            <div class="skeleton skeleton--text skeleton--w-80"></div>
+          </div>
+        </div>
+        <div class="recent-card recent-card--skeleton">
+          <div class="skeleton recent-card__media"></div>
+          <div class="skeleton-stack recent-card__body">
+            <div class="skeleton skeleton--text skeleton--w-100"></div>
+            <div class="skeleton skeleton--text skeleton--w-40"></div>
+            <div class="skeleton skeleton--text skeleton--w-60"></div>
+            <div class="skeleton skeleton--text skeleton--w-80"></div>
+          </div>
+        </div>
+        <div class="recent-card recent-card--skeleton">
+          <div class="skeleton recent-card__media"></div>
+          <div class="skeleton-stack recent-card__body">
+            <div class="skeleton skeleton--text skeleton--w-100"></div>
+            <div class="skeleton skeleton--text skeleton--w-40"></div>
+            <div class="skeleton skeleton--text skeleton--w-60"></div>
+            <div class="skeleton skeleton--text skeleton--w-80"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="home-recent__list" data-skeleton-content="recent" hidden>
+        <li>
+          <a class="recent-card js-recent-search" href="hotel-search-loading.html" data-city="Bangalore" data-label="DoubleTree by Hilton Dubai M Square Hotel and Residences" data-checkin="2025-03-29" data-checkout="2025-04-17">
+            <span class="lazy-media recent-card__media"><img src="assets/images/home/recent-doubletree.jpg" alt="" width="480" height="318" loading="lazy"></span>
+            <span class="recent-card__body">
+              <span class="recent-card__name">DoubleTree by Hilton Dubai M Square Hotel and Residences</span>
+              <span class="recent-card__city">Bangalore</span>
+              <span class="recent-card__foot">
+                <span class="recent-card__meta">
+                  <span class="recent-card__dates">29 Mar<span class="recent-card__dot" aria-hidden="true"></span>17 Apr</span>
+                  <span class="recent-card__guests">1 Room - 2 Guests</span>
+                </span>
+                <span class="recent-card__go" aria-hidden="true"><img src="assets/icons/icon-chevron-left-red.svg" alt="" width="20" height="20"></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="recent-card js-recent-search" href="hotel-search-loading.html" data-city="Mumbai" data-label="Treebo Trend The Sai Leela Suites" data-checkin="2025-03-29" data-checkout="2025-04-17">
+            <span class="lazy-media recent-card__media recent-card__media--inset"><img src="assets/images/home/recent-treebo.jpg" alt="" width="480" height="319" loading="lazy"></span>
+            <span class="recent-card__body">
+              <span class="recent-card__name">Treebo Trend The Sai Leela Suites</span>
+              <span class="recent-card__city">Mumbai</span>
+              <span class="recent-card__foot">
+                <span class="recent-card__meta">
+                  <span class="recent-card__dates">29 Mar<span class="recent-card__dot" aria-hidden="true"></span>17 Apr</span>
+                  <span class="recent-card__guests">1 Room - 2 Guests</span>
+                </span>
+                <span class="recent-card__go" aria-hidden="true"><img src="assets/icons/icon-chevron-left-red.svg" alt="" width="20" height="20"></span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="recent-card js-recent-search" href="hotel-search-loading.html" data-city="Bangalore" data-label="The Pride Hotel Bangalore" data-checkin="2025-03-29" data-checkout="2025-04-17">
+            <span class="lazy-media recent-card__media"><img src="assets/images/home/recent-pride.jpg" alt="" width="480" height="272" loading="lazy"></span>
+            <span class="recent-card__body">
+              <span class="recent-card__name">The Pride Hotel Bangalore</span>
+              <span class="recent-card__city">Bangalore</span>
+              <span class="recent-card__foot">
+                <span class="recent-card__meta">
+                  <span class="recent-card__dates">29 Mar<span class="recent-card__dot" aria-hidden="true"></span>17 Apr</span>
+                  <span class="recent-card__guests">1 Room - 2 Guests</span>
+                </span>
+                <span class="recent-card__go" aria-hidden="true"><img src="assets/icons/icon-chevron-left-red.svg" alt="" width="20" height="20"></span>
+              </span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Special offers (Figma 3:252, 3:257, 3:263, 3:746 / mobile 25:752) -->
+    <section class="l-container home-offers" aria-labelledby="offersTitle" data-reveal>
+      <div class="home-offers__head">
+        <h2 class="home-offers__title" id="offersTitle">Special Offers</h2>
+        <a class="home-offers__all js-demo-link" href="#">
+          <span class="home-offers__all-lg">View All</span><span class="home-offers__all-sm">View More</span>
+          <img class="home-offers__all-icon home-offers__all-icon--lg" src="assets/icons/icon-chevron-right-red.svg" alt="" width="12" height="12">
+          <img class="home-offers__all-icon home-offers__all-icon--sm" src="assets/icons/icon-chevron-right-red-thin.svg" alt="" width="12" height="12">
+        </a>
+      </div>
+      <div class="home-offers__tabs" role="group" aria-label="Offer type">
+        <button type="button" class="offer-chip js-offer-tab is-active" aria-pressed="true" data-filter="best">Best Offers</button>
+        <button type="button" class="offer-chip js-offer-tab" aria-pressed="false" data-filter="bank">Bank Offers</button>
+        <button type="button" class="offer-chip js-offer-tab" aria-pressed="false" data-filter="special">Special</button>
+      </div>
+
+      <div class="home-offers__skeleton" data-skeleton="offers" aria-hidden="true">
+        <div class="skeleton offer-card offer-card--skeleton"></div>
+        <div class="skeleton offer-card offer-card--skeleton"></div>
+        <div class="skeleton offer-card offer-card--skeleton"></div>
+      </div>
+
+      <div class="carousel-shell home-offers__shell" data-skeleton-content="offers" hidden>
+        <div class="owl-carousel home-offers__carousel js-offers-carousel" aria-live="polite">
+          <div class="offer-card" data-offer="best special">
+            <a class="lazy-media offer-card__media js-demo-link" href="#"><img src="assets/images/home/offer-luxury-stay.jpg" alt="Book your luxury stay with us - member benefits" width="960" height="412" loading="lazy"></a>
+          </div>
+          <div class="offer-card" data-offer="best bank">
+            <a class="lazy-media offer-card__media js-demo-link" href="#"><img src="assets/images/home/offer-stay30.jpg" alt="Book your stay at 30% off - use code STAY30" width="960" height="412" loading="lazy"></a>
+          </div>
+          <div class="offer-card" data-offer="best special">
+            <a class="lazy-media offer-card__media js-demo-link" href="#"><img src="assets/images/home/offer-resort-30.jpg" alt="Your luxury escape awaits - 30% off resort bookings, promo code STAY30" width="960" height="412" loading="lazy"></a>
+          </div>
+          <div class="offer-card" data-offer="bank">
+            <a class="lazy-media offer-card__media js-demo-link" href="#"><img src="assets/images/home/offer-stay30.jpg" alt="Bank offer - extra savings on hotel stays with code STAY30" width="960" height="412" loading="lazy"></a>
+          </div>
+          <div class="offer-card" data-offer="bank">
+            <a class="lazy-media offer-card__media js-demo-link" href="#"><img src="assets/images/home/offer-resort-30.jpg" alt="Bank offer - 30% off resort bookings with code STAY30" width="960" height="412" loading="lazy"></a>
+          </div>
+          <div class="offer-card" data-offer="special">
+            <a class="lazy-media offer-card__media js-demo-link" href="#"><img src="assets/images/home/offer-luxury-stay.jpg" alt="Special member benefits on luxury stays" width="960" height="412" loading="lazy"></a>
+          </div>
+        </div>
+        <!-- Cards of the other offer types wait here while a chip filter is active -->
+        <div class="js-offers-store" hidden></div>
+        <button type="button" class="icon-btn home-arrow home-arrow--dark carousel-shell__nav carousel-shell__nav--prev js-prev" aria-label="Previous offers">
+          <img class="home-arrow__ring" src="assets/icons/icon-arrow-circle-white.svg" alt="" width="36" height="36">
+          <img class="home-arrow__icon home-arrow__icon--flip" src="assets/icons/icon-arrow-right-white.svg" alt="" width="9" height="15">
+        </button>
+        <button type="button" class="icon-btn home-arrow home-arrow--dark carousel-shell__nav carousel-shell__nav--next js-next" aria-label="Next offers">
+          <img class="home-arrow__ring" src="assets/icons/icon-arrow-circle-white.svg" alt="" width="36" height="36">
+          <img class="home-arrow__icon" src="assets/icons/icon-arrow-right-white.svg" alt="" width="9" height="15">
+        </button>
+      </div>
+    </section>
+
+    <!-- Hotels at popular destinations (Figma 838:3213, tab states 838:3209 / 838:3208, mobile 894:8218) -->
+    <section class="l-container home-popular" aria-labelledby="popularTitle" data-reveal>
+      <div class="home-popular__box">
+        <div class="home-popular__head">
+          <h2 class="home-popular__title" id="popularTitle">Hotels at Popular Destinations</h2>
+          <div class="home-popular__tabs" role="tablist" aria-label="Destination type">
+            <button type="button" role="tab" class="dest-tab js-dest-tab is-active" id="destTab-domestic" aria-selected="true" aria-controls="destPanel-domestic">Domestic</button>
+            <button type="button" role="tab" class="dest-tab js-dest-tab" id="destTab-international" aria-selected="false" aria-controls="destPanel-international" tabindex="-1">International</button>
+          </div>
+        </div>
+
+        <ul class="home-popular__grid home-popular__grid--skeleton" data-skeleton="popular" aria-hidden="true">
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+          <li class="dest-item">
+            <span class="skeleton dest-item__img"></span>
+            <span class="skeleton-stack dest-item__text">
+              <span class="skeleton skeleton--title skeleton--w-40"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+            </span>
+          </li>
+        </ul>
+
+        <div class="home-popular__panels" data-skeleton-content="popular" hidden>
+          <div class="home-popular__panel" id="destPanel-domestic" role="tabpanel" aria-labelledby="destTab-domestic">
+            <ul class="home-popular__grid">
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Goa">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-goa.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Goa</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Jaipur">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-jaipur.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Jaipur</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Agra">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-agra.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Agra</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Kerala">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-kerala.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Kerala</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Mumbai">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-mumbai.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Mumbai</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Varanasi">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-varanasi.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Varanasi</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Shimla">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-shimla.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Shimla</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Manali">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-manali.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Manali</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Udaipur">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-udaipur.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Udaipur</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Darjeeling">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-darjeeling.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Darjeeling</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Rishikesh">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-rishikesh.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Rishikesh</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Hampi">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-hampi.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Hampi</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Mysore">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-mysore.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Mysore</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Amritsar">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-amritsar.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Amritsar</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Ooty">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-ooty.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Ooty</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Leh">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-leh.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Leh</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <ul class="home-popular__list">
+              <li class="home-popular__list-item"><b>Goa:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Goa">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Kashmir:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Kashmir">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Leh-Ladakh:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Leh-Ladakh">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Rajasthan:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Rajasthan">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Kerala:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Kerala">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Punjab:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Punjab">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Himachal Pradesh:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Himachal Pradesh">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Gujarat:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Gujarat">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Tamil Nadu:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Tamil Nadu">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+            </ul>
+          </div>
+          <div class="home-popular__panel" id="destPanel-international" role="tabpanel" aria-labelledby="destTab-international" hidden>
+            <ul class="home-popular__grid">
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Paris">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-paris.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Paris</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Bali">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-bali.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Bali</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Maldives">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-maldives.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Maldives</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Dubai">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-dubai.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Dubai</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Rome">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-rome.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Rome</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="New York">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-new-york.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">New York</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Tokyo">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-tokyo.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Tokyo</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Sydney">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-sydney.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Sydney</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Barcelona">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-barcelona.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Barcelona</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="London">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-london.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">London</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Bangkok">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-bangkok.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Bangkok</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Amsterdam">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-amsterdam.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Amsterdam</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Santorini">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-santorini.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Santorini</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Singapore">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-singapore.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Singapore</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Cape Town">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-cape-town.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Cape Town</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="dest-item js-dest-link" href="hotel-search-loading.html" data-city="Cancún">
+                  <span class="lazy-media dest-item__img"><img src="assets/images/home/destinations/dest-cancun.jpg" alt="" width="60" height="60" loading="lazy"></span>
+                  <span class="dest-item__text">
+                    <span class="dest-item__name">Cancún</span>
+                    <span class="dest-item__sub">Hotels, 5 Star Hotels, Near Airport, Homestays</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <ul class="home-popular__list">
+              <li class="home-popular__list-item"><b>Paris:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Paris">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Bali:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Bali">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Maldives:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Maldives">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Dubai:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Dubai">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Rome:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Rome">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>New York:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="New York">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Tokyo:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Tokyo">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Sydney:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Sydney">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+              <li class="home-popular__list-item"><b>Barcelona:</b> <a class="js-dest-link" href="hotel-search-loading.html" data-city="Barcelona">Hotels, 5 Star Hotels, Near Airport, Homestays</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending holiday destinations (Figma 208:943, card states 191:1922 / mobile 211:2352) -->
+    <section class="home-band home-trending" aria-labelledby="trendingTitle">
+      <div class="l-container" data-reveal>
+        <h2 class="home-band__title" id="trendingTitle">Trending Holiday Destinations</h2>
+        <div class="home-trending__skeleton" data-skeleton="trending" aria-hidden="true">
+            <div class="skeleton dest-card dest-card--skeleton"></div>
+            <div class="skeleton dest-card dest-card--skeleton"></div>
+            <div class="skeleton dest-card dest-card--skeleton"></div>
+            <div class="skeleton dest-card dest-card--skeleton"></div>
+            <div class="skeleton dest-card dest-card--skeleton"></div>
+        </div>
+        <div class="carousel-shell home-trending__shell" data-skeleton-content="trending" hidden>
+          <div class="owl-carousel js-trending-carousel">
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Paris">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-paris.jpg" alt="" width="600" height="900" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Paris, France</span>
+                <span class="dest-card__price">Starting Price: ₹ 1 78 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Bali">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-bali.jpg" alt="" width="600" height="796" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Bali, Indonesia</span>
+                <span class="dest-card__price">Starting Price: ₹ 52 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Bangkok">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-bangkok.jpg" alt="" width="600" height="900" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Bangkok, Thailand</span>
+                <span class="dest-card__price">Starting Price: ₹ 37 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Mumbai">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-paris.jpg" alt="" width="600" height="900" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Mumbai, India</span>
+                <span class="dest-card__price">Starting Price: ₹ 26 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Dubai">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-dubai.jpg" alt="" width="600" height="1070" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Dubai, UAE</span>
+                <span class="dest-card__price">Starting Price: ₹ 96 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Maldives">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-maldives.jpg" alt="" width="600" height="600" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Maldives</span>
+                <span class="dest-card__price">Starting Price: ₹ 88 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="Singapore">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-singapore.jpg" alt="" width="600" height="600" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">Singapore</span>
+                <span class="dest-card__price">Starting Price: ₹ 64 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+            <a class="dest-card js-dest-link" href="hotel-search-loading.html" data-city="London">
+              <img class="dest-card__img" src="assets/images/home/trending/trend-london.jpg" alt="" width="600" height="600" loading="lazy">
+              <span class="dest-card__content">
+                <span class="dest-card__name">London, UK</span>
+                <span class="dest-card__price">Starting Price: ₹ 1 42 000</span>
+                <span class="dest-card__cta">Explore Packages <img src="assets/icons/icon-arrow-circle-right-white.svg" alt="" width="16" height="16"></span>
+              </span>
+            </a>
+          </div>
+          <button type="button" class="icon-btn home-arrow home-arrow--light carousel-shell__nav carousel-shell__nav--prev js-prev" aria-label="Previous destinations">
+          <img class="home-arrow__ring" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36">
+          <img class="home-arrow__icon home-arrow__icon--flip" src="assets/icons/icon-arrow-right-dark.svg" alt="" width="9" height="15">
+        </button>
+          <button type="button" class="icon-btn home-arrow home-arrow--light carousel-shell__nav carousel-shell__nav--next js-next" aria-label="Next destinations">
+          <img class="home-arrow__ring" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36">
+          <img class="home-arrow__icon" src="assets/icons/icon-arrow-right-dark.svg" alt="" width="9" height="15">
+        </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular flight routes (Figma 496:3472, 496:3494, arrows 496:3543 / 496:3519, hover 203:14116) -->
+    <section class="l-container home-flights" aria-labelledby="flightsTitle" data-reveal>
+      <h2 class="home-band__title home-flights__title" id="flightsTitle">Popular Flight Routes</h2>
+      <div class="home-flights__skeleton" data-skeleton="flights" aria-hidden="true">
+          <div class="flight-card flight-card--skeleton">
+            <span class="skeleton flight-card__img"></span>
+            <span class="skeleton-stack flight-card__text">
+              <span class="skeleton skeleton--title skeleton--w-80"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+              <span class="skeleton skeleton--text skeleton--w-60"></span>
+            </span>
+          </div>
+          <div class="flight-card flight-card--skeleton">
+            <span class="skeleton flight-card__img"></span>
+            <span class="skeleton-stack flight-card__text">
+              <span class="skeleton skeleton--title skeleton--w-80"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+              <span class="skeleton skeleton--text skeleton--w-60"></span>
+            </span>
+          </div>
+          <div class="flight-card flight-card--skeleton">
+            <span class="skeleton flight-card__img"></span>
+            <span class="skeleton-stack flight-card__text">
+              <span class="skeleton skeleton--title skeleton--w-80"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+              <span class="skeleton skeleton--text skeleton--w-60"></span>
+            </span>
+          </div>
+          <div class="flight-card flight-card--skeleton">
+            <span class="skeleton flight-card__img"></span>
+            <span class="skeleton-stack flight-card__text">
+              <span class="skeleton skeleton--title skeleton--w-80"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+              <span class="skeleton skeleton--text skeleton--w-60"></span>
+            </span>
+          </div>
+          <div class="flight-card flight-card--skeleton">
+            <span class="skeleton flight-card__img"></span>
+            <span class="skeleton-stack flight-card__text">
+              <span class="skeleton skeleton--title skeleton--w-80"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+              <span class="skeleton skeleton--text skeleton--w-60"></span>
+            </span>
+          </div>
+          <div class="flight-card flight-card--skeleton">
+            <span class="skeleton flight-card__img"></span>
+            <span class="skeleton-stack flight-card__text">
+              <span class="skeleton skeleton--title skeleton--w-80"></span>
+              <span class="skeleton skeleton--text skeleton--w-100"></span>
+              <span class="skeleton skeleton--text skeleton--w-60"></span>
+            </span>
+          </div>
+      </div>
+      <div class="carousel-shell home-flights__shell" data-skeleton-content="flights" hidden>
+        <div class="owl-carousel js-flights-carousel">
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/flights/flight-delhi.jpg" alt="" width="200" height="200" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Delhi Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/flights/flight-hyderabad.jpg" alt="" width="200" height="200" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Hyderabad Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/flights/flight-mumbai.jpg" alt="" width="260" height="174" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Mumbai Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/flights/flight-bangalore.jpg" alt="" width="200" height="300" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Bangalore Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/flights/flight-goa.jpg" alt="" width="200" height="300" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Goa Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/flights/flight-chennai.jpg" alt="" width="200" height="265" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Chennai Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/destinations/dest-jaipur.jpg" alt="" width="160" height="160" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Jaipur Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+          <a class="flight-card js-demo-link" href="#">
+            <span class="lazy-media flight-card__img"><img src="assets/images/home/destinations/dest-kerala.jpg" alt="" width="160" height="160" loading="lazy"></span>
+            <span class="flight-card__text">
+              <span class="flight-card__name">Kochi Flights</span>
+              <span class="flight-card__via">Via - <u>Chennai, Mumbai, Delhi, Bangalore</u></span>
+            </span>
+          </a>
+        </div>
+        <button type="button" class="icon-btn home-arrow home-arrow--light carousel-shell__nav carousel-shell__nav--prev js-prev" aria-label="Previous flight routes">
+          <img class="home-arrow__ring" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36">
+          <img class="home-arrow__icon home-arrow__icon--flip" src="assets/icons/icon-arrow-right-dark.svg" alt="" width="9" height="15">
+        </button>
+        <button type="button" class="icon-btn home-arrow home-arrow--light carousel-shell__nav carousel-shell__nav--next js-next" aria-label="Next flight routes">
+          <img class="home-arrow__ring" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36">
+          <img class="home-arrow__icon" src="assets/icons/icon-arrow-right-dark.svg" alt="" width="9" height="15">
+        </button>
+      </div>
+    </section>
+
+    <!-- Why book hotels with SOTC (Figma 3:267 / mobile 25:828) -->
+    <section class="home-band home-why" aria-labelledby="whyTitle">
+      <div class="l-container">
+        <div class="home-why__head" data-reveal>
+          <h2 class="home-band__title home-why__title" id="whyTitle">Why Book Hotels with SOTC?</h2>
+          <p class="home-why__sub">We’re not just a flight aggregator — we’re travel experts with 140+ years of experience in helping people explore the world.<span class="home-why__more" id="whyMore" hidden> From curated stays to round-the-clock support, every booking is backed by our travel specialists.</span>
+            <button type="button" class="home-readmore js-readmore" aria-expanded="false" aria-controls="whyMore">Read More...</button></p>
+        </div>
+        <ul class="home-why__grid">
+          <li class="why-card" data-reveal>
+            <img class="why-card__icon" src="assets/icons/icon-why-curated-hotel.svg" alt="" width="60" height="60">
+            <div>
+              <h3 class="why-card__title">Curated Hotel Selection</h3>
+              <p class="why-card__text">We partner with reliable hotels that meet quality and comfort standards across destinations.</p>
+            </div>
+          </li>
+          <li class="why-card" data-reveal>
+            <img class="why-card__icon" src="assets/icons/icon-why-destinations.svg" alt="" width="60" height="60">
+            <div>
+              <h3 class="why-card__title">Hotels Across India &amp; International Destinations</h3>
+              <p class="why-card__text">Choose from hotels in metro cities, tourist hotspots, beach destinations, hill stations, and global travel hubs.</p>
+            </div>
+          </li>
+          <li class="why-card" data-reveal>
+            <img class="why-card__icon" src="assets/icons/icon-why-deals.svg" alt="" width="60" height="60">
+            <div>
+              <h3 class="why-card__title">Great Deals &amp; Value Offers</h3>
+              <p class="why-card__text">Access exclusive hotel deals, seasonal discounts, and value-for-money prices.</p>
+            </div>
+          </li>
+          <li class="why-card" data-reveal>
+            <img class="why-card__icon" src="assets/icons/icon-why-easy-booking.svg" alt="" width="60" height="60">
+            <div>
+              <h3 class="why-card__title">Easy Booking Experience</h3>
+              <p class="why-card__text">Simple booking process with clear policies and responsive support.</p>
+            </div>
+          </li>
+          <li class="why-card" data-reveal>
+            <img class="why-card__icon" src="assets/icons/icon-why-trusted.svg" alt="" width="60" height="60">
+            <div>
+              <h3 class="why-card__title">Trusted Travel Expertise</h3>
+              <p class="why-card__text">Backed by decades of travel experience and customer trust.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="l-container home-info">
+      <!-- FAQ (Figma 496:3922) -->
+      <section class="home-faq" aria-labelledby="faqTitle" data-reveal>
+        <h2 class="home-faq__title" id="faqTitle"><img src="assets/icons/icon-faq-question.svg" alt="" width="28" height="28">Frequently Asked Questions</h2>
+        <div class="home-faq__list">
+          <div class="home-faq__item is-open">
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ0" aria-expanded="true" aria-controls="faqA0">
+                <span>Can I book hotels online with SOTC?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA0" role="region" aria-labelledby="faqQ0">
+              <p>Yes, SOTC allows you to book hotels online easily across India and international destinations.</p>
+            </div>
+          </div>
+          <div class="home-faq__item">
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ1" aria-expanded="false" aria-controls="faqA1">
+                <span>Does SOTC offer hotels outside India?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA1" role="region" aria-labelledby="faqQ1" hidden>
+              <p>Yes. You can book hotels across popular international destinations such as Dubai, Bali, Bangkok, Singapore, Paris and London.</p>
+            </div>
+          </div>
+          <div class="home-faq__item">
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ2" aria-expanded="false" aria-controls="faqA2">
+                <span>Are hotel prices on SOTC competitive?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA2" role="region" aria-labelledby="faqQ2" hidden>
+              <p>SOTC works directly with partner hotels to offer competitive rates, seasonal deals and exclusive member discounts.</p>
+            </div>
+          </div>
+          <div class="home-faq__item">
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ3" aria-expanded="false" aria-controls="faqA3">
+                <span>Can I book hotels as part of a holiday package?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA3" role="region" aria-labelledby="faqQ3" hidden>
+              <p>Yes. Hotels can be booked on their own or combined with flights and sightseeing as part of an SOTC holiday package.</p>
+            </div>
+          </div>
+          <div class="home-faq__item">
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ4" aria-expanded="false" aria-controls="faqA4">
+                <span>What types of hotels are available on SOTC?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA4" role="region" aria-labelledby="faqQ4" hidden>
+              <p>Choose from budget hotels, business hotels, boutique stays, homestays, 5 star hotels and luxury resorts.</p>
+            </div>
+          </div>
+          <div class="home-faq__item" data-faq-extra hidden>
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ5" aria-expanded="false" aria-controls="faqA5">
+                <span>Can I cancel or modify my hotel booking?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA5" role="region" aria-labelledby="faqQ5" hidden>
+              <p>Most bookings can be modified or cancelled from My Bookings, subject to the hotel's cancellation policy shown before you pay.</p>
+            </div>
+          </div>
+          <div class="home-faq__item" data-faq-extra hidden>
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ6" aria-expanded="false" aria-controls="faqA6">
+                <span>Do I need to pay the full amount while booking?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA6" role="region" aria-labelledby="faqQ6" hidden>
+              <p>Selected hotels offer Zero Payment Booking or Pay at Hotel, so you can reserve now and pay closer to your stay.</p>
+            </div>
+          </div>
+          <div class="home-faq__item" data-faq-extra hidden>
+            <h3 class="home-faq__q-wrap">
+              <button type="button" class="home-faq__q js-faq-toggle" id="faqQ7" aria-expanded="false" aria-controls="faqA7">
+                <span>How do I get my booking confirmation?</span>
+                <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+              </button>
+            </h3>
+            <div class="home-faq__a" id="faqA7" role="region" aria-labelledby="faqQ7" hidden>
+              <p>Your confirmation voucher is sent instantly to your registered email address and mobile number after the booking is complete.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="home-faq__more js-faq-more" aria-expanded="false">View More</button>
+      </section>
+
+      <!-- SEO text (Figma 496:4007) -->
+      <section class="home-seo" aria-labelledby="seoTitle" data-reveal>
+        <h2 class="home-seo__title" id="seoTitle">Book Trusted Hotels in India &amp; Abroad</h2>
+        <h3 class="home-seo__sub">Comfortable Stays. Great Locations. Trusted by SOTC.</h3>
+        <p class="home-seo__text" id="seoText">
+          Planning your next holiday or business trip? With SOTC, find the perfect stay—whether you’re travelling within India or internationally. From budget-friendly hotels to pr Planning your next holiday or business trip? With SOTC, find the perfect stay—whether you’re travelling within India or internationally. From budget-friendly hotels to premium resorts, compare properties by location, amenities and guest ratings, and book with zero payment options on selected stays. Our travel experts help you choose the right stay for every journey.
+          <button type="button" class="home-readmore js-seo-more" aria-expanded="false" aria-controls="seoText">Read More...</button>
+        </p>
+      </section>
+
+      <!-- Trending hotel destination link clouds (Figma 877:31019) -->
+      <section class="home-clouds" aria-label="Trending hotel destinations" data-reveal>
+        <div class="home-clouds__group is-open">
+          <h3 class="home-clouds__head-wrap">
+            <button type="button" class="home-clouds__head js-cloud-toggle" aria-expanded="true" aria-controls="cloud0">
+              <span>Trending Domestic Hotel Destinations</span>
+              <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+            </button>
+          </h3>
+          <ul class="home-clouds__list" id="cloud0">
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Kashmir">Hotels in Kashmir</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Leh-Ladakh">Hotels in Leh-Ladakh</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Rajasthan">Hotels in Rajasthan</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Goa">Hotels in Goa</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Kerala">Hotels in Kerala</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Punjab">Hotels in Punjab</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Himachal Pradesh">Hotels in Himachal Pradesh</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Uttarakhand">Hotels in Uttarakhand</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Gujarat">Hotels in Gujarat</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Andaman">Hotels in Andaman</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Odisha">Hotels in Odisha</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Jharkhand">Hotels in Jharkhand</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Tamil Nadu">Hotels in Tamil Nadu</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Maharashtra">Hotels in Maharashtra</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Karnataka">Hotels in Karnataka</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Kashmir">Hotels in Kashmir</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Leh-Ladakh">Hotels in Leh-Ladakh</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Rajasthan">Hotels in Rajasthan</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Goa">Hotels in Goa</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Kerala">Hotels in Kerala</a></li>
+          </ul>
+        </div>
+        <div class="home-clouds__group is-open">
+          <h3 class="home-clouds__head-wrap">
+            <button type="button" class="home-clouds__head js-cloud-toggle" aria-expanded="true" aria-controls="cloud1">
+              <span>Trending International Hotel Destinations</span>
+              <img class="home-chevron" src="assets/icons/icon-expand-more-dark.svg" alt="" width="24" height="24">
+            </button>
+          </h3>
+          <ul class="home-clouds__list" id="cloud1">
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Thailand">Hotels in Thailand</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Japan">Hotels in Japan</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Vietnam">Hotels in Vietnam</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Switzerland">Hotels in Switzerland</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Malaysia">Hotels in Malaysia</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Paris">Hotels in Paris</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Dubai">Hotels in Dubai</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="New York">Hotels in New York</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="London">Hotels in London</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Singapore">Hotels in Singapore</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Italy">Hotels in Italy</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Bali">Hotels in Bali</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Kenya">Hotels in Kenya</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Tokyo">Hotels in Tokyo</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Bangkok">Hotels in Bangkok</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Amsterdam">Hotels in Amsterdam</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Sydney">Hotels in Sydney</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Maldives">Hotels in Maldives</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Istanbul">Hotels in Istanbul</a></li>
+            <li><a class="home-clouds__link js-dest-link" href="hotel-search-loading.html" data-city="Rome">Hotels in Rome</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- App promotion (Figma 838:4134, states 838:3996 / mobile 898:15600) -->
+    <section class="l-container home-app-wrap" aria-labelledby="appTitle" data-reveal>
+      <div class="home-app">
+        <div class="home-app__media" aria-hidden="true">
+          <img class="home-app__phones" src="assets/images/home/app/app-phones.jpg" alt="" width="1600" height="1067" loading="lazy">
+          <img class="home-app__arc home-app__arc--subtract" src="assets/images/home/app/app-arc-subtract.svg" alt="" width="579" height="658">
+          <span class="home-app__arc-box"><img class="home-app__arc home-app__arc--group" src="assets/images/home/app/app-arc-group.svg" alt="" width="631" height="268"></span>
+          <img class="home-app__arc home-app__arc--subtract-sm" src="assets/images/home/app/app-arc-subtract-sm.svg" alt="" width="285" height="309">
+          <span class="home-app__arc-box home-app__arc-box--sm"><img class="home-app__arc home-app__arc--group-sm" src="assets/images/home/app/app-arc-group-sm.svg" alt="" width="300" height="123"></span>
+          <img class="home-app__logo" src="assets/images/home/app/app-sotc-logo.svg" alt="" width="149" height="68">
+          <img class="home-app__logo home-app__logo--sm" src="assets/images/home/app/app-sotc-logo-sm.svg" alt="" width="70" height="32">
+        </div>
+
+        <div class="home-app__panel">
+          <div class="home-app__form-wrap js-app-form-state">
+            <div class="home-app__intro">
+              <h2 class="home-app__title" id="appTitle">Booking Hotels via the SOTC Mobile App</h2>
+              <ul class="home-app__points">
+                <li>On-the-go hotel bookings</li>
+                <li>Mobile-exclusive discounts</li>
+                <li>Zero payment booking</li>
+              </ul>
+              <div class="home-app__badges">
+                <a class="js-demo-link" href="#" aria-label="Get it on Google Play">
+                  <img class="home-app__badge" src="assets/images/home/app/badge-google-play.svg" alt="" width="162" height="48">
+                  <img class="home-app__badge home-app__badge--sm" src="assets/images/home/app/badge-google-play-sm.svg" alt="" width="135" height="40">
+                </a>
+                <a class="js-demo-link" href="#" aria-label="Download on the App Store">
+                  <img class="home-app__badge" src="assets/images/home/app/badge-app-store.svg" alt="" width="162" height="48">
+                  <img class="home-app__badge home-app__badge--sm" src="assets/images/home/app/badge-app-store-sm.svg" alt="" width="135" height="40">
+                </a>
+              </div>
+            </div>
+
+            <form class="home-app__form js-app-form" novalidate>
+              <label class="home-app__label" for="appMobile">Receive the Download Link on Your Mobile</label>
+              <div class="home-app__row">
+                <div class="home-app__field">
+                  <div class="home-app__input-wrap js-app-input-wrap">
+                    <img class="home-app__flag" src="assets/images/home/app/flag-india-square.jpg" alt="India" width="20" height="20">
+                    <span class="home-app__prefix js-app-prefix" hidden>+91</span>
+                    <input id="appMobile" class="home-app__input js-app-input" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter Mobile Number" aria-describedby="appMobileError">
+                  </div>
+                  <p class="field__error home-app__error js-app-error" id="appMobileError" role="alert" hidden></p>
+                </div>
+                <button type="submit" class="btn-sotc home-app__btn">Get App Link</button>
+              </div>
+            </form>
+          </div>
+          <div class="home-app__success js-app-success" role="status" aria-live="polite" hidden>
+            <img class="home-app__success-icon" src="assets/images/home/app/tick-success.gif" alt="" width="48" height="48">
+            <h2 class="home-app__success-title" id="appSuccessTitle" tabindex="-1">Link Sent Successfully</h2>
+            <p class="home-app__success-desc">The app download link has been sent to your mobile number.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- @partial:footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a href="index.html" aria-label="SOTC For Holidays - Home"><img class="site-footer__logo" src="assets/images/sotc-logo-footer.jpg" alt="SOTC For Holidays" width="178" height="67" loading="lazy"></a>
+          <div class="site-footer__contact">
+            <p class="site-footer__contact-label">Contact Centralized Call Center</p>
+            <a class="site-footer__phone" href="tel:18002093344"><img src="assets/icons/icon-call.svg" alt="" width="21" height="21"><span class="site-footer__phone-number">1800 209 3344</span><span class="site-footer__phone-note">(Toll free)</span></a>
+          </div>
+        </div>
+        <form class="subscribe-form js-subscribe-form" novalidate>
+          <div class="outlined-field">
+            <label class="outlined-field__label" for="footerEmail">Enter Email</label>
+            <input class="outlined-field__input" id="footerEmail" type="email" name="email" placeholder="Subscribe for our offers &amp; updates" autocomplete="email" maxlength="120" required>
+          </div>
+          <button type="submit" class="subscribe-form__btn">Subscribe</button>
+        </form>
+      </div>
+      <ul class="site-footer__links">
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-0">About SOTC<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-0" hidden>
+            <li><a class="js-demo-link" href="#">About Us</a></li>
+            <li><a class="js-demo-link" href="#">Careers</a></li>
+            <li><a class="js-demo-link" href="#">Investor Relations</a></li>
+            <li><a class="js-demo-link" href="#">Contact Us</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-1">International Holidays<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-1" hidden>
+            <li><a class="js-demo-link" href="#">Europe</a></li>
+            <li><a class="js-demo-link" href="#">Dubai</a></li>
+            <li><a class="js-demo-link" href="#">Singapore</a></li>
+            <li><a class="js-demo-link" href="#">Thailand</a></li>
+            <li><a class="js-demo-link" href="#">Bali</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-2">Domestic Holidays<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-2" hidden>
+            <li><a class="js-demo-link" href="#">Kerala</a></li>
+            <li><a class="js-demo-link" href="#">Goa</a></li>
+            <li><a class="js-demo-link" href="#">Kashmir</a></li>
+            <li><a class="js-demo-link" href="#">Rajasthan</a></li>
+            <li><a class="js-demo-link" href="#">Andaman</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-3">Recommended Packages<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-3" hidden>
+            <li><a class="js-demo-link" href="#">Honeymoon</a></li>
+            <li><a class="js-demo-link" href="#">Family</a></li>
+            <li><a class="js-demo-link" href="#">Adventure</a></li>
+            <li><a class="js-demo-link" href="#">Pilgrimage</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="d-footer-panel-4">Customized Packages<img src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="d-footer-panel-4" hidden>
+            <li><a class="js-demo-link" href="#">Plan My Trip</a></li>
+            <li><a class="js-demo-link" href="#">Group Tours</a></li>
+            <li><a class="js-demo-link" href="#">Corporate Travel</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="site-footer__mobile-links">
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-0">About SOTC<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-0" hidden>
+            <li><a class="js-demo-link" href="#">About Us</a></li>
+            <li><a class="js-demo-link" href="#">Careers</a></li>
+            <li><a class="js-demo-link" href="#">Investor Relations</a></li>
+            <li><a class="js-demo-link" href="#">Contact Us</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-1">India Holidays<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-1" hidden>
+            <li><a class="js-demo-link" href="#">Kerala</a></li>
+            <li><a class="js-demo-link" href="#">Goa</a></li>
+            <li><a class="js-demo-link" href="#">Kashmir</a></li>
+            <li><a class="js-demo-link" href="#">Rajasthan</a></li>
+            <li><a class="js-demo-link" href="#">Andaman</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-2">International Holidays<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-2" hidden>
+            <li><a class="js-demo-link" href="#">Europe</a></li>
+            <li><a class="js-demo-link" href="#">Dubai</a></li>
+            <li><a class="js-demo-link" href="#">Singapore</a></li>
+            <li><a class="js-demo-link" href="#">Thailand</a></li>
+            <li><a class="js-demo-link" href="#">Bali</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-3">Top Attractions<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-3" hidden>
+            <li><a class="js-demo-link" href="#">Eiffel Tower</a></li>
+            <li><a class="js-demo-link" href="#">Burj Khalifa</a></li>
+            <li><a class="js-demo-link" href="#">Taj Mahal</a></li>
+            <li><a class="js-demo-link" href="#">Marina Bay Sands</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="footer-link js-footer-toggle" aria-expanded="false" aria-controls="m-footer-panel-4">Top Trending Featured Blogs<img src="assets/icons/icon-arrow-drop-down.svg" alt="" width="20" height="20"></button>
+          <ul class="footer-link__menu" id="m-footer-panel-4" hidden>
+            <li><a class="js-demo-link" href="#">Best time to visit Bali</a></li>
+            <li><a class="js-demo-link" href="#">Kerala on a budget</a></li>
+            <li><a class="js-demo-link" href="#">Europe in 10 days</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="site-footer__social">
+        <p class="site-footer__social-label">Follow us</p>
+        <div class="social-icons">
+          <img class="social-icons__img" src="assets/images/footer-social-icons.png" alt="" width="408" height="60" loading="lazy">
+          <ul class="social-icons__links">
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Pinterest"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on LinkedIn"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Instagram"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Facebook"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on YouTube"></a></li>
+            <li><a class="social-icons__link js-demo-link" href="#" aria-label="SOTC on Twitter"></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="site-footer__copyright">Copyright © 2023 SOTC Travel Limited (Formerly known as SOTC Travel Private Ltd) Corporate Identification no: U63040MH2001PLC131691</p>
+  </footer>
+  <!-- @/partial:footer -->
+  <!-- @partial:login -->
+  <!-- Login / OTP modal (Figma 276:3591) -->
+  <div class="modal fade modal-sotc login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <button type="button" class="login-modal__close" data-bs-dismiss="modal" aria-label="Close"><img src="assets/icons/icon-cross-white.svg" alt="" width="16" height="16"></button>
+        <div class="login-modal__media">
+          <div class="owl-carousel js-login-carousel">
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-staycation.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Enjoy a Warm Staycation with Flat 25% OFF!</p><p class="login-slide__desc">Book your first hotel with us and get a flat 25% off. Use Code: TCSPECIAL25</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-honeymoon.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Special Honeymoon Trips - Save Up to 40%!</p><p class="login-slide__desc">Exclusive offers on honeymoon packages. Book now and enjoy up to 40% off on top destinations.</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-winter.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Embrace the Winter Magic - Up to 35% OFF!</p><p class="login-slide__desc">Explore Norway’s stunning winter landscapes with up to 35% off on stays and experiences</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-flight.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Take Off with Flat 12% OFF on Your First Flight!</p><p class="login-slide__desc">Book your first flight and enjoy a flat 12% off. Use Code: TCFLIGHT12</p></div>
+            </div>
+            <div class="login-slide">
+              <img class="login-slide__img" src="assets/images/login/login-offer-cruise.jpg" alt="" loading="lazy">
+              <div class="login-slide__text"><p class="login-slide__title">Cruise Away with Savings - Flat 15% OFF!</p><p class="login-slide__desc">Book your first cruise and enjoy a flat 15% off on all bookings.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="login-modal__body">
+          <img class="login-modal__logo" src="assets/images/sotc-logo-footer.jpg" alt="SOTC For Holidays" width="136" height="51">
+          <!-- Step 1: mobile number or email -->
+          <form class="login-modal__step js-login-step-1" novalidate>
+            <h2 class="login-modal__title" id="loginModalTitle">Login to your Account</h2>
+            <p class="login-modal__text">Login or signup to enjoy exclusive discounts and offers on our top trending holiday packages</p>
+            <div class="login-modal__input-wrap">
+              <label class="visually-hidden" for="loginId">Mobile Number or Email ID</label>
+              <img class="login-modal__input-icon" src="assets/icons/icon-user-circle.svg" alt="" width="14" height="14">
+              <input class="input-sotc login-modal__input" id="loginId" name="loginId" type="text" inputmode="email" autocomplete="username" placeholder="Mobile Number or Email ID" maxlength="80" required aria-describedby="loginIdError">
+            </div>
+            <p class="field__error" id="loginIdError" hidden></p>
+            <img class="login-modal__divider" src="assets/icons/divider-dashed.svg" alt="" width="329" height="1">
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Send OTP</button>
+            <p class="login-modal__signup">Don’t have an account? <a class="js-demo-link" href="#">SignUp</a></p>
+          </form>
+          <!-- Step 2: OTP -->
+          <form class="login-modal__step js-login-step-2" novalidate hidden>
+            <h2 class="login-modal__title">Verify OTP</h2>
+            <p class="login-modal__text">Enter the 6 digit code sent to <strong class="js-login-target"></strong> <button type="button" class="btn-sotc--link login-modal__edit js-login-edit">Edit</button></p>
+            <div class="otp-inputs" role="group" aria-label="One time password">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 2">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 3">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 4">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 5">
+              <input class="input-sotc otp-inputs__box js-otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 6">
+            </div>
+            <p class="field__error js-otp-error" hidden>Please enter the complete 6 digit OTP.</p>
+            <p class="login-modal__resend">Didn’t receive the code? <button type="button" class="btn-sotc--link js-otp-resend">Resend OTP</button> <span class="js-otp-timer"></span></p>
+            <button type="submit" class="btn-sotc btn-sotc--block login-modal__btn">Verify &amp; Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <!-- @/partial:login -->
+
+  <script src="assets/vendor/jquery/jquery.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.js"></script>
+  <script src="assets/vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/search-widget.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>
