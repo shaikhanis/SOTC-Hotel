@@ -2426,6 +2426,21 @@ select.input-sotc {
   border-color: var(--color-primary-500);
 }
 
+/* Tentative check-out range: this is visual feedback only, before the second
+   date is clicked. Confirmed dates retain the solid red start/end treatment. */
+.calendar__day.is-preview-range {
+  color: var(--color-body);
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-500);
+}
+
+.calendar__day.is-preview-end {
+  color: var(--color-primary-500);
+  background-color: var(--color-white);
+  border-color: var(--color-primary-500);
+  box-shadow: inset 0 0 0 1px var(--color-primary-500);
+}
+
 .calendar__day.is-start,
 .calendar__day.is-end {
   color: var(--color-white);

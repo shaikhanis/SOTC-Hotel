@@ -200,6 +200,28 @@
         .prop("tabIndex", d === a ? 0 : -1);
       if (d === max) $(this).prop("disabled", Boolean(b) && d !== b);
     });
+    this.clearDatePreview();
+  };
+
+  /* Before checkout is confirmed, show the complete tentative stay on hover.
+     This makes the second date choice understandable on both mouse and
+     keyboard without persisting anything until the visitor clicks. */
+  Widget.prototype.previewDateRange = function (hoverISO) {
+    var checkIn = this.$f.find("[name=checkIn]").val();
+    var checkOut = this.$f.find("[name=checkOut]").val();
+    var $days = this.$f.find(".calendar__day[data-date]");
+    $days.removeClass("is-preview-range is-preview-end");
+    if (!checkIn || checkOut || !hoverISO || hoverISO <= checkIn) return;
+    $days.each(function () {
+      var value = this.getAttribute("data-date");
+      $(this)
+        .toggleClass("is-preview-range", value > checkIn && value < hoverISO)
+        .toggleClass("is-preview-end", value === hoverISO);
+    });
+  };
+
+  Widget.prototype.clearDatePreview = function () {
+    this.$f.find(".calendar__day").removeClass("is-preview-range is-preview-end");
   };
 
   Widget.prototype.pickDay = function (iso) {
@@ -280,6 +302,7 @@
       children += c;
       $r.find("[data-room-no]").text(i + 1);
       $r.find("[data-room-total]").text(a + c);
+      $r.find("[data-room-guest-label]").text(a + c === 1 ? "Guest" : "Guests");
       $r.find(".js-room-remove").prop("hidden", i === 0).attr("aria-label", "Remove room " + (i + 1));
       $r.find(".pax-row__title-note").prop("hidden", !many);
       $r.find(".stepper").each(function () {
@@ -292,7 +315,8 @@
         $s.find('[data-step="1"]').prop("disabled", full);
       });
     });
-    var text = adults + " Adult" + (children ? ", " + children + " Child" : "");
+    var text = adults + " " + (adults === 1 ? "Adult" : "Adults");
+    if (children) text += ", " + children + " " + (children === 1 ? "Child" : "Children");
     this.$f.find(".js-sw-guests").text(many ? $rooms.length + " Rooms, " + text : text);
     this.$f.find(".js-sw-rooms-m").text($rooms.length + " Room" + (many ? "s" : ""));
     var total = adults + children;
@@ -381,6 +405,10 @@
 
     /* Calendar */
     $f.on("click", ".calendar__day[data-date]", function () { self.pickDay(this.getAttribute("data-date")); });
+    $f.on("mouseenter focusin", ".calendar__day[data-date]", function () {
+      self.previewDateRange(this.getAttribute("data-date"));
+    });
+    $f.on("mouseleave", ".calendar__months", function () { self.clearDatePreview(); });
     $f.on("keydown", ".calendar__day[data-date]", function (e) { self.moveCalendarFocus(e, this); });
     $f.on("click", ".js-cal-prev", function () { if (self.cursor > 0) { self.cursor--; self.showMonths(); } });
     $f.on("click", ".js-cal-next", function () { self.cursor++; self.showMonths(); });
