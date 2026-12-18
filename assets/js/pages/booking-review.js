@@ -126,27 +126,33 @@
         }
       }
 
-      $dobDays.empty().attr("aria-label", monthNames[month] + " " + year);
+      /* Static cells: show the leading blanks and the days this month has */
+      $dobDays.attr("aria-label", monthNames[month] + " " + year);
       var leadingDays = (new Date(year, month, 1).getDay() + 6) % 7;
-      for (var empty = 0; empty < leadingDays; empty++) {
-        $dobDays.append($("<span>", { "class": "co-dob-calendar__day--empty", "aria-hidden": "true" }));
-      }
-      for (var day = 1; day <= daysInMonth; day++) {
+      $dobDays.find(".co-dob-calendar__day--empty").each(function (i) {
+        this.hidden = i >= leadingDays;
+      });
+      $dobDays.find(".co-dob-calendar__day").each(function (i) {
+        var day = i + 1;
+        if (day > daysInMonth) {
+          this.hidden = true;
+          return;
+        }
         var date = new Date(year, month, day);
         var iso = dobISO(date);
-        var isSelected = selected && dobISO(selected) === iso;
+        var isSelected = Boolean(selected && dobISO(selected) === iso);
         var enabled = isSelectableDOB(date);
-        var $day = $("<button>", {
-          type: "button",
-          "class": "co-dob-calendar__day" + (isSelected ? " is-selected" : ""),
-          "data-date": iso,
-          "aria-label": weekdays[date.getDay()] + ", " + day + " " + monthNames[month] + " " + year,
-          "aria-pressed": String(Boolean(isSelected)),
-          tabindex: targetFocus && dobISO(targetFocus) === iso && enabled ? 0 : -1
-        }).text(day);
-        if (!enabled) $day.prop("disabled", true);
-        $dobDays.append($day);
-      }
+        this.hidden = false;
+        $(this)
+          .toggleClass("is-selected", isSelected)
+          .attr({
+            "data-date": iso,
+            "aria-label": weekdays[date.getDay()] + ", " + day + " " + monthNames[month] + " " + year,
+            "aria-pressed": String(isSelected),
+            tabindex: targetFocus && dobISO(targetFocus) === iso && enabled ? 0 : -1
+          })
+          .prop("disabled", !enabled);
+      });
 
       var earliestMonth = minimumDOB.getFullYear() * 12 + minimumDOB.getMonth();
       var currentMonth = today.getFullYear() * 12 + today.getMonth();
@@ -154,13 +160,6 @@
       var latestMonth = currentMonth - (today.getDate() === 1 ? 1 : 0);
       $dobModal.find(".js-dob-prev").prop("disabled", shownMonth <= earliestMonth);
       $dobModal.find(".js-dob-next").prop("disabled", shownMonth >= latestMonth);
-    }
-
-    monthNames.forEach(function (name, index) {
-      $dobMonth.append($("<option>", { value: index }).text(name));
-    });
-    for (var year = today.getFullYear(); year >= minimumDOB.getFullYear(); year--) {
-      $dobYear.append($("<option>", { value: year }).text(year));
     }
 
     function openDOB(input) {

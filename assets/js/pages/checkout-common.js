@@ -238,7 +238,9 @@
   });
 
   /* Generic blur / input validation for [data-validate] fields */
-  $(document).on("blur change", "[data-validate], .js-date", function () {
+  $(document).on("blur change", "[data-validate], .js-date", function (e) {
+    /* A date field loses focus to its own picker: validate after a choice instead */
+    if (e.type !== "change" && $(this).is(".js-date") && $(this).attr("aria-expanded") === "true") return;
     $(this).data("touched", true);
     checkField($(this), true);
   });

@@ -29,13 +29,13 @@
   --pdp-dot-border: #6C6C6C;
   --pdp-tab-shadow: 0 4px 4px 0 rgba(197, 197, 197, 0.12), 0 4px 4px 0 rgba(197, 197, 197, 0.12);
   --pdp-pop-shadow: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1)) drop-shadow(0 7px 3.5px rgba(0, 0, 0, 0.09)) drop-shadow(0 16px 5px rgba(0, 0, 0, 0.05));
-  --pdp-sticky-top: 0px;
+  --pdp-sticky-top: var(--header-sticky-h); /* below the sticky site header */
   --pdp-bar-h: 70px;
 }
 
-@media (max-width: 1199.98px) {
+@media (max-width: 991.98px) {
   .page-detail {
-    --pdp-sticky-top: 60px; /* mobile/tablet header is sticky (components.css) */
+    --pdp-sticky-top: 68px; /* sticky mobile summary bar */
   }
 }
 
@@ -101,7 +101,8 @@
 
 .page-detail .pdp-summary__meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
   align-items: center;
   column-gap: var(--space-3);
   font-size: var(--fs-sm);
@@ -140,7 +141,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: 68px;
+    height: 68px;
     padding: var(--space-3) var(--container-gutter) 15px;
     background-color: var(--color-white);
     border-bottom: 1px solid var(--color-neutral-50);
@@ -283,11 +284,6 @@
 
 .page-detail .pdp-gallery__tile--main {
   grid-row: 1 / span 2;
-}
-
-.page-detail .pdp-gallery--skeleton .skeleton {
-  display: block;
-  height: 100%;
 }
 
 .page-detail .pdp-gallery__media {
@@ -890,6 +886,7 @@
   display: flex;
   flex-direction: column;
   margin-top: var(--space-6);
+  gap: var(--space-8);
 }
 
 /* ---------- Room accordion (219:10161) ---------- */
@@ -1793,14 +1790,6 @@
 
 .page-detail .pdp-coupon .field__error {
   margin-top: var(--space-1);
-}
-
-.page-detail .pdp-coupon__success {
-  margin-top: var(--space-1);
-  font-size: var(--fs-xs);
-  line-height: var(--lh-base);
-  color: var(--color-success-500);
-  animation: slide-down var(--duration-fast) var(--ease-out);
 }
 
 .page-detail .pdp-offers__list {
@@ -2977,5 +2966,75 @@
 
   .page-detail .pdp-mactions {
     gap: var(--space-5);
+  }
+}
+
+/* Summary meta: only the dates shrink (ellipsis), so the bar stays one line */
+.page-detail .pdp-summary__meta > * {
+  flex-shrink: 0;
+}
+
+.page-detail .pdp-summary__meta > .js-sum-dates {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Below 992 the map tip spans the address block instead of the pin */
+@media (max-width: 991.98px) {
+  .page-detail .pdp-about__address {
+    position: relative;
+  }
+
+  .page-detail .pdp-about__address .pdp-about__map {
+    position: static;
+  }
+
+  .page-detail .pdp-about__address .pdp-popover--map {
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .page-detail .pdp-about__address .pdp-popover--map::after {
+    display: none;
+  }
+}
+
+/* Tablet rooms: subtitle + inclusions sit beside the photo, no dead gap */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .page-detail .pdp-room__aside {
+    display: grid;
+    grid-template-columns: 269px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .page-detail .pdp-room__aside > .pdp-room__carousel {
+    grid-row: 1 / span 2;
+  }
+
+  .page-detail .pdp-room__aside > :not(.pdp-room__carousel) {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+/* Touch: small controls keep their look but get a ~40px hit area */
+@media (pointer: coarse) {
+  .page-detail .pdp-round-btn,
+  .page-detail .pdp-filter,
+  .page-detail .pdp-badge--button {
+    position: relative;
+  }
+
+  .page-detail .pdp-round-btn::after,
+  .page-detail .pdp-filter::after,
+  .page-detail .pdp-badge--button::after {
+    position: absolute;
+    inset: -7px -4px;
+    content: "";
   }
 }

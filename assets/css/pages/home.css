@@ -135,19 +135,24 @@
 @media (max-width: 767.98px) {
   .page-home .home-cats {
     display: block;
-    height: 91px;
+    height: 94px;
     background-color: var(--color-white);
-    border-bottom: 0.5px solid var(--color-neutral-100);
   }
 
+  /* sotc.in .mobile_menu_widget: 16px start, items 0 4px, spread evenly */
   .page-home .home-cats__list {
     display: flex;
-    gap: var(--space-3);
-    padding: 0 var(--container-gutter);
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 8px 0 0 16px;
     overflow-x: auto;
     list-style: none;
     scrollbar-width: none;
-    padding-top: 7px;
+  }
+
+  .page-home .home-cats__list > li {
+    flex-shrink: 0;
+    padding: 0 4px;
   }
 
   .page-home .home-cats__list::-webkit-scrollbar {
@@ -158,13 +163,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-3);
-    width: 56px;
+    gap: 8px;
+    min-width: 56px;
     padding: 0;
-    font-size: var(--fs-xs);
+    font-size: 11px;
     font-family: inherit;
-    line-height: var(--lh-base);
-    color: var(--color-body);
+    font-weight: 500;
+    line-height: 12px;
+    color: #444;
     white-space: nowrap;
     cursor: pointer;
     background: transparent;
@@ -183,14 +189,65 @@
     transition: transform var(--duration-fast) ease;
   }
 
+  /* Icons: SOTC header sprite, positioned inside the 56px circle exactly as
+     the live sotc.in mobile icon rail */
   .page-home .home-cats__btn {
-    background-color: var(--color-white);
+    position: relative;
+    background: #fff url("../../images/header/icon-sprite.png") no-repeat;
     border: 1.4px solid var(--home-cat-border);
   }
 
-  .page-home .home-cats__btn img {
-    width: 20px;
+  .page-home .home-cats__btn--holidays { background-position: -635px -256px; }
+  .page-home .home-cats__btn--flights { background-position: -674px -189px; }
+  .page-home .home-cats__btn--hotels { background-position: 17px -256px; }
+  .page-home .home-cats__btn--more { background-position: -515px -254px; }
+
+  .page-home .home-cats__btn--cruise {
+    background-image: url("../../images/header/icon-cruise.png");
+    background-position: 6px 6px;
+  }
+
+  .page-home .home-cats__btn--customize {
+    background-image: url("../../images/header/icon-bag.svg");
+    background-position: center;
+    background-size: 22px auto;
+  }
+
+  .page-home .home-cats__btn--darshans {
+    background-image: url("../../images/header/icon-darshan.svg");
+    background-position: center;
+    background-size: 18px auto;
+  }
+
+  .page-home :is(.home-cats__item.is-active, .home-cats__item[aria-expanded="true"]) .home-cats__btn--holidays { background-position: -167px -485px; }
+  .page-home :is(.home-cats__item.is-active, .home-cats__item[aria-expanded="true"]) .home-cats__btn--flights { background-position: -424px -484px; }
+  .page-home :is(.home-cats__item.is-active, .home-cats__item[aria-expanded="true"]) .home-cats__btn--hotels { background-position: -247px -571px; }
+  .page-home :is(.home-cats__item.is-active, .home-cats__item[aria-expanded="true"]) .home-cats__btn--more { background-position: -308px -571px; }
+
+  /* "DIY" badge on Customize */
+  .page-home .home-cats__badge {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
     height: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: .5px;
+    color: #fff;
+    background: var(--color-primary-500);
+    border-radius: 4px;
+    animation: sotc-blink 1s steps(1, end) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-home .home-cats__badge {
+      animation: none;
+    }
   }
 
   .page-home .home-cats__item:active .home-cats__btn,
@@ -216,108 +273,100 @@
     border-color: var(--color-primary-500);
   }
 
-  .page-home .home-cats__item[aria-expanded="true"] .home-cats__btn img {
-    filter: brightness(0) saturate(100%) invert(15%) sepia(94%) saturate(4217%) hue-rotate(348deg) brightness(99%) contrast(87%);
-  }
-
-  /* Source mobile Holidays panel: it opens below the horizontal icon rail,
-     while the rail remains visible and the selected umbrella is red. */
-  .page-home .mobile-header-mega {
+  /* Holidays panel under the icon row (sotc.in .menu_container.open):
+     overlays the page and scrolls on its own while the page is locked. */
+  .page-home .home-cats {
     position: relative;
-    z-index: 20;
-    padding: 10px 0 24px;
-    overflow: hidden;
-    background: var(--color-white);
-    border-bottom: 1px solid var(--color-secondary-50);
-    animation: mobile-holiday-open 280ms var(--ease-out);
+    z-index: 30;
   }
 
-  .page-home .mobile-header-mega__tabs {
-    display: flex;
-    gap: 8px;
-    padding: 0 4px 18px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .page-home .hpanel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: calc(100vh - 192px);
+    height: calc(100dvh - 192px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
   }
 
-  .page-home .mobile-header-mega__tabs::-webkit-scrollbar {
+  .page-home .hpanel[hidden] {
     display: none;
   }
 
-  .page-home .mobile-header-mega__tabs button {
+  .page-home .hpanel__tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+    padding: 8px 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid #dadada;
+    border-bottom: 1px solid #dadada;
+    scrollbar-width: none;
+  }
+
+  .page-home .hpanel__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-home .hpanel__tab {
     flex: 0 0 auto;
-    min-height: 42px;
-    padding: 0 10px;
-    font: inherit;
+    margin: 0 0 -1px;
+    padding: 7px 5px;
+    font-family: inherit;
     font-size: 16px;
-    font-weight: var(--fw-medium);
-    color: var(--color-body);
-    background: var(--color-white);
-    border: 1px solid var(--color-secondary-100);
+    font-weight: 500;
+    line-height: 22.8571px;
+    color: #000;
+    cursor: pointer;
+    background: none;
+    border: 1px solid #dadada;
     border-radius: 4px;
   }
 
-  .page-home .mobile-header-mega__tabs button.is-active {
-    color: var(--color-white);
-    background: var(--color-primary-500);
-    border-color: var(--color-primary-500);
+  .page-home .hpanel__tab[aria-selected="true"] {
+    color: #fff;
+    background-color: #eb1c23;
+    border-color: #eb1c23;
   }
 
-  .page-home .mobile-header-mega__content,
-  .page-home .mobile-header-mega__drill {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding: 0 20px;
+  .page-home .hpanel__pane {
+    padding: 0 15px;
   }
 
-  .page-home .mobile-header-mega__content button,
-  .page-home .mobile-header-mega__drill a {
-    min-height: 52px;
-    padding: 0;
-    font: inherit;
-    font-size: 17px;
-    font-weight: var(--fw-semibold);
-    color: var(--color-body);
-    text-align: left;
-    background: transparent;
-    border: 0;
+  .page-home .hpanel__pane[hidden] {
+    display: none;
   }
 
-  .page-home .mobile-header-mega__content button::after {
-    margin-left: 7px;
-    content: "\203A";
-    color: var(--color-neutral-300);
-  }
-
-  .page-home .mobile-header-mega__drill p {
+  /* More panel (sotc.in .menu_container .sub_menu: 15/10 padding, 36px rows) */
+  .page-home .hpanel__menu {
     margin: 0;
-    padding: 8px 0 10px;
-    font-size: 18px;
-    font-weight: var(--fw-semibold);
+    padding: 15px 10px;
+    list-style: none;
   }
 
-  .page-home .mobile-header-mega__back {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    font-size: 30px;
-    line-height: 1;
-    color: var(--color-primary-500);
-    background: transparent;
-    border: 0;
+  .page-home .hpanel__menu-link {
+    display: block;
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.3s, background-color 0.3s;
   }
 
-  @keyframes mobile-holiday-open {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
+  .page-home .hpanel__menu-link:hover,
+  .page-home .hpanel__menu-link:focus-visible {
+    color: #eb1c23;
+    background-color: #fde8e9;
+  }
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  html.has-hpanel-open,
+  html.has-hpanel-open body {
+    overflow: hidden;
   }
 }
 
@@ -348,23 +397,6 @@
   inset: 0;
   background-color: var(--home-hero-overlay);
   pointer-events: none;
-}
-
-/* Hero dots (added; Figma shows no dots) */
-.page-home .home-hero__carousel .owl-dots {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  margin: 0;
-  transform: translateX(-50%);
-}
-
-.page-home .home-hero__carousel button.owl-dot span {
-  background-color: rgba(255, 255, 255, 0.6);
-}
-
-.page-home .home-hero__carousel button.owl-dot.active span {
-  background-color: var(--color-white);
 }
 
 .page-home .home-hero__panel {
@@ -455,13 +487,6 @@
     background-color: var(--color-primary-50);
     border-color: var(--color-primary-500);
   }
-
-  .page-home .home-hero__carousel .owl-dots {
-    right: var(--container-gutter);
-    left: auto;
-    bottom: 28px;
-    transform: none;
-  }
 }
 
 /* Phones: no banner (Figma mobile 25:735), stars hidden */
@@ -550,6 +575,7 @@
 
 .page-home .recent-card {
   display: flex;
+  max-width: calc(100vw - 48px);
   height: 117px;
   align-items: flex-start;
   gap: var(--space-5);
@@ -586,7 +612,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
+  flex: 0 1 171px;
   width: 171px;
+  min-width: 0;
 }
 
 .page-home .recent-card__name {
@@ -808,7 +836,7 @@
 }
 
 .page-home .offer-card {
-  width: 327px;
+  width: min(327px, calc(100vw - 48px));
   aspect-ratio: var(--home-offer-ratio);
   overflow: hidden;
   border: 1px solid var(--home-offer-border);
@@ -1527,6 +1555,13 @@
 @media (min-width: 768px) {
   .page-home .home-why__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 5 cards: no orphan on the 2- and 3-column tablet grids */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .page-home .why-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2277,5 +2312,31 @@
     font-size: var(--fs-sm);
     line-height: var(--lh-base);
     opacity: 1;
+  }
+}
+
+/* Touch screens have no hover: keep the "Explore Packages" CTA visible */
+@media (hover: none) {
+  .page-home .dest-card__content {
+    transform: none;
+  }
+
+  .page-home .dest-card__cta {
+    opacity: 1;
+  }
+}
+
+/* Why Book, 992-1199: 3 + 2 cards, second row centred */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .page-home .home-why__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .page-home .why-card {
+    grid-column: span 2;
+  }
+
+  .page-home .why-card:nth-child(4):nth-last-child(2) {
+    grid-column: 2 / span 2;
   }
 }

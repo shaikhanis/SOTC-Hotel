@@ -6,8 +6,8 @@
   <meta name="description" content="Searching the best hotel deals for your stay with SOTC Hotels.">
   <title>Searching Hotels | SOTC Hotels</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.css">
-  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/owl-carousel/owl.carousel.min.css">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -17,51 +17,166 @@
   <!-- @partial:header -->
   <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
   <header class="site-header page_header header_revamp">
-    <!-- Desktop header (Figma 3:761) -->
+    <!-- Desktop header (matches www.sotc.in: 48px utility row + 74px navigation row) -->
     <div class="site-header__desktop">
       <div class="site-header__top">
         <div class="site-header__topbar">
           <div class="site-header__tollfree">
-            <span class="site-header__tollfree-label"><img src="assets/icons/icon-phone.svg" alt="" width="16" height="16">Toll Free:</span>
-            <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
-          <a class="phone-chip" href="tel:18442315928"><img class="phone-chip__flag" src="assets/images/flag-usa.png" alt="USA" width="21" height="16">1844 231 5928 | 1877 827 7682</a>
+            <span class="site-header__tollfree-label"><i class="sotc-sprite sotc-sprite--call" aria-hidden="true"></i>Toll Free:</span>
+            <ul class="site-header__numbers">
+              <li class="phone-chip"><i class="sotc-sprite sotc-sprite--flag-in" role="img" aria-label="India"></i><a href="tel:18002093344">1800 209 3344</a></li>
+              <li class="phone-chip"><i class="sotc-sprite sotc-sprite--flag-us" role="img" aria-label="USA"></i><a href="tel:18442315928">1844 231 5928</a><a href="tel:18778277682">1877 827 7682</a></li>
+            </ul>
           </div>
-          <nav class="site-header__links" aria-label="Utility">
-            <a class="site-header__link js-demo-link" href="#">About us</a>
-            <a class="site-header__link site-header__link--support js-demo-link" href="#">Customer Support</a>
-            <a class="site-header__link js-demo-link" href="#">Our Stores</a>
-            <a class="site-header__link site-header__link--wishlist js-wishlist" href="#">Wishlist</a>
+          <div class="site-header__cta">
+            <nav class="site-header__links" aria-label="Utility">
+              <a class="site-header__link js-demo-link" href="#">About us</a>
+              <a class="site-header__link js-demo-link" href="#">Customer Support</a>
+              <a class="site-header__link js-demo-link" href="#">Our Stores</a>
+            </nav>
+            <a class="site-header__link js-wishlist" href="#">Wishlist</a>
             <button type="button" class="btn-login js-open-login">Login</button>
-          </nav>
+          </div>
         </div>
-        <hr class="site-header__divider">
       </div>
       <div class="site-header__nav-row">
         <a class="site-header__logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo.svg" alt="SOTC For Holidays" width="142" height="50"></a>
-        <nav aria-label="Primary">
+        <nav class="site-header__nav" aria-label="Primary">
           <ul class="main-nav">
-            <li class="main-nav__item">
-              <button type="button" class="nav-pill nav-pill--auto js-nav-toggle" aria-expanded="false" aria-controls="d-menu-holidays"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Holidays</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
-<div class="sotc-mega-menu" id="d-menu-holidays" hidden>
-                <div class="sotc-mega-tabs" role="tablist" aria-label="Holiday categories">
-                  <button class="sotc-mega-tab is-active" type="button" role="tab" aria-selected="true">Holiday Packages</button>
-                  <button class="sotc-mega-tab" type="button" role="tab" aria-selected="false">Unique Experiences</button>
-                  <button class="sotc-mega-tab" type="button" role="tab" aria-selected="false">Honeymoon Packages</button>
+            <li class="main-nav__item main-nav__item--mega">
+              <button type="button" class="nav-pill nav-pill--menu js-nav-toggle" aria-expanded="false" aria-controls="d-menu-holidays"><i class="nav-pill__icon nav-pill__icon--holidays" aria-hidden="true"></i><span>Holidays</span></button>
+<div class="hmega" id="d-menu-holidays" hidden>
+                <div class="hmega__tabs" role="tablist" aria-label="Holiday categories" aria-orientation="vertical">
+                  <button type="button" class="hmega__tab js-hol-tab" role="tab" id="d-hol-tab-1" aria-controls="d-hol-pane-1" aria-selected="true">Holiday Packages</button>
+                  <button type="button" class="hmega__tab js-hol-tab" role="tab" id="d-hol-tab-2" aria-controls="d-hol-pane-2" aria-selected="false">Unique Experiences</button>
+                  <button type="button" class="hmega__tab js-hol-tab" role="tab" id="d-hol-tab-3" aria-controls="d-hol-pane-3" aria-selected="false">Honeymoon Packages</button>
                 </div>
-                <div class="sotc-mega-grid">
-                  <section><h3>India Holidays</h3><a class="js-demo-link" href="#">India Honeymoon Packages</a><a class="js-demo-link" href="#">Goa Honeymoon Packages</a><a class="js-demo-link" href="#">Jammu And Kashmir Honeymoon Packages</a><a class="js-demo-link" href="#">Kerala Honeymoon Packages</a><a class="js-demo-link" href="#">Andaman And Nicobar Islands Honeymoon Packages</a><a class="js-demo-link" href="#">Manali Honeymoon Packages</a><a class="js-demo-link" href="#">Darjeeling Honeymoon Packages</a></section>
-                  <section><h3>International Holidays</h3><a class="js-demo-link" href="#">International Honeymoon Packages</a><a class="js-demo-link" href="#">Switzerland Honeymoon Packages</a><a class="js-demo-link" href="#">Bali Honeymoon Packages</a><a class="js-demo-link" href="#">Europe Honeymoon Packages</a><a class="js-demo-link" href="#">Thailand Honeymoon Packages</a><a class="js-demo-link" href="#">Seychelles Honeymoon Packages</a><a class="js-demo-link" href="#">Italy Honeymoon Packages</a><a class="js-demo-link" href="#">Australia Honeymoon Packages</a><a class="js-demo-link" href="#">Maldives Honeymoon Packages</a></section>
+                <div class="hmega__panes">
+                  <div class="hmega__pane" id="d-hol-pane-1" role="tabpanel" aria-labelledby="d-hol-tab-1">
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">India &amp; Around Holidays</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/india-tour-packages/">All India Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/andaman-and-nicobar-islands-tour-packages">Andaman and Nicobar Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/jammu-and-kashmir-tour-packages">Jammu And Kashmir Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/spiritual-journey-packages">Spiritual Journeys</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/himachal-pradesh-tour-packages">Himachal Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/bhutan-tour-packages">Bhutan Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/rajasthan-tour-packages">Rajasthan Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/lakshadweep-tour-packages">Lakshadweep Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/karnataka-tour-packages">Karnataka Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/uttarakhand-tour-packages">Uttarakhand Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/cordelia-cruises-tour-packages">Cordelia Cruises Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/domestic-flight-inclusive-packages">Domestic Flight Inclusive Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/nepal-tour-packages">Nepal Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/sri-lanka-tour-packages">Sri Lanka Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/kerala-tour-packages">Kerala Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-tour-packages/north-east-tour-packages">Sikkim and West Bengal Tour Packages</a></li>
+                      </ul>
+                    </div>
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">International Holidays</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/international-tour-packages/">All International Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/buy-one-get-one-international-packages">Buy 1 Get 1 FREE International Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/escorted-tour-packages">Escorted Tours by Partners</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/europe-tour-packages">Europe Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/new-zealand-tour-packages">New Zealand Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/japan-tour-packages">Japan Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/vietnam-tour-packages">Vietnam Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/bali-tour-packages">Bali Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/simply-packages">Simply International Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/singapore-and-malaysia-tour-packages">Singapore Malaysia Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/usa-america-tour-packages">America Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/dubai-tour-packages">Dubai Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/thailand-tour-packages">Thailand Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/australia-tour-packages">Australia Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/egypt-tour-packages">Egypt Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/south-africa-tour-packages">South Africa Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/mauritius-tour-packages">Mauritius Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-tour-packages/switzerland-tour-packages">Switzerland Tour Packages</a></li>
+                      </ul>
+                    </div>
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">Tourism</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/tourism/jammu-and-kashmir-tourism">Jammu And Kashmir Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/europe-tourism">Europe Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/ladakh-tourism">Ladakh Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/singapore-tourism">Singapore Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/andaman-and-nicobar-islands-tourism">Andaman &amp; Nicobar Islands Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/vietnam-tourism">Vietnam Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/bhutan-tourism">Bhutan Tourism</a></li>
+                        <li><a href="https://www.sotc.in/tourism/usa-america-tourism">America Tourism</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="hmega__pane" id="d-hol-pane-2" role="tabpanel" aria-labelledby="d-hol-tab-2" hidden>
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">India Holidays</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/theme-holidays/spiritual-journey-packages?src=indiaspecialsmenu_1">Spiritual Journeys</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/luxury-holiday-packages?src=indiaspecialsmenu_2">Luxury Holiday Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/domestic-flight-inclusive-packages?src=indiaspecialsmenu_3">Air Inclusive Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/wildlife-and-safari-packages?src=indiaspecialsmenu_4">Wildlife and safari Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/short-getaway-packages?src=indiaspecialsmenu_5">Short Getaway Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/ramaayan-trails-packages?src=indiaspecialsmenu_6">Ramayan Trails</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/luxury-train-packages?src=indiaspecialsmenu_7">Luxury Train Tour Packages</a></li>
+                      </ul>
+                    </div>
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">International Holidays</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/theme-holidays/simply-packages">Simply International Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/international-cruise-packages">Cruise Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/international-gujarati-veg-special-packages">Gurjar Vishwadarshan - Veg Special Tours</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/christmas-and-new-year-special-packages">Christmas and new year special Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/luxury-international-packages">Luxury Tour Packages</a></li>
+                        <li><a href="https://www.sotc.in/theme-holidays/van-tours-packages">Van Tour Packages</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="hmega__pane" id="d-hol-pane-3" role="tabpanel" aria-labelledby="d-hol-tab-3" hidden>
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">India Holidays</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/india-honeymoon-packages">India Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-honeymoon/goa-honeymoon-packages">Goa Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-honeymoon/jammu-and-kashmir-honeymoon-packages">Jammu And Kashmir Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-honeymoon/kerala-honeymoon-packages">Kerala Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-honeymoon/andaman-and-nicobar-islands-honeymoon-packages">Andaman And Nicobar Islands Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-honeymoon/manali-honeymoon-packages">Manali Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/india-honeymoon/darjeeling-honeymoon-packages">Darjeeling Honeymoon Packages</a></li>
+                      </ul>
+                    </div>
+                    <div class="hmega__col">
+                      <h3 class="hmega__heading">International Holidays</h3>
+                      <ul class="hmega__list">
+                        <li><a href="https://www.sotc.in/international-honeymoon-packages">International Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/switzerland-honeymoon-packages">Switzerland Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/bali-honeymoon-packages">Bali Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/europe-honeymoon-packages">Europe Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/thailand-honeymoon-packages">Thailand Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/seychelles-honeymoon-packages">Seychelles Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/mauritius-honeymoon-packages">Italy Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/australia-honeymoon-packages">Australia Honeymoon Packages</a></li>
+                        <li><a href="https://www.sotc.in/international-honeymoon/maldives-honeymoon-packages">Maldives Honeymoon Packages</a></li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
             </li>
-            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-flights.svg" alt="" width="20" height="20"><span>Flights</span></a></li>
-            <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"><span>Hotels</span></a></li>
-            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-cruise.svg" alt="" width="20" height="20"><span>Cruise</span></a></li>
-            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-room.svg" alt="" width="20" height="20"><span>Customize</span></a></li>
-            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Darshans</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><i class="nav-pill__icon nav-pill__icon--flights" aria-hidden="true"></i><span>Flights</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><i class="nav-pill__icon nav-pill__icon--hotels" aria-hidden="true"></i><span>Hotels</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><i class="nav-pill__icon nav-pill__icon--cruise" aria-hidden="true"></i><span>Cruise</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill nav-pill--customize js-demo-link" href="#"><i class="nav-pill__icon nav-pill__icon--customize" aria-hidden="true"></i><span>Customize</span><span class="nav-pill__badge">DIY</span></a></li>
+            <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><i class="nav-pill__icon nav-pill__icon--darshans" aria-hidden="true"></i><span>Darshans</span></a></li>
             <li class="main-nav__item">
-              <button type="button" class="nav-pill js-nav-toggle" aria-expanded="false" aria-controls="d-menu-more"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"><span>More</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
-<ul class="nav-menu nav-menu--right sotc-more-menu" id="d-menu-more" hidden>
+              <button type="button" class="nav-pill nav-pill--menu js-nav-toggle" aria-expanded="false" aria-controls="d-menu-more"><i class="nav-pill__icon nav-pill__icon--more" aria-hidden="true"></i><span>More</span></button>
+<ul class="nav-menu" id="d-menu-more" hidden>
+                <li><a class="nav-menu__link js-demo-link" href="#">About Us</a></li>
+                <li><a class="nav-menu__link js-demo-link" href="#">Careers</a></li>
                 <li><a class="nav-menu__link js-demo-link" href="#">Offers</a></li>
                 <li><a class="nav-menu__link js-demo-link" href="#">Travel Business Associate</a></li>
                 <li><a class="nav-menu__link js-demo-link" href="#">Europe Rail</a></li>
@@ -76,17 +191,32 @@
             </li>
           </ul>
         </nav>
-        <a class="site-header__tour-link js-demo-link" href="#"><img src="assets/icons/icon-plane.svg" alt="" width="20" height="20"><span>Plan My Tour</span></a>
+        <!-- Shown only in the condensed (scrolled) desktop header, as on sotc.in -->
+        <div class="site-header__sticky-cta">
+          <div class="main-nav__item">
+            <button type="button" class="site-header__sticky-toll js-nav-toggle" aria-expanded="false" aria-controls="d-menu-tollfree"><i class="sotc-sprite sotc-sprite--call" aria-hidden="true"></i>Toll Free:</button>
+            <ul class="nav-menu site-header__toll-menu" id="d-menu-tollfree" hidden>
+              <li><a class="nav-menu__link" href="tel:18002093344"><i class="sotc-sprite sotc-sprite--flag-in" role="img" aria-label="India"></i>1800 209 3344</a></li>
+              <li><a class="nav-menu__link" href="tel:18442315928"><i class="sotc-sprite sotc-sprite--flag-us" role="img" aria-label="USA"></i>1844 231 5928</a></li>
+              <li><a class="nav-menu__link" href="tel:18778277682"><i class="sotc-sprite sotc-sprite--flag-us" role="img" aria-label="USA"></i>1877 827 7682</a></li>
+            </ul>
+          </div>
+          <a class="site-header__link js-wishlist" href="#">Wishlist</a>
+          <button type="button" class="btn-login js-open-login">Login</button>
+        </div>
+        <button type="button" class="site-header__tour-link" data-bs-toggle="modal" data-bs-target="#planMyTourModal"><i class="sotc-sprite sotc-sprite--plan" aria-hidden="true"></i><span>Plan My Tour</span></button>
       </div>
     </div>
-    <!-- Mobile header (Figma 25:1244) -->
+    <!-- Mobile / tablet header (matches www.sotc.in below 992px) -->
     <div class="site-header__mobile">
       <div class="site-header__mobile-left">
-        <button type="button" class="site-header__menu-btn js-drawer-open" aria-label="Open menu" aria-controls="siteMenu" aria-expanded="false"><img src="assets/icons/icon-menu.svg" alt="" width="32" height="32"></button>
+        <button type="button" class="site-header__menu-btn js-drawer-open" aria-label="Open menu" aria-controls="siteMenu" aria-expanded="false"><span class="site-header__menu-line"></span><span class="site-header__menu-line"></span><span class="site-header__menu-line"></span></button>
         <a class="site-header__mobile-logo" href="index.html" aria-label="SOTC For Holidays - Home"><img src="assets/images/sotc-logo-mobile.svg" alt="SOTC For Holidays" width="100" height="36"></a>
       </div>
-      <button type="button" class="site-header__mobile-wishlist js-wishlist" aria-label="Wishlist"><img src="assets/icons/icon-heart-red.svg" alt="" width="24" height="24"></button>
-      <button type="button" class="btn-login btn-login--mobile js-open-login">Login</button>
+      <div class="site-header__mobile-cta">
+        <a class="site-header__mobile-wishlist js-wishlist" href="#" aria-label="Wishlist"><span class="site-header__mobile-wishlist-text" aria-hidden="true">Wishlist</span><img src="assets/icons/icon-heart-red.svg" alt="" width="24" height="24"></a>
+        <button type="button" class="btn-login btn-login--mobile js-open-login">Login</button>
+      </div>
     </div>
   </header>
   <!-- Mobile menu drawer -->
@@ -99,28 +229,147 @@
       </div>
       <div class="drawer__body">
         <ul class="mobile-nav">
-          <li class="main-nav__item">
-            <button type="button" class="nav-pill nav-pill--auto js-nav-toggle" aria-expanded="false" aria-controls="m-menu-holidays"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Holiday Packages</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
-            <ul class="nav-menu" id="m-menu-holidays" hidden>
-              <li><a class="nav-menu__link js-demo-link" href="#">India &amp; Around Holidays</a></li>
-              <li><a class="nav-menu__link js-demo-link" href="#">International Holidays</a></li>
-              <li><a class="nav-menu__link js-demo-link" href="#">Tourism</a></li>
-            </ul>
+          <li class="main-nav__item hacc">
+            <button type="button" class="mobile-drawer-link js-hol-acc" data-acc-group="m-hol" aria-expanded="false" aria-controls="m-hol-pane-1">Holiday Packages</button>
+            <div class="hacc__pane" id="m-hol-pane-1" hidden>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-1" aria-expanded="false" aria-controls="m-hol-list-1-1">India &amp; Around Holidays</button>
+                <ul class="hacc__list" id="m-hol-list-1-1" hidden>
+                  <li><a href="https://www.sotc.in/india-tour-packages/">All India Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/andaman-and-nicobar-islands-tour-packages">Andaman and Nicobar Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/jammu-and-kashmir-tour-packages">Jammu And Kashmir Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/spiritual-journey-packages">Spiritual Journeys</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/himachal-pradesh-tour-packages">Himachal Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/bhutan-tour-packages">Bhutan Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/rajasthan-tour-packages">Rajasthan Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/lakshadweep-tour-packages">Lakshadweep Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/karnataka-tour-packages">Karnataka Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/uttarakhand-tour-packages">Uttarakhand Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/cordelia-cruises-tour-packages">Cordelia Cruises Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/domestic-flight-inclusive-packages">Domestic Flight Inclusive Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/nepal-tour-packages">Nepal Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/sri-lanka-tour-packages">Sri Lanka Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/kerala-tour-packages">Kerala Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-tour-packages/north-east-tour-packages">Sikkim and West Bengal Tour Packages</a></li>
+                </ul>
+              </div>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-1" aria-expanded="false" aria-controls="m-hol-list-1-2">International Holidays</button>
+                <ul class="hacc__list" id="m-hol-list-1-2" hidden>
+                  <li><a href="https://www.sotc.in/international-tour-packages/">All International Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/buy-one-get-one-international-packages">Buy 1 Get 1 FREE International Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/escorted-tour-packages">Escorted Tours by Partners</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/europe-tour-packages">Europe Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/new-zealand-tour-packages">New Zealand Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/japan-tour-packages">Japan Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/vietnam-tour-packages">Vietnam Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/bali-tour-packages">Bali Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/simply-packages">Simply International Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/singapore-and-malaysia-tour-packages">Singapore Malaysia Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/usa-america-tour-packages">America Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/dubai-tour-packages">Dubai Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/thailand-tour-packages">Thailand Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/australia-tour-packages">Australia Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/egypt-tour-packages">Egypt Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/south-africa-tour-packages">South Africa Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/mauritius-tour-packages">Mauritius Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-tour-packages/switzerland-tour-packages">Switzerland Tour Packages</a></li>
+                </ul>
+              </div>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-1" aria-expanded="false" aria-controls="m-hol-list-1-3">Tourism</button>
+                <ul class="hacc__list" id="m-hol-list-1-3" hidden>
+                  <li><a href="https://www.sotc.in/tourism/jammu-and-kashmir-tourism">Jammu And Kashmir Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/europe-tourism">Europe Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/ladakh-tourism">Ladakh Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/singapore-tourism">Singapore Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/andaman-and-nicobar-islands-tourism">Andaman &amp; Nicobar Islands Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/vietnam-tourism">Vietnam Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/bhutan-tourism">Bhutan Tourism</a></li>
+                  <li><a href="https://www.sotc.in/tourism/usa-america-tourism">America Tourism</a></li>
+                </ul>
+              </div>
+            </div>
           </li>
-          <li class="main-nav__item"><button type="button" class="mobile-drawer-link js-demo-link">Unique Experiences</button></li>
-          <li class="main-nav__item"><button type="button" class="mobile-drawer-link js-demo-link">Honeymoon Packages</button></li>
-          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-flights.svg" alt="" width="20" height="20"><span>Flights</span></a></li>
-          <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><img src="assets/icons/icon-hotel.svg" alt="" width="20" height="20"><span>Hotels</span></a></li>
-          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-cruise.svg" alt="" width="20" height="20"><span>Cruise</span></a></li>
-          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-room.svg" alt="" width="20" height="20"><span>Customize</span></a></li>
-          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><img src="assets/icons/icon-holidays.svg" alt="" width="20" height="20"><span>Darshans</span></a></li>
+          <li class="main-nav__item hacc">
+            <button type="button" class="mobile-drawer-link js-hol-acc" data-acc-group="m-hol" aria-expanded="false" aria-controls="m-hol-pane-2">Unique Experiences</button>
+            <div class="hacc__pane" id="m-hol-pane-2" hidden>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-2" aria-expanded="false" aria-controls="m-hol-list-2-1">India Holidays</button>
+                <ul class="hacc__list" id="m-hol-list-2-1" hidden>
+                  <li><a href="https://www.sotc.in/theme-holidays/spiritual-journey-packages?src=indiaspecialsmenu_1">Spiritual Journeys</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/luxury-holiday-packages?src=indiaspecialsmenu_2">Luxury Holiday Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/domestic-flight-inclusive-packages?src=indiaspecialsmenu_3">Air Inclusive Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/wildlife-and-safari-packages?src=indiaspecialsmenu_4">Wildlife and safari Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/short-getaway-packages?src=indiaspecialsmenu_5">Short Getaway Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/ramaayan-trails-packages?src=indiaspecialsmenu_6">Ramayan Trails</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/luxury-train-packages?src=indiaspecialsmenu_7">Luxury Train Tour Packages</a></li>
+                </ul>
+              </div>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-2" aria-expanded="false" aria-controls="m-hol-list-2-2">International Holidays</button>
+                <ul class="hacc__list" id="m-hol-list-2-2" hidden>
+                  <li><a href="https://www.sotc.in/theme-holidays/simply-packages">Simply International Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/international-cruise-packages">Cruise Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/international-gujarati-veg-special-packages">Gurjar Vishwadarshan - Veg Special Tours</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/christmas-and-new-year-special-packages">Christmas and new year special Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/luxury-international-packages">Luxury Tour Packages</a></li>
+                  <li><a href="https://www.sotc.in/theme-holidays/van-tours-packages">Van Tour Packages</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="main-nav__item hacc">
+            <button type="button" class="mobile-drawer-link js-hol-acc" data-acc-group="m-hol" aria-expanded="false" aria-controls="m-hol-pane-3">Honeymoon Packages</button>
+            <div class="hacc__pane" id="m-hol-pane-3" hidden>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-3" aria-expanded="false" aria-controls="m-hol-list-3-1">India Holidays</button>
+                <ul class="hacc__list" id="m-hol-list-3-1" hidden>
+                  <li><a href="https://www.sotc.in/india-honeymoon-packages">India Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-honeymoon/goa-honeymoon-packages">Goa Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-honeymoon/jammu-and-kashmir-honeymoon-packages">Jammu And Kashmir Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-honeymoon/kerala-honeymoon-packages">Kerala Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-honeymoon/andaman-and-nicobar-islands-honeymoon-packages">Andaman And Nicobar Islands Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-honeymoon/manali-honeymoon-packages">Manali Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/india-honeymoon/darjeeling-honeymoon-packages">Darjeeling Honeymoon Packages</a></li>
+                </ul>
+              </div>
+              <div class="hacc__col">
+                <button type="button" class="hacc__heading js-hol-acc" data-acc-group="m-hol-pane-3" aria-expanded="false" aria-controls="m-hol-list-3-2">International Holidays</button>
+                <ul class="hacc__list" id="m-hol-list-3-2" hidden>
+                  <li><a href="https://www.sotc.in/international-honeymoon-packages">International Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/switzerland-honeymoon-packages">Switzerland Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/bali-honeymoon-packages">Bali Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/europe-honeymoon-packages">Europe Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/thailand-honeymoon-packages">Thailand Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/seychelles-honeymoon-packages">Seychelles Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/mauritius-honeymoon-packages">Italy Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/australia-honeymoon-packages">Australia Honeymoon Packages</a></li>
+                  <li><a href="https://www.sotc.in/international-honeymoon/maldives-honeymoon-packages">Maldives Honeymoon Packages</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><span>Flights</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill is-active" href="index.html" aria-current="page"><span>Hotels</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><span>Cruise</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><span>Customize</span></a></li>
+          <li class="main-nav__item"><a class="nav-pill js-demo-link" href="#"><i class="nav-pill__icon nav-pill__icon--darshans" aria-hidden="true"></i><span>Darshans</span></a></li>
           <li class="main-nav__item">
-            <button type="button" class="nav-pill js-nav-toggle" aria-expanded="false" aria-controls="m-menu-more"><img src="assets/icons/icon-more.svg" alt="" width="20" height="20"><span>More</span><img class="nav-pill__chevron" src="assets/icons/icon-chevron-down.svg" alt="" width="20" height="20"></button>
-            <ul class="nav-menu nav-menu--right" id="m-menu-more" hidden>
-              <li><a class="nav-menu__link js-demo-link" href="#">Visa</a></li>
-              <li><a class="nav-menu__link js-demo-link" href="#">Forex</a></li>
-              <li><a class="nav-menu__link js-demo-link" href="#">Travel Insurance</a></li>
-              <li><a class="nav-menu__link js-demo-link" href="#">Gift Cards</a></li>
+            <button type="button" class="nav-pill nav-pill--menu js-nav-toggle" aria-expanded="false" aria-controls="m-menu-more"><span>More</span></button>
+            <ul class="nav-menu" id="m-menu-more" hidden>
+              <li><a class="nav-menu__link js-demo-link" href="#">About Us</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Careers</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Offers</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Travel Business Associate</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Europe Rail</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Blog</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Insurance</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Corporate Responsibility</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Franchise Enquiry</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">MICE</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Outlets</a></li>
+              <li><a class="nav-menu__link js-demo-link" href="#">Rewards</a></li>
             </ul>
           </li>
         </ul>
@@ -128,12 +377,13 @@
           <a class="site-header__link js-demo-link" href="#">About us</a>
           <a class="site-header__link js-demo-link" href="#">Customer Support</a>
           <a class="site-header__link js-demo-link" href="#">Our Stores</a>
-          <a class="site-header__link js-wishlist" href="#">Wishlist</a>
         </div>
         <div class="mobile-nav__contacts">
-          <span class="site-header__tollfree-label"><img src="assets/icons/icon-phone.svg" alt="" width="16" height="16">Toll Free:</span>
-          <a class="phone-chip" href="tel:18002093344"><img class="phone-chip__flag" src="assets/images/flag-india.png" alt="India" width="21" height="16">1800 209 3344</a>
-          <a class="phone-chip" href="tel:18442315928"><img class="phone-chip__flag" src="assets/images/flag-usa.png" alt="USA" width="21" height="16">1844 231 5928 | 1877 827 7682</a>
+          <span class="site-header__tollfree-label"><i class="sotc-sprite sotc-sprite--call" aria-hidden="true"></i>Toll Free:</span>
+          <ul class="site-header__numbers">
+            <li class="phone-chip"><i class="sotc-sprite sotc-sprite--flag-in" role="img" aria-label="India"></i><a href="tel:18002093344">1800 209 3344</a></li>
+            <li class="phone-chip"><i class="sotc-sprite sotc-sprite--flag-us" role="img" aria-label="USA"></i><a href="tel:18442315928">1844 231 5928</a><a href="tel:18778277682">1877 827 7682</a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -198,27 +448,493 @@
               <button type="button" class="search-widget__field search-widget__field--dates js-sw-field" data-panel="calendar" aria-expanded="false" aria-haspopup="dialog">
                 <span class="search-widget__date-half">
                   <img class="search-widget__icon" src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
-                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-In</span><span class="search-widget__value js-sw-in">Select</span></span>
+                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-In</span><span class="search-widget__value js-sw-in">Sat, 19 Dec</span></span>
                 </span>
                 <span class="search-widget__dash" aria-hidden="true">-</span>
                 <span class="search-widget__date-half">
                   <img class="search-widget__icon" src="assets/icons/icon-calendar.svg" alt="" width="20" height="20">
-                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-Out</span><span class="search-widget__value js-sw-out">Select</span></span>
+                  <span class="search-widget__content search-widget__content--date"><span class="search-widget__label">Check-Out</span><span class="search-widget__value js-sw-out">Wed, 23 Dec</span></span>
                 </span>
               </button>
-              <input type="hidden" name="checkIn" value="">
-              <input type="hidden" name="checkOut" value="">
+              <input type="hidden" name="checkIn" value="2026-12-19">
+              <input type="hidden" name="checkOut" value="2026-12-23">
               <div class="search-dd search-dd--calendar" data-dd="calendar" role="dialog" aria-label="Select check-in and check-out date" hidden>
 <div class="search-dd__sheet-head"><button type="button" class="search-dd__sheet-close js-sw-close" aria-label="Close">&times;</button>Select Check-In &amp; Check-Out Date</div>
                 <p class="calendar__title">Select Check-In &amp; Check-Out Date</p>
                 <div class="calendar__months" role="group" aria-label="Choose check-in and check-out dates">
                   <div class="calendar__nav calendar__nav--prev"><button type="button" class="icon-btn js-cal-prev" aria-label="Previous month" disabled><img class="calendar__nav-bg" src="assets/icons/cal-btn-bg-prev.svg" alt="" width="36" height="36"><img class="calendar__nav-arrow" src="assets/icons/icon-arrow-prev-grey.svg" alt="" width="9" height="14"></button></div>
+                  <div class="calendar__month" data-month="0">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">December 2026</p>
+                    <div class="calendar__grid" aria-label="December 2026">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2026-12-01" aria-label="Tuesday, 1 December 2026" aria-pressed="false" tabindex="-1" disabled>1</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-02" aria-label="Wednesday, 2 December 2026" aria-pressed="false" tabindex="-1" disabled>2</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-03" aria-label="Thursday, 3 December 2026" aria-pressed="false" tabindex="-1" disabled>3</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-04" aria-label="Friday, 4 December 2026" aria-pressed="false" tabindex="-1" disabled>4</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-05" aria-label="Saturday, 5 December 2026" aria-pressed="false" tabindex="-1" disabled>5</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-06" aria-label="Sunday, 6 December 2026" aria-pressed="false" tabindex="-1" disabled>6</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-07" aria-label="Monday, 7 December 2026" aria-pressed="false" tabindex="-1" disabled>7</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-08" aria-label="Tuesday, 8 December 2026" aria-pressed="false" tabindex="-1" disabled>8</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-09" aria-label="Wednesday, 9 December 2026" aria-pressed="false" tabindex="-1" disabled>9</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-10" aria-label="Thursday, 10 December 2026" aria-pressed="false" tabindex="-1" disabled>10</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-11" aria-label="Friday, 11 December 2026" aria-pressed="false" tabindex="-1" disabled>11</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-12" aria-label="Saturday, 12 December 2026" aria-pressed="false" tabindex="-1" disabled>12</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-13" aria-label="Sunday, 13 December 2026" aria-pressed="false" tabindex="-1" disabled>13</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-14" aria-label="Monday, 14 December 2026" aria-pressed="false" tabindex="-1" disabled>14</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-15" aria-label="Tuesday, 15 December 2026" aria-pressed="false" tabindex="-1" disabled>15</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-16" aria-label="Wednesday, 16 December 2026" aria-pressed="false" tabindex="-1" disabled>16</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-17" aria-label="Thursday, 17 December 2026" aria-pressed="false" tabindex="-1" disabled>17</button>
+                      <button type="button" class="calendar__day is-today" data-date="2026-12-18" aria-label="Friday, 18 December 2026" aria-pressed="false" tabindex="-1" aria-current="date">18</button>
+                      <button type="button" class="calendar__day is-start" data-date="2026-12-19" aria-label="Saturday, 19 December 2026" aria-pressed="true" tabindex="0">19</button>
+                      <button type="button" class="calendar__day is-in-range" data-date="2026-12-20" aria-label="Sunday, 20 December 2026" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day is-in-range" data-date="2026-12-21" aria-label="Monday, 21 December 2026" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day is-in-range" data-date="2026-12-22" aria-label="Tuesday, 22 December 2026" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day is-end" data-date="2026-12-23" aria-label="Wednesday, 23 December 2026" aria-pressed="true" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-24" aria-label="Thursday, 24 December 2026" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-25" aria-label="Friday, 25 December 2026" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-26" aria-label="Saturday, 26 December 2026" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-27" aria-label="Sunday, 27 December 2026" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-28" aria-label="Monday, 28 December 2026" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-29" aria-label="Tuesday, 29 December 2026" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-30" aria-label="Wednesday, 30 December 2026" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2026-12-31" aria-label="Thursday, 31 December 2026" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month" data-month="1">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">January 2027</p>
+                    <div class="calendar__grid" aria-label="January 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-01-01" aria-label="Friday, 1 January 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-02" aria-label="Saturday, 2 January 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-03" aria-label="Sunday, 3 January 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-04" aria-label="Monday, 4 January 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-05" aria-label="Tuesday, 5 January 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-06" aria-label="Wednesday, 6 January 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-07" aria-label="Thursday, 7 January 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-08" aria-label="Friday, 8 January 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-09" aria-label="Saturday, 9 January 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-10" aria-label="Sunday, 10 January 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-11" aria-label="Monday, 11 January 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-12" aria-label="Tuesday, 12 January 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-13" aria-label="Wednesday, 13 January 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-14" aria-label="Thursday, 14 January 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-15" aria-label="Friday, 15 January 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-16" aria-label="Saturday, 16 January 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-17" aria-label="Sunday, 17 January 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-18" aria-label="Monday, 18 January 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-19" aria-label="Tuesday, 19 January 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-20" aria-label="Wednesday, 20 January 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-21" aria-label="Thursday, 21 January 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-22" aria-label="Friday, 22 January 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-23" aria-label="Saturday, 23 January 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-24" aria-label="Sunday, 24 January 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-25" aria-label="Monday, 25 January 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-26" aria-label="Tuesday, 26 January 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-27" aria-label="Wednesday, 27 January 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-28" aria-label="Thursday, 28 January 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-29" aria-label="Friday, 29 January 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-30" aria-label="Saturday, 30 January 2027" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2027-01-31" aria-label="Sunday, 31 January 2027" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="2">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">February 2027</p>
+                    <div class="calendar__grid" aria-label="February 2027">
+                      <button type="button" class="calendar__day" data-date="2027-02-01" aria-label="Monday, 1 February 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-02" aria-label="Tuesday, 2 February 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-03" aria-label="Wednesday, 3 February 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-04" aria-label="Thursday, 4 February 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-05" aria-label="Friday, 5 February 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-06" aria-label="Saturday, 6 February 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-07" aria-label="Sunday, 7 February 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-08" aria-label="Monday, 8 February 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-09" aria-label="Tuesday, 9 February 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-10" aria-label="Wednesday, 10 February 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-11" aria-label="Thursday, 11 February 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-12" aria-label="Friday, 12 February 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-13" aria-label="Saturday, 13 February 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-14" aria-label="Sunday, 14 February 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-15" aria-label="Monday, 15 February 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-16" aria-label="Tuesday, 16 February 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-17" aria-label="Wednesday, 17 February 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-18" aria-label="Thursday, 18 February 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-19" aria-label="Friday, 19 February 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-20" aria-label="Saturday, 20 February 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-21" aria-label="Sunday, 21 February 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-22" aria-label="Monday, 22 February 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-23" aria-label="Tuesday, 23 February 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-24" aria-label="Wednesday, 24 February 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-25" aria-label="Thursday, 25 February 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-26" aria-label="Friday, 26 February 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-27" aria-label="Saturday, 27 February 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-02-28" aria-label="Sunday, 28 February 2027" aria-pressed="false" tabindex="-1">28</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="3">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">March 2027</p>
+                    <div class="calendar__grid" aria-label="March 2027">
+                      <button type="button" class="calendar__day" data-date="2027-03-01" aria-label="Monday, 1 March 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-02" aria-label="Tuesday, 2 March 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-03" aria-label="Wednesday, 3 March 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-04" aria-label="Thursday, 4 March 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-05" aria-label="Friday, 5 March 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-06" aria-label="Saturday, 6 March 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-07" aria-label="Sunday, 7 March 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-08" aria-label="Monday, 8 March 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-09" aria-label="Tuesday, 9 March 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-10" aria-label="Wednesday, 10 March 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-11" aria-label="Thursday, 11 March 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-12" aria-label="Friday, 12 March 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-13" aria-label="Saturday, 13 March 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-14" aria-label="Sunday, 14 March 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-15" aria-label="Monday, 15 March 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-16" aria-label="Tuesday, 16 March 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-17" aria-label="Wednesday, 17 March 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-18" aria-label="Thursday, 18 March 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-19" aria-label="Friday, 19 March 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-20" aria-label="Saturday, 20 March 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-21" aria-label="Sunday, 21 March 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-22" aria-label="Monday, 22 March 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-23" aria-label="Tuesday, 23 March 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-24" aria-label="Wednesday, 24 March 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-25" aria-label="Thursday, 25 March 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-26" aria-label="Friday, 26 March 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-27" aria-label="Saturday, 27 March 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-28" aria-label="Sunday, 28 March 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-29" aria-label="Monday, 29 March 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-30" aria-label="Tuesday, 30 March 2027" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2027-03-31" aria-label="Wednesday, 31 March 2027" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="4">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">April 2027</p>
+                    <div class="calendar__grid" aria-label="April 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-04-01" aria-label="Thursday, 1 April 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-02" aria-label="Friday, 2 April 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-03" aria-label="Saturday, 3 April 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-04" aria-label="Sunday, 4 April 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-05" aria-label="Monday, 5 April 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-06" aria-label="Tuesday, 6 April 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-07" aria-label="Wednesday, 7 April 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-08" aria-label="Thursday, 8 April 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-09" aria-label="Friday, 9 April 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-10" aria-label="Saturday, 10 April 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-11" aria-label="Sunday, 11 April 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-12" aria-label="Monday, 12 April 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-13" aria-label="Tuesday, 13 April 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-14" aria-label="Wednesday, 14 April 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-15" aria-label="Thursday, 15 April 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-16" aria-label="Friday, 16 April 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-17" aria-label="Saturday, 17 April 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-18" aria-label="Sunday, 18 April 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-19" aria-label="Monday, 19 April 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-20" aria-label="Tuesday, 20 April 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-21" aria-label="Wednesday, 21 April 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-22" aria-label="Thursday, 22 April 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-23" aria-label="Friday, 23 April 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-24" aria-label="Saturday, 24 April 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-25" aria-label="Sunday, 25 April 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-26" aria-label="Monday, 26 April 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-27" aria-label="Tuesday, 27 April 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-28" aria-label="Wednesday, 28 April 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-29" aria-label="Thursday, 29 April 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-04-30" aria-label="Friday, 30 April 2027" aria-pressed="false" tabindex="-1">30</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="5">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">May 2027</p>
+                    <div class="calendar__grid" aria-label="May 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-05-01" aria-label="Saturday, 1 May 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-02" aria-label="Sunday, 2 May 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-03" aria-label="Monday, 3 May 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-04" aria-label="Tuesday, 4 May 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-05" aria-label="Wednesday, 5 May 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-06" aria-label="Thursday, 6 May 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-07" aria-label="Friday, 7 May 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-08" aria-label="Saturday, 8 May 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-09" aria-label="Sunday, 9 May 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-10" aria-label="Monday, 10 May 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-11" aria-label="Tuesday, 11 May 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-12" aria-label="Wednesday, 12 May 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-13" aria-label="Thursday, 13 May 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-14" aria-label="Friday, 14 May 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-15" aria-label="Saturday, 15 May 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-16" aria-label="Sunday, 16 May 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-17" aria-label="Monday, 17 May 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-18" aria-label="Tuesday, 18 May 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-19" aria-label="Wednesday, 19 May 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-20" aria-label="Thursday, 20 May 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-21" aria-label="Friday, 21 May 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-22" aria-label="Saturday, 22 May 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-23" aria-label="Sunday, 23 May 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-24" aria-label="Monday, 24 May 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-25" aria-label="Tuesday, 25 May 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-26" aria-label="Wednesday, 26 May 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-27" aria-label="Thursday, 27 May 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-28" aria-label="Friday, 28 May 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-29" aria-label="Saturday, 29 May 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-30" aria-label="Sunday, 30 May 2027" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2027-05-31" aria-label="Monday, 31 May 2027" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="6">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">June 2027</p>
+                    <div class="calendar__grid" aria-label="June 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-06-01" aria-label="Tuesday, 1 June 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-02" aria-label="Wednesday, 2 June 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-03" aria-label="Thursday, 3 June 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-04" aria-label="Friday, 4 June 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-05" aria-label="Saturday, 5 June 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-06" aria-label="Sunday, 6 June 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-07" aria-label="Monday, 7 June 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-08" aria-label="Tuesday, 8 June 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-09" aria-label="Wednesday, 9 June 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-10" aria-label="Thursday, 10 June 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-11" aria-label="Friday, 11 June 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-12" aria-label="Saturday, 12 June 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-13" aria-label="Sunday, 13 June 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-14" aria-label="Monday, 14 June 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-15" aria-label="Tuesday, 15 June 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-16" aria-label="Wednesday, 16 June 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-17" aria-label="Thursday, 17 June 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-18" aria-label="Friday, 18 June 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-19" aria-label="Saturday, 19 June 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-20" aria-label="Sunday, 20 June 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-21" aria-label="Monday, 21 June 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-22" aria-label="Tuesday, 22 June 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-23" aria-label="Wednesday, 23 June 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-24" aria-label="Thursday, 24 June 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-25" aria-label="Friday, 25 June 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-26" aria-label="Saturday, 26 June 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-27" aria-label="Sunday, 27 June 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-28" aria-label="Monday, 28 June 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-29" aria-label="Tuesday, 29 June 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-06-30" aria-label="Wednesday, 30 June 2027" aria-pressed="false" tabindex="-1">30</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="7">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">July 2027</p>
+                    <div class="calendar__grid" aria-label="July 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-07-01" aria-label="Thursday, 1 July 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-02" aria-label="Friday, 2 July 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-03" aria-label="Saturday, 3 July 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-04" aria-label="Sunday, 4 July 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-05" aria-label="Monday, 5 July 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-06" aria-label="Tuesday, 6 July 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-07" aria-label="Wednesday, 7 July 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-08" aria-label="Thursday, 8 July 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-09" aria-label="Friday, 9 July 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-10" aria-label="Saturday, 10 July 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-11" aria-label="Sunday, 11 July 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-12" aria-label="Monday, 12 July 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-13" aria-label="Tuesday, 13 July 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-14" aria-label="Wednesday, 14 July 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-15" aria-label="Thursday, 15 July 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-16" aria-label="Friday, 16 July 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-17" aria-label="Saturday, 17 July 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-18" aria-label="Sunday, 18 July 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-19" aria-label="Monday, 19 July 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-20" aria-label="Tuesday, 20 July 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-21" aria-label="Wednesday, 21 July 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-22" aria-label="Thursday, 22 July 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-23" aria-label="Friday, 23 July 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-24" aria-label="Saturday, 24 July 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-25" aria-label="Sunday, 25 July 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-26" aria-label="Monday, 26 July 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-27" aria-label="Tuesday, 27 July 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-28" aria-label="Wednesday, 28 July 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-29" aria-label="Thursday, 29 July 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-30" aria-label="Friday, 30 July 2027" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2027-07-31" aria-label="Saturday, 31 July 2027" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="8">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">August 2027</p>
+                    <div class="calendar__grid" aria-label="August 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-08-01" aria-label="Sunday, 1 August 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-02" aria-label="Monday, 2 August 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-03" aria-label="Tuesday, 3 August 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-04" aria-label="Wednesday, 4 August 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-05" aria-label="Thursday, 5 August 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-06" aria-label="Friday, 6 August 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-07" aria-label="Saturday, 7 August 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-08" aria-label="Sunday, 8 August 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-09" aria-label="Monday, 9 August 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-10" aria-label="Tuesday, 10 August 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-11" aria-label="Wednesday, 11 August 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-12" aria-label="Thursday, 12 August 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-13" aria-label="Friday, 13 August 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-14" aria-label="Saturday, 14 August 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-15" aria-label="Sunday, 15 August 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-16" aria-label="Monday, 16 August 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-17" aria-label="Tuesday, 17 August 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-18" aria-label="Wednesday, 18 August 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-19" aria-label="Thursday, 19 August 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-20" aria-label="Friday, 20 August 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-21" aria-label="Saturday, 21 August 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-22" aria-label="Sunday, 22 August 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-23" aria-label="Monday, 23 August 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-24" aria-label="Tuesday, 24 August 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-25" aria-label="Wednesday, 25 August 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-26" aria-label="Thursday, 26 August 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-27" aria-label="Friday, 27 August 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-28" aria-label="Saturday, 28 August 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-29" aria-label="Sunday, 29 August 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-30" aria-label="Monday, 30 August 2027" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2027-08-31" aria-label="Tuesday, 31 August 2027" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="9">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">September 2027</p>
+                    <div class="calendar__grid" aria-label="September 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-09-01" aria-label="Wednesday, 1 September 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-02" aria-label="Thursday, 2 September 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-03" aria-label="Friday, 3 September 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-04" aria-label="Saturday, 4 September 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-05" aria-label="Sunday, 5 September 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-06" aria-label="Monday, 6 September 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-07" aria-label="Tuesday, 7 September 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-08" aria-label="Wednesday, 8 September 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-09" aria-label="Thursday, 9 September 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-10" aria-label="Friday, 10 September 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-11" aria-label="Saturday, 11 September 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-12" aria-label="Sunday, 12 September 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-13" aria-label="Monday, 13 September 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-14" aria-label="Tuesday, 14 September 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-15" aria-label="Wednesday, 15 September 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-16" aria-label="Thursday, 16 September 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-17" aria-label="Friday, 17 September 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-18" aria-label="Saturday, 18 September 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-19" aria-label="Sunday, 19 September 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-20" aria-label="Monday, 20 September 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-21" aria-label="Tuesday, 21 September 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-22" aria-label="Wednesday, 22 September 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-23" aria-label="Thursday, 23 September 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-24" aria-label="Friday, 24 September 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-25" aria-label="Saturday, 25 September 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-26" aria-label="Sunday, 26 September 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-27" aria-label="Monday, 27 September 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-28" aria-label="Tuesday, 28 September 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-29" aria-label="Wednesday, 29 September 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-09-30" aria-label="Thursday, 30 September 2027" aria-pressed="false" tabindex="-1">30</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="10">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">October 2027</p>
+                    <div class="calendar__grid" aria-label="October 2027">
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <span class="calendar__day calendar__day--empty" aria-hidden="true"></span>
+                      <button type="button" class="calendar__day" data-date="2027-10-01" aria-label="Friday, 1 October 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-02" aria-label="Saturday, 2 October 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-03" aria-label="Sunday, 3 October 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-04" aria-label="Monday, 4 October 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-05" aria-label="Tuesday, 5 October 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-06" aria-label="Wednesday, 6 October 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-07" aria-label="Thursday, 7 October 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-08" aria-label="Friday, 8 October 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-09" aria-label="Saturday, 9 October 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-10" aria-label="Sunday, 10 October 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-11" aria-label="Monday, 11 October 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-12" aria-label="Tuesday, 12 October 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-13" aria-label="Wednesday, 13 October 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-14" aria-label="Thursday, 14 October 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-15" aria-label="Friday, 15 October 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-16" aria-label="Saturday, 16 October 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-17" aria-label="Sunday, 17 October 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-18" aria-label="Monday, 18 October 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-19" aria-label="Tuesday, 19 October 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-20" aria-label="Wednesday, 20 October 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-21" aria-label="Thursday, 21 October 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-22" aria-label="Friday, 22 October 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-23" aria-label="Saturday, 23 October 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-24" aria-label="Sunday, 24 October 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-25" aria-label="Monday, 25 October 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-26" aria-label="Tuesday, 26 October 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-27" aria-label="Wednesday, 27 October 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-28" aria-label="Thursday, 28 October 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-29" aria-label="Friday, 29 October 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-30" aria-label="Saturday, 30 October 2027" aria-pressed="false" tabindex="-1">30</button>
+                      <button type="button" class="calendar__day" data-date="2027-10-31" aria-label="Sunday, 31 October 2027" aria-pressed="false" tabindex="-1">31</button>
+                    </div>
+                  </div>
+                  <div class="calendar__month is-off" data-month="11">
+                    <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday">M</span><span class="calendar__weekday">T</span><span class="calendar__weekday">W</span><span class="calendar__weekday">T</span><span class="calendar__weekday">F</span><span class="calendar__weekday">S</span><span class="calendar__weekday">S</span></div>
+                    <p class="calendar__month-name">November 2027</p>
+                    <div class="calendar__grid" aria-label="November 2027">
+                      <button type="button" class="calendar__day" data-date="2027-11-01" aria-label="Monday, 1 November 2027" aria-pressed="false" tabindex="-1">1</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-02" aria-label="Tuesday, 2 November 2027" aria-pressed="false" tabindex="-1">2</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-03" aria-label="Wednesday, 3 November 2027" aria-pressed="false" tabindex="-1">3</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-04" aria-label="Thursday, 4 November 2027" aria-pressed="false" tabindex="-1">4</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-05" aria-label="Friday, 5 November 2027" aria-pressed="false" tabindex="-1">5</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-06" aria-label="Saturday, 6 November 2027" aria-pressed="false" tabindex="-1">6</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-07" aria-label="Sunday, 7 November 2027" aria-pressed="false" tabindex="-1">7</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-08" aria-label="Monday, 8 November 2027" aria-pressed="false" tabindex="-1">8</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-09" aria-label="Tuesday, 9 November 2027" aria-pressed="false" tabindex="-1">9</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-10" aria-label="Wednesday, 10 November 2027" aria-pressed="false" tabindex="-1">10</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-11" aria-label="Thursday, 11 November 2027" aria-pressed="false" tabindex="-1">11</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-12" aria-label="Friday, 12 November 2027" aria-pressed="false" tabindex="-1">12</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-13" aria-label="Saturday, 13 November 2027" aria-pressed="false" tabindex="-1">13</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-14" aria-label="Sunday, 14 November 2027" aria-pressed="false" tabindex="-1">14</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-15" aria-label="Monday, 15 November 2027" aria-pressed="false" tabindex="-1">15</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-16" aria-label="Tuesday, 16 November 2027" aria-pressed="false" tabindex="-1">16</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-17" aria-label="Wednesday, 17 November 2027" aria-pressed="false" tabindex="-1">17</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-18" aria-label="Thursday, 18 November 2027" aria-pressed="false" tabindex="-1">18</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-19" aria-label="Friday, 19 November 2027" aria-pressed="false" tabindex="-1">19</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-20" aria-label="Saturday, 20 November 2027" aria-pressed="false" tabindex="-1">20</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-21" aria-label="Sunday, 21 November 2027" aria-pressed="false" tabindex="-1">21</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-22" aria-label="Monday, 22 November 2027" aria-pressed="false" tabindex="-1">22</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-23" aria-label="Tuesday, 23 November 2027" aria-pressed="false" tabindex="-1">23</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-24" aria-label="Wednesday, 24 November 2027" aria-pressed="false" tabindex="-1">24</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-25" aria-label="Thursday, 25 November 2027" aria-pressed="false" tabindex="-1">25</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-26" aria-label="Friday, 26 November 2027" aria-pressed="false" tabindex="-1">26</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-27" aria-label="Saturday, 27 November 2027" aria-pressed="false" tabindex="-1">27</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-28" aria-label="Sunday, 28 November 2027" aria-pressed="false" tabindex="-1">28</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-29" aria-label="Monday, 29 November 2027" aria-pressed="false" tabindex="-1">29</button>
+                      <button type="button" class="calendar__day" data-date="2027-11-30" aria-label="Tuesday, 30 November 2027" aria-pressed="false" tabindex="-1">30</button>
+                    </div>
+                  </div>
                   <div class="calendar__nav calendar__nav--next"><button type="button" class="icon-btn js-cal-next" aria-label="Next month"><img class="calendar__nav-bg" src="assets/icons/cal-btn-bg-next.svg" alt="" width="36" height="36"><img class="calendar__nav-arrow" src="assets/icons/icon-arrow-next.svg" alt="" width="9" height="14"></button></div>
 </div>
                 <div class="search-dd__apply">
                   <div class="calendar-mobile-summary" aria-live="polite">
-                    <div class="calendar-mobile-summary__field"><span>Check-In Date</span><strong class="js-cal-in">Select</strong><img src="assets/icons/icon-calendar.svg" alt="" width="18" height="18"></div>
-                    <div class="calendar-mobile-summary__field"><span>Check-Out Date</span><strong class="js-cal-out">Select</strong><img src="assets/icons/icon-calendar.svg" alt="" width="18" height="18"></div>
+                    <div class="calendar-mobile-summary__field"><span>Check-In Date</span><strong class="js-cal-in">Sat, 19 Dec</strong><img src="assets/icons/icon-calendar.svg" alt="" width="18" height="18"></div>
+                    <div class="calendar-mobile-summary__field"><span>Check-Out Date</span><strong class="js-cal-out">Wed, 23 Dec</strong><img src="assets/icons/icon-calendar.svg" alt="" width="18" height="18"></div>
                   </div>
                   <button type="button" class="btn-sotc btn-sotc--block btn-sotc--lg js-sw-close">Select Date</button>
                 </div>
@@ -406,10 +1122,106 @@
   </div>
   <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
   <!-- @/partial:login -->
+  <!-- @partial:plan-my-tour -->
+  <!-- Plan My Tour modal (sotc.in #planMyTripModal). Front-end only: nothing is sent or stored. -->
+  <div class="modal fade ptm-modal" id="planMyTourModal" tabindex="-1" aria-labelledby="planMyTourTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content ptm-modal__content">
+        <div class="ptm-modal__header">
+          <h2 class="ptm-modal__title" id="planMyTourTitle">Plan Your Holidays</h2>
+          <button type="button" class="ptm-modal__close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <form class="ptm-form js-ptm-form" novalidate>
+          <div class="ptm-field">
+            <label class="ptm-field__label" for="ptmName">Full Name</label>
+            <input class="ptm-input js-ptm-name" id="ptmName" name="fullName" type="text" placeholder="Enter Your Name" autocomplete="name" maxlength="50" aria-describedby="ptmNameError" required>
+            <small class="ptm-error" id="ptmNameError" hidden></small>
+          </div>
+          <div class="ptm-field">
+            <label class="ptm-field__label" for="ptmMobile">Mobile Number</label>
+            <input class="ptm-input js-ptm-mobile" id="ptmMobile" name="mobile" type="tel" inputmode="numeric" placeholder="Enter Mobile Number" autocomplete="tel-national" maxlength="10" aria-describedby="ptmMobileError" required>
+            <small class="ptm-error" id="ptmMobileError" hidden></small>
+          </div>
+          <div class="ptm-field ptm-field--last">
+            <label class="ptm-field__label" for="ptmEmail">Email</label>
+            <input class="ptm-input js-ptm-email" id="ptmEmail" name="email" type="email" placeholder="Enter Email ID" autocomplete="email" maxlength="50" aria-describedby="ptmEmailError" required>
+            <small class="ptm-error" id="ptmEmailError" hidden></small>
+          </div>
+          <div class="ptm-dest">
+            <span class="ptm-dest__label" id="ptmDestLabel">Select Destination</span>
+            <div class="ptm-tabs" role="group" aria-labelledby="ptmDestLabel">
+              <button type="button" class="ptm-tab js-ptm-tab" data-target="ptmHolidayDomestic" aria-pressed="false">Domestic</button>
+              <button type="button" class="ptm-tab js-ptm-tab" data-target="ptmHolidayInternational" aria-pressed="false">International</button>
+            </div>
+            <div class="ptm-select-wrap">
+              <select class="ptm-select ptm-select--placeholder js-ptm-select" id="ptmHolidayPlaceholder" aria-label="Select holiday destination" aria-describedby="ptmHolidayError" disabled>
+                <option value="">Select Holidays</option>
+              </select>
+              <select class="ptm-select js-ptm-select" id="ptmHolidayDomestic" name="holiday" aria-label="Select domestic holiday destination" aria-describedby="ptmHolidayError" required disabled hidden>
+                <option value="">Select Holidays</option>
+                <option value="Andaman">Andaman</option>
+                <option value="Bhutan">Bhutan</option>
+                <option value="Char Dham">Char Dham</option>
+                <option value="Cordelia Cruise">Cordelia Cruise</option>
+                <option value="Goa">Goa</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jammu &amp; Kashmir">Jammu &amp; Kashmir</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Ladakh">Ladakh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Nepal">Nepal</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim &amp; West Bengal">Sikkim &amp; West Bengal</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+              </select>
+              <select class="ptm-select js-ptm-select" id="ptmHolidayInternational" name="holiday" aria-label="Select international holiday destination" aria-describedby="ptmHolidayError" required disabled hidden>
+                <option value="">Select Holidays</option>
+                <option value="America">America</option>
+                <option value="Australia">Australia</option>
+                <option value="Bali">Bali</option>
+                <option value="Canada">Canada</option>
+                <option value="Dubai">Dubai</option>
+                <option value="Egypt">Egypt</option>
+                <option value="Europe">Europe</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Japan">Japan</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Mauritius">Mauritius</option>
+                <option value="Paris">Paris</option>
+                <option value="Sri Lanka">Sri Lanka</option>
+                <option value="Singapore">Singapore</option>
+                <option value="South Africa">South Africa</option>
+                <option value="Switzerland">Switzerland</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Vietnam">Vietnam</option>
+              </select>
+            </div>
+            <small class="ptm-error" id="ptmHolidayError" hidden></small>
+          </div>
+          <div class="ptm-consent-group">
+            <label class="ptm-consent">
+              <input class="ptm-consent__input js-ptm-consent" id="ptmConsent" name="consent" type="checkbox" aria-describedby="ptmConsentError" required>
+              <span class="ptm-consent__box" aria-hidden="true"></span>
+              <span class="ptm-consent__text">I hereby accept the <a href="https://www.sotc.in/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>and I authorise SOTC Travel Limited to contact me.</span>
+            </label>
+            <small class="ptm-privacy-error" id="ptmConsentError" hidden></small>
+          </div>
+          <button type="submit" class="ptm-submit">Submit</button>
+        </form>
+        <div class="ptm-thanks js-ptm-thanks" tabindex="-1" role="status" hidden>
+          <img src="assets/images/home/app/tick-success.gif" alt="" width="180" height="180" loading="lazy">
+          <p>Thank you for showing interest in our holiday package.<br>Our expert will contact you shortly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- @/partial:plan-my-tour -->
 
-  <script src="assets/vendor/jquery/jquery.js"></script>
-  <script src="assets/vendor/bootstrap/bootstrap.bundle.js"></script>
-  <script src="assets/vendor/owl-carousel/owl.carousel.js"></script>
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/owl-carousel/owl.carousel.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/search-widget.js"></script>
   <script src="assets/js/pages/loading.js"></script>

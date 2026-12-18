@@ -287,6 +287,7 @@
       SOTC.closeDrawer();
     });
 
+
     /* Nav pill dropdowns (Holidays / More) */
     $(document).on("click", ".js-nav-toggle", function (e) {
       e.stopPropagation();
@@ -303,26 +304,22 @@
     /* Interactions inside a desktop mega menu must not reach the document
        click handler below. Otherwise changing Holiday Packages to another
        tab immediately closes the panel. */
-    $(document).on("click", ".sotc-mega-menu", function (e) {
+    $(document).on("click", ".hmega", function (e) {
       e.stopPropagation();
-    });
-
-    $(document).on("click", ".sotc-mega-tab", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var $tab = $(this);
-      $tab.addClass("is-active").attr("aria-selected", "true")
-        .siblings(".sotc-mega-tab").removeClass("is-active").attr("aria-selected", "false");
     });
 
     $(document).on("click", function () {
       closeNavMenus();
     });
 
-    /* Footer link panels */
+    /* Footer link panels: one open at a time (as on sotc.in) */
     $(document).on("click", ".js-footer-toggle", function () {
       var $btn = $(this);
       var open = $btn.attr("aria-expanded") === "true";
+      $(".js-footer-toggle[aria-expanded='true']").not($btn).each(function () {
+        $(this).attr("aria-expanded", "false");
+        $("#" + $(this).attr("aria-controls")).prop("hidden", true);
+      });
       $btn.attr("aria-expanded", String(!open));
       $("#" + $btn.attr("aria-controls")).prop("hidden", open);
     });
@@ -352,6 +349,7 @@
       e.preventDefault();
       var $input = $(this).find("input[type=email]");
       var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($.trim($input.val()));
+      $(this).find(".field-error").text(ok ? "" : "Please enter a valid email address.");
       if (!ok) {
         $input.attr("aria-invalid", "true").trigger("focus");
         SOTC.toast("Please enter a valid email address.", "error");
@@ -365,46 +363,60 @@
   /* Mobile Holidays is a real expandable panel beneath the icon rail. It is
      intentionally static: it mirrors the supplied SOTC hierarchy without
      loading remote navigation or tracking code. */
-  function initMobileHolidayPanel() {
-    $(document).on("click", ".js-mobile-holiday-open", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var $button = $(this);
-      var $panel = $("#" + $button.attr("aria-controls"));
-      var open = $button.attr("aria-expanded") === "true";
-      $button.attr("aria-expanded", String(!open));
-      $panel.prop("hidden", open);
-      if (!open) {
-        $panel.find("[data-mobile-holiday-content]").prop("hidden", true);
-        $panel.find('[data-mobile-holiday-content="packages"]').prop("hidden", false);
-        $panel.find(".mobile-header-mega__drill").prop("hidden", true);
-        $panel.find(".js-mobile-holiday-tab").removeClass("is-active").attr("aria-selected", "false").first().addClass("is-active").attr("aria-selected", "true");
-      }
-    });
-
-    $(document).on("click", ".js-mobile-holiday-tab", function () {
+  /* ------------------------------------------------------------------------
+     Holidays menu (sotc.in .mega_menu_wrapper): the same static content is
+     rendered as the desktop mega menu, the drawer accordion and the home
+     icon-row panel. Script only flips aria-selected / aria-expanded / hidden.
+     ------------------------------------------------------------------------ */
+  function initHolidayMenu() {
+    /* Tabs: desktop mega menu and the icon-row panel chips */
+    $(document).on("click", ".js-hol-tab", function () {
       var $tab = $(this);
-      var name = $tab.data("mobile-holiday-tab");
-      var $panel = $tab.closest(".mobile-header-mega");
-      $tab.addClass("is-active").attr("aria-selected", "true").siblings().removeClass("is-active").attr("aria-selected", "false");
-      $panel.find("[data-mobile-holiday-content]").prop("hidden", true);
-      $panel.find('[data-mobile-holiday-content="' + name + '"]').prop("hidden", false);
-      $panel.find(".mobile-header-mega__drill").prop("hidden", true);
+      $tab.closest("[role='tablist']").find(".js-hol-tab").each(function () {
+        var on = this === $tab[0];
+        $(this).attr("aria-selected", String(on));
+        $("#" + $(this).attr("aria-controls")).prop("hidden", !on);
+      });
     });
 
-    $(document).on("click", ".js-mobile-holiday-drill", function () {
-      var $panel = $(this).closest(".mobile-header-mega");
-      if ($(this).attr("aria-controls")) {
-        $panel.find("[data-mobile-holiday-content]").prop("hidden", true);
-        $("#" + $(this).attr("aria-controls")).prop("hidden", false);
-      }
+    /* Accordions: one open section per group (drawer panes, pane columns) */
+    $(document).on("click", ".js-hol-acc", function () {
+      var $btn = $(this);
+      var open = $btn.attr("aria-expanded") === "true";
+      $(".js-hol-acc[data-acc-group='" + $btn.attr("data-acc-group") + "'][aria-expanded='true']").not($btn).each(function () {
+        $(this).attr("aria-expanded", "false");
+        $("#" + $(this).attr("aria-controls")).prop("hidden", true);
+      });
+      $btn.attr("aria-expanded", String(!open));
+      $("#" + $btn.attr("aria-controls")).prop("hidden", open);
     });
 
-    $(document).on("click", ".js-mobile-holiday-back", function () {
-      var $panel = $(this).closest(".mobile-header-mega");
-      $panel.find(".mobile-header-mega__drill").prop("hidden", true);
-      $panel.find('[data-mobile-holiday-content="packages"]').prop("hidden", false);
+    /* Home icon row: Holidays / More open their panel over the page,
+       one at a time (sotc.in .mobile_menu_widget > .menu_container) */
+    $(document).on("click", ".js-hol-panel-toggle", function (e) {
+      e.preventDefault();
+      var $btn = $(this);
+      var open = $btn.attr("aria-expanded") === "true";
+      $(".js-hol-panel-toggle[aria-expanded='true']").not($btn).each(function () {
+        $(this).attr("aria-expanded", "false");
+        $("#" + $(this).attr("aria-controls")).prop("hidden", true);
+      });
+      $btn.attr("aria-expanded", String(!open));
+      $("#" + $btn.attr("aria-controls")).prop("hidden", open);
+      document.documentElement.classList.toggle("has-hpanel-open", !open);
     });
+
+    /* Leaving the phone layout must not leave the page scroll-locked */
+    if (window.matchMedia) {
+      window.matchMedia("(min-width: 768px)").addEventListener("change", function (mq) {
+        if (!mq.matches) return;
+        $(".js-hol-panel-toggle[aria-expanded='true']").each(function () {
+          $(this).attr("aria-expanded", "false");
+          $("#" + $(this).attr("aria-controls")).prop("hidden", true);
+        });
+        document.documentElement.classList.remove("has-hpanel-open");
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -412,17 +424,50 @@
      is visible at the top of the page and the main navigation condenses once
      the visitor starts scrolling. No external header scripts are required.
      ------------------------------------------------------------------------ */
-  function initDesktopHeader() {
+  function initStickyHeader() {
     var header = document.querySelector(".site-header");
-    if (!header || !window.matchMedia) return;
+    if (!header) return;
 
-    var desktop = window.matchMedia("(min-width: 1200px)");
     var ticking = false;
+    var condensed = false;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function finishLeave() {
+      header.classList.remove("is-condensed", "is-uncondensing");
+    }
 
     function update() {
       ticking = false;
-      header.classList.toggle("is-condensed", desktop.matches && window.scrollY > 48);
+      /* The header keeps its height in the page (--header-h), so its bar can be
+         pinned once the whole header has scrolled away, with no layout shift. */
+      var limit = header.offsetHeight;
+      var y = window.scrollY;
+      /* Pages that hide the site header on phones (own top bar) */
+      if (!limit) {
+        condensed = false;
+        finishLeave();
+        return;
+      }
+      var on = y > limit;
+      if (on === condensed) {
+        /* Flung back to the top mid slide-out: show the page header at once */
+        if (!on && y < limit / 2 && header.classList.contains("is-uncondensing")) finishLeave();
+        return;
+      }
+      condensed = on;
+      if (on) {
+        header.classList.remove("is-uncondensing");
+        header.classList.add("is-condensed");
+      } else if (reduceMotion || y < limit / 2) {
+        finishLeave();
+      } else {
+        header.classList.add("is-uncondensing");
+      }
     }
+
+    header.addEventListener("animationend", function (e) {
+      if (e.animationName === "header-slide-out" && !condensed) finishLeave();
+    });
 
     function requestUpdate() {
       if (!ticking) {
@@ -432,7 +477,136 @@
     }
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
-    desktop.addEventListener("change", update);
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    update();
+  }
+
+  /* ------------------------------------------------------------------------
+     Plan My Tour modal (sotc.in #planMyTripModal)
+     Front-end only: values are validated in the browser, never sent, stored
+     or logged, and the form is cleared as soon as it is submitted or closed.
+     ------------------------------------------------------------------------ */
+  function initPlanMyTour() {
+    var $modal = $("#planMyTourModal");
+    if (!$modal.length) return;
+    var $form = $modal.find(".js-ptm-form");
+    var $thanks = $modal.find(".js-ptm-thanks");
+    var NAME_RE = /^[A-Za-z\s]+$/;
+    var MOBILE_RE = /^[6-9]\d{9}$/;
+    var EMAIL_RE = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+    function setState($field, $error, message) {
+      var ok = !message;
+      $field.toggleClass("is-valid", ok).toggleClass("is-invalid", !ok)
+        .attr("aria-invalid", ok ? null : "true");
+      $error.text(message || "").prop("hidden", ok);
+      return ok;
+    }
+
+    function checkName() {
+      var $f = $modal.find(".js-ptm-name");
+      var v = $.trim($f.val());
+      return setState($f, $("#ptmNameError"),
+        !v ? "Please enter your full name" : (!NAME_RE.test(v) ? "Only letters and spaces are allowed" : ""));
+    }
+
+    function checkMobile(onSubmit) {
+      var $f = $modal.find(".js-ptm-mobile");
+      return setState($f, $("#ptmMobileError"), MOBILE_RE.test($f.val()) ? "" :
+        (onSubmit ? "Please enter valid contact number" : "Please enter a valid 10-digit mobile number"));
+    }
+
+    function checkEmail(onSubmit) {
+      var $f = $modal.find(".js-ptm-email");
+      return setState($f, $("#ptmEmailError"), EMAIL_RE.test($.trim($f.val())) ? "" :
+        (onSubmit ? "Please enter valid email" : "Please enter a valid email"));
+    }
+
+    function checkHoliday() {
+      var $f = $modal.find(".js-ptm-select:not([hidden])");
+      return setState($f, $("#ptmHolidayError"), $f.val() ? "" : "Please select a holiday destination");
+    }
+
+    function checkConsent() {
+      var ok = $modal.find(".js-ptm-consent").prop("checked");
+      $("#ptmConsentError").text(ok ? "" : "Please accept the privacy policy").prop("hidden", ok);
+      $modal.find(".js-ptm-consent").attr("aria-invalid", ok ? null : "true");
+      return ok;
+    }
+
+    function reset() {
+      $form[0].reset();
+      $form.prop("hidden", false);
+      $thanks.prop("hidden", true);
+      $modal.find(".is-valid, .is-invalid").removeClass("is-valid is-invalid");
+      $modal.find("[aria-invalid]").removeAttr("aria-invalid");
+      $modal.find(".ptm-error, .ptm-privacy-error").text("").prop("hidden", true);
+      $modal.find(".js-ptm-tab").attr("aria-pressed", "false");
+      $modal.find(".js-ptm-select").prop("disabled", true).prop("hidden", true);
+      $("#ptmHolidayPlaceholder").prop("hidden", false);
+    }
+
+    /* Letters/spaces only in the name, digits only in the mobile number */
+    $modal.on("input", ".js-ptm-name", function () {
+      var clean = this.value.replace(/[^A-Za-z\s]/g, "");
+      if (clean !== this.value) this.value = clean;
+      checkName();
+    });
+    $modal.on("input", ".js-ptm-mobile", function () {
+      var clean = this.value.replace(/\D/g, "").slice(0, 10);
+      if (clean !== this.value) this.value = clean;
+      checkMobile(false);
+    });
+    $modal.on("input", ".js-ptm-email", function () { checkEmail(false); });
+
+    /* Domestic / International: swap which static <select> is shown */
+    $modal.on("click", ".js-ptm-tab", function () {
+      var target = $(this).attr("data-target");
+      $modal.find(".js-ptm-tab").attr("aria-pressed", "false");
+      $(this).attr("aria-pressed", "true");
+      $modal.find(".js-ptm-select").each(function () {
+        var show = this.id === target;
+        this.selectedIndex = 0;
+        $(this).prop("hidden", !show).prop("disabled", !show).removeClass("is-valid is-invalid").removeAttr("aria-invalid");
+      });
+      $("#ptmHolidayError").text("").prop("hidden", true);
+    });
+    $modal.on("change", ".js-ptm-select", checkHoliday);
+    $modal.on("change", ".js-ptm-consent", checkConsent);
+
+    $form.on("submit", function (e) {
+      e.preventDefault();
+      var results = [checkName(), checkMobile(true), checkEmail(true), checkHoliday(), checkConsent()];
+      if (results.indexOf(false) !== -1) {
+        $form.find("[aria-invalid='true']").first().trigger("focus");
+        return;
+      }
+      /* No back end in this build: clear the personal data and show the thank-you state */
+      reset();
+      $form.prop("hidden", true);
+      $thanks.prop("hidden", false).trigger("focus");
+    });
+
+    $modal.on("show.bs.modal", function () { SOTC.closeDrawer(); });
+    $modal.on("shown.bs.modal", function () {
+      if (!$form.prop("hidden")) $modal.find(".js-ptm-name").trigger("focus");
+    });
+    $modal.on("hidden.bs.modal", reset);
+  }
+
+  /* Page scrolled past the header: drives the mobile bottom CTA bar (as sotc.in at 100px) */
+  function initScrollState() {
+    var ticking = false;
+    function update() {
+      ticking = false;
+      document.body.classList.toggle("is-scrolled", window.scrollY > 100);
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
     update();
   }
 
@@ -556,9 +730,11 @@
   $(function () {
 
     initNavigation();
-    initMobileHolidayPanel();
-    initDesktopHeader();
+    initHolidayMenu();
+    initStickyHeader();
     initLoginModal();
+    initPlanMyTour();
+    if (document.querySelector(".bottom-cta")) initScrollState();
     initRipple();
     SOTC.reveal();
     SOTC.lazyImages();

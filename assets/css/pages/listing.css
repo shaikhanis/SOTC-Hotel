@@ -110,7 +110,8 @@ html.lst-locked body {
 
 .lst-summary__meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
   align-items: center;
   column-gap: var(--space-2);
   font-size: var(--fs-sm);
@@ -439,8 +440,8 @@ html.lst-locked body {
   flex: 0 0 var(--lst-sidebar-w);
   width: var(--lst-sidebar-w);
   position: sticky;
-  top: var(--space-6);
-  max-height: calc(100vh - (var(--space-6) * 2));
+  top: calc(var(--header-sticky-h) + var(--space-6));
+  max-height: calc(100vh - var(--header-sticky-h) - (var(--space-6) * 2));
   overflow-y: auto;
   overscroll-behavior-y: auto;
   scrollbar-width: none;
@@ -2043,8 +2044,10 @@ html.lst-locked body {
     z-index: var(--z-drawer);
     display: flex;
     flex-direction: column;
+    top: auto;
     width: auto;
     height: min(748px, 92vh);
+    height: min(748px, 92dvh);
     max-height: none;
     overflow-y: visible;
     visibility: hidden;
@@ -2422,11 +2425,60 @@ html.lst-locked body {
 }
 
 @media (max-width: 359.98px) {
+  .lst-amenity {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .lst-amenity__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lst-perk,
+  .lst-perk__btn {
+    white-space: normal;
+  }
+
   .lst-card__price {
     padding-left: var(--space-3);
   }
 
   .lst-card__deal {
     gap: var(--space-3);
+  }
+}
+
+/* Summary dates shrink first so the dots never dangle on a new line */
+.lst-summary__meta > span:not(.lst-dot) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.lst-summary__meta > .js-sum-dates {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lst-summary__meta > .lst-dot {
+  flex-shrink: 0;
+}
+
+/* Keep the floating Map button clear of the footer copyright */
+@media (max-width: 1199.98px) {
+  .page-listing .page_footer {
+    padding-bottom: 72px;
+  }
+}
+
+/* Touch: perk info buttons get a taller hit area */
+@media (pointer: coarse) {
+  .lst-perk__btn::after {
+    position: absolute;
+    inset: -6px -4px;
+    content: "";
   }
 }

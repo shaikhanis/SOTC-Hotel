@@ -123,8 +123,8 @@
   display: inline-flex;
 }
 
-/* --- Mobile (Figma 117:5104): summary bar replaces header + search band --- */
-@media (max-width: 767.98px) {
+/* --- < 992 (Figma 117:5104): summary bar replaces header + search band, same as the SRP --- */
+@media (max-width: 991.98px) {
   .page-loading .site-header,
   .ld-band {
     display: none;

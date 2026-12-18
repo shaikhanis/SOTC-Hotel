@@ -824,10 +824,6 @@ button.co-panel__head:hover {
   --co-cols: 2;
 }
 
-.co-row--1 {
-  --co-cols: 1;
-}
-
 .co-input-icon {
   position: relative;
 }
@@ -1110,10 +1106,6 @@ button.co-panel__head:hover {
   .co-row {
     --co-cols: 2;
   }
-
-  .co-row--1 {
-    --co-cols: 1;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -1169,7 +1161,6 @@ button.co-panel__head:hover {
   background-color: var(--color-primary-200);
   border-color: var(--color-primary-200);
 }
-
 
 @media (max-width: 767.98px) {
   .co-gst__row {
@@ -1539,10 +1530,10 @@ button.co-panel__head:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-6) var(--space-5);
   color: var(--color-text-secondary);
   background-color: var(--co-card-grey);
-  border-radius: 10px 10px 0 0;
+  border-radius: 10px;
 }
 
 .co-manage__text {
@@ -2165,13 +2156,17 @@ button.co-panel__head:hover {
   gap: var(--space-6);
 }
 
+.co-banks__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .co-banks__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 
 .co-banks__grid .co-choice {
@@ -2214,227 +2209,6 @@ button.co-panel__head:hover {
 /* ==========================================================================
    Status banner: Success / Failed (Figma 872:29768 / 873:30675)
    ========================================================================== */
-.co-status {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  padding: 15px var(--space-7) var(--space-7) 15px;
-  background-color: var(--color-success-50);
-  border: 1px solid var(--color-success-500);
-  border-radius: var(--radius-md);
-}
-
-.co-status--failed {
-  background-color: var(--color-error-50);
-  border-color: var(--color-error-500);
-}
-
-.co-status__top {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-/* Animated icon: circle pops in, tick scales in / cross shakes */
-.co-status__icon {
-  position: relative;
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-}
-
-.co-status__circle {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  width: 32.002px;
-  height: 32.002px;
-  animation: pop-in 520ms var(--ease-out) both;
-}
-
-.co-status__icon::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  width: 32px;
-  height: 32px;
-  border: 2px solid var(--color-success-500);
-  border-radius: var(--radius-round);
-  opacity: 0;
-  animation: co-ring 900ms 300ms var(--ease-out) both;
-}
-
-.co-status__check {
-  position: absolute;
-  top: 18.22px;
-  left: 16.88px;
-  width: 14.2233px;
-  height: 11.5562px;
-  animation: co-check 420ms 380ms var(--ease-out) both;
-}
-
-.co-status--failed .co-status__icon::before {
-  border-color: var(--color-error-500);
-}
-
-.co-status__cross {
-  position: absolute;
-  inset: 0;
-  width: 48px;
-  height: 48px;
-  animation: pop-in 520ms var(--ease-out) both, shake 450ms 560ms ease both;
-}
-
-@keyframes co-check {
-  from { opacity: 0; transform: scale(0.2) rotate(-20deg); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes co-ring {
-  0% { opacity: 0.7; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.6); }
-}
-
-.co-status__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  max-width: 824px;
-}
-
-.co-status__title {
-  font-size: var(--fs-h5);
-  font-weight: var(--fw-semibold);
-  line-height: normal;
-  color: var(--color-success-500);
-}
-
-.co-status--failed .co-status__title {
-  color: var(--color-error-500);
-}
-
-.co-status__desc {
-  font-size: var(--fs-base);
-  font-weight: var(--fw-light);
-  line-height: normal;
-  color: var(--color-body);
-}
-
-.co-status--failed .co-status__desc {
-  line-height: var(--lh-base);
-}
-
-.co-status__desc strong {
-  font-weight: var(--fw-medium);
-}
-
-.co-status__desc strong.co-status__phone {
-  font-weight: var(--fw-semibold);
-}
-
-.co-status__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-6);
-  padding-left: 54px;
-}
-
-.co-ref {
-  padding: var(--space-2) var(--space-5);
-  font-size: var(--fs-h6);
-  font-weight: var(--fw-semibold);
-  line-height: normal;
-  color: var(--color-body);
-  background-color: var(--color-white);
-  border-radius: var(--radius-xs);
-}
-
-.co-copy {
-  gap: var(--space-2);
-  font-size: var(--fs-lg);
-}
-
-.co-copy img {
-  width: 16px;
-  height: 16px;
-  padding: 0.67px;
-}
-
-.co-copy--solid {
-  font-size: var(--fs-base);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-tight);
-}
-
-.co-copy.is-copied {
-  animation: pop-in var(--duration-slow) var(--ease-out);
-}
-
-.co-retry {
-  font-weight: var(--fw-medium);
-}
-
-@media (max-width: 767.98px) {
-  .co-status {
-    align-items: center;
-    padding: var(--space-7) var(--space-6) var(--space-8);
-    text-align: center;
-  }
-
-  .co-status__top {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .co-status__icon {
-    width: 64px;
-    height: 64px;
-  }
-
-  .co-status__circle,
-  .co-status__icon::before {
-    top: 5px;
-    left: 5px;
-    width: 54px;
-    height: 54px;
-  }
-
-  .co-status__check {
-    top: 22px;
-    left: 20px;
-    width: 24px;
-    height: 19.5px;
-  }
-
-  .co-status__cross {
-    width: 64px;
-    height: 64px;
-  }
-
-  .co-status__title {
-    font-size: var(--fs-h5);
-    line-height: 1.4;
-  }
-
-  .co-status__desc {
-    font-size: var(--fs-base);
-    line-height: var(--lh-base);
-  }
-
-  .co-status__actions {
-    flex-direction: column;
-    gap: var(--space-6);
-    padding-left: 0;
-  }
-
-  .co-copy {
-    min-width: 112px;
-  }
-}
 
 /* Contact details card on Success (Figma 872:29459) */
 .co-contact {
@@ -2767,6 +2541,31 @@ button.co-panel__head:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+}
+
+.co-cardform__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: start;
+  gap: var(--space-6) var(--space-8);
+}
+
+.co-cardform__expiry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (min-width: 992px) {
+  .co-cardform__row {
+    grid-template-columns: minmax(0, 360px) 120px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .co-cardform__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ==========================================================================
@@ -3468,6 +3267,7 @@ button.co-panel__head:hover {
 .co-result__ref {
   display: inline-flex;
   align-items: center;
+  gap: 0.35em;
   min-height: 40px;
   padding: var(--space-3) var(--space-5);
   color: var(--color-body);
@@ -3510,5 +3310,55 @@ button.co-panel__head:hover {
   .co-result__ref,
   .co-result__reference .btn-sotc {
     min-height: 40px;
+  }
+}
+
+/* Touch: "Fare details" text button gets a ~40px hit area */
+@media (pointer: coarse) {
+  .co-bar__fare-btn {
+    position: relative;
+  }
+
+  .co-bar__fare-btn::after {
+    position: absolute;
+    inset: -10px -6px;
+    content: "";
+  }
+}
+
+/* Small phones: CVV drops under the expiry so "Month" is never clipped */
+@media (max-width: 479.98px) {
+  .co-cardbox__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .co-cvv {
+    width: 100%;
+    max-width: 120px;
+  }
+}
+
+/* Small phones: room chips share one row, fieldset legends sit on their own line */
+@media (max-width: 479.98px) {
+  .co-rooms {
+    gap: var(--space-4);
+  }
+
+  .co-room-chip {
+    flex: 1 1 calc(50% - var(--space-4));
+    width: auto;
+    min-width: 0;
+    padding-inline: var(--space-4);
+  }
+
+  .co-titles legend,
+  .co-cardbox__types legend {
+    float: none;
+    width: 100%;
+    margin-bottom: var(--space-2);
+  }
+
+  .co-result__actions > * {
+    flex: 1 1 100%;
   }
 }

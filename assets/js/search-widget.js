@@ -12,10 +12,6 @@
   var MAX_ROOMS = 4;
   var MAX_GUESTS = 4; /* per room */
   var MAX_SUGGESTIONS = 6;
-  var CALENDAR_MONTHS = 12;
-  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var WEEKDAY_INITIALS = ["M", "T", "W", "T", "F", "S", "S"];
   var mq = window.matchMedia("(max-width: 991.98px)");
 
   function h() { return SOTC.helpers; }
@@ -26,10 +22,7 @@
     this.cursor = 0;
     this.today = new Date();
     this.today.setHours(0, 0, 0, 0);
-    this.monthStart = new Date(this.today.getFullYear(), this.today.getMonth(), 1);
-    this.monthCount = CALENDAR_MONTHS;
-    this.maxDate = new Date(this.monthStart.getFullYear(), this.monthStart.getMonth() + this.monthCount, 0);
-    this.renderCalendar();
+    this.initCalendar();
     this.bind();
     this.restore();
   }
@@ -112,53 +105,21 @@
     return (date.getFullYear() - this.monthStart.getFullYear()) * 12 + date.getMonth() - this.monthStart.getMonth();
   };
 
-  Widget.prototype.renderCalendar = function () {
-    var self = this;
-    var $months = this.$f.find(".calendar__months");
-    var $next = $months.find(".calendar__nav--next");
-    var fragment = document.createDocumentFragment();
-
-    $months.find(".calendar__month").remove();
-    for (var i = 0; i < this.monthCount; i++) {
-      var month = new Date(this.monthStart.getFullYear(), this.monthStart.getMonth() + i, 1);
-      var monthName = MONTH_NAMES[month.getMonth()] + " " + month.getFullYear();
-      var $month = $("<div>", { "class": "calendar__month", "data-month": i });
-      var $weekdays = $("<div>", { "class": "calendar__weekdays", "aria-hidden": "true" });
-      var $grid = $("<div>", { "class": "calendar__grid", "aria-label": monthName });
-      var firstWeekday = (month.getDay() + 6) % 7;
-      var daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-
-      $.each(WEEKDAY_INITIALS, function (_, weekday) {
-        $weekdays.append($("<span>", { "class": "calendar__weekday" }).text(weekday));
-      });
-      for (var empty = 0; empty < firstWeekday; empty++) {
-        $grid.append($("<span>", { "class": "calendar__day calendar__day--empty", "aria-hidden": "true" }));
-      }
-      for (var dayNumber = 1; dayNumber <= daysInMonth; dayNumber++) {
-        var date = new Date(month.getFullYear(), month.getMonth(), dayNumber);
-        var dateISO = h().toISODate(date);
-        var isToday = date.getTime() === self.today.getTime();
-        var $day = $("<button>", {
-          type: "button",
-          "class": "calendar__day" + (isToday ? " is-today" : ""),
-          "data-date": dateISO,
-          "aria-label": WEEKDAY_NAMES[date.getDay()] + ", " + dayNumber + " " + MONTH_NAMES[date.getMonth()] + " " + date.getFullYear(),
-          "aria-pressed": "false",
-          tabindex: -1
-        }).text(dayNumber);
-        if (date < self.today) $day.prop("disabled", true);
-        if (isToday) $day.attr("aria-current", "date");
-        $grid.append($day);
-      }
-
-      $month.append(
-        $weekdays,
-        $("<p>", { "class": "calendar__month-name" }).text(monthName),
-        $grid
-      );
-      fragment.appendChild($month[0]);
-    }
-    $next.before(fragment);
+  /* The months are static HTML (12 months in each page). Read their range and
+     disable days that are already in the past for the visitor (attribute only). */
+  Widget.prototype.initCalendar = function () {
+    var $days = this.$f.find(".calendar__day[data-date]");
+    this.monthCount = this.$f.find(".calendar__month").length;
+    this.monthStart = h().parseISODate($days.first().attr("data-date"));
+    this.maxDate = h().parseISODate($days.last().attr("data-date"));
+    var todayISO = h().toISODate(this.today);
+    $days.each(function () {
+      var d = this.getAttribute("data-date");
+      $(this)
+        .prop("disabled", d < todayISO)
+        .toggleClass("is-today", d === todayISO)
+        .attr("aria-current", d === todayISO ? "date" : null);
+    });
     this.showMonths();
   };
 

@@ -112,38 +112,6 @@ button {
   min-height: 50vh;
 }
 
-/* ---------- Typography helpers (map 1:1 to Figma text styles) ---------- */
-.t-xs { font-size: var(--fs-xs); line-height: var(--lh-base); }
-.t-sm { font-size: var(--fs-sm); line-height: var(--lh-base); }
-.t-base { font-size: var(--fs-base); line-height: var(--lh-tight); }
-.t-lg { font-size: var(--fs-lg); line-height: var(--lh-base); }
-.t-h6 { font-size: var(--fs-h6); line-height: var(--lh-base); font-weight: var(--fw-bold); }
-.t-h5 { font-size: var(--fs-h5); line-height: var(--lh-base); font-weight: var(--fw-bold); }
-.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-base); font-weight: var(--fw-bold); }
-.t-regular { font-weight: var(--fw-regular); }
-.t-medium { font-weight: var(--fw-medium); }
-.t-semibold { font-weight: var(--fw-semibold); }
-.t-bold { font-weight: var(--fw-bold); }
-.t-muted { color: var(--color-neutral-300); }
-.t-primary { color: var(--color-primary-500); }
-.t-success { color: var(--color-success-500); }
-.t-warning { color: var(--color-warning-600); }
-.t-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-/* Section title used across pages ("Recent Searches:", "Special Offers" ...) */
-.section-title {
-  font-size: var(--fs-h5);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-base);
-  color: var(--color-body);
-}
-
-@media (max-width: 767.98px) {
-  .section-title {
-    font-size: var(--fs-lg);
-  }
-}
-
 /* ---------- Accessibility helpers ---------- */
 .visually-hidden-focusable:not(:focus):not(:focus-within) {
   position: absolute !important;
@@ -243,21 +211,12 @@ button {
   to { transform: rotate(360deg); }
 }
 
-@keyframes pulse-dot {
-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-  40% { transform: scale(1); opacity: 1; }
-}
-
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-8px); }
   40% { transform: translateX(8px); }
   60% { transform: translateX(-5px); }
   80% { transform: translateX(5px); }
-}
-
-@keyframes draw-stroke {
-  to { stroke-dashoffset: 0; }
 }
 
 @keyframes pop-in {
@@ -293,9 +252,7 @@ button {
 
 .skeleton--text { height: 12px; border-radius: var(--radius-xs); }
 .skeleton--title { height: 18px; border-radius: var(--radius-xs); }
-.skeleton--circle { border-radius: var(--radius-round); }
 .skeleton--btn { height: 40px; border-radius: var(--radius-xs); }
-.skeleton--w-25 { width: 25%; }
 .skeleton--w-40 { width: 40%; }
 .skeleton--w-60 { width: 60%; }
 .skeleton--w-80 { width: 80%; }
@@ -339,12 +296,6 @@ button {
   transform: none;
   opacity: 1;
 }
-
-.ratio-16x9 { aspect-ratio: 16 / 9; }
-.ratio-4x3 { aspect-ratio: 4 / 3; }
-.ratio-3x2 { aspect-ratio: 3 / 2; }
-.ratio-1x1 { aspect-ratio: 1 / 1; }
-.ratio-3x4 { aspect-ratio: 3 / 4; }
 
 /* ==========================================================================
    Reduced motion: disable non-essential animation
